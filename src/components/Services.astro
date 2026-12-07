@@ -1,6 +1,7 @@
 ---
 import { getContent } from "../i18n";
-import MediaPlaceholder from "./MediaPlaceholder.astro";
+import Photo from "./Photo.astro";
+import servicesPhoto from "../assets/media/services.jpg";
 
 const { site } = getContent(Astro.url);
 const { services, contact, ui } = site;
@@ -10,7 +11,7 @@ const waText = encodeURIComponent(ui.waMassage);
 <section class="section services" aria-labelledby="massage-title">
   <div class="container services__card" data-reveal>
     <div class="services__media">
-      <MediaPlaceholder class="services__photo" label={services.media} />
+      <Photo class="services__photo" src={servicesPhoto} alt={services.alt} sizes="(max-width: 860px) 100vw, 560px" widths={[560, 860, 1080]} />
     </div>
 
     <div class="services__body">

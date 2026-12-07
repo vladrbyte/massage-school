@@ -48,9 +48,9 @@
       "title": "Start jederzeit",
       "text": "Sie beginnen, wann es Ihnen passt – mit individuellem Zeitplan."
     },
-    "media": {
-      "main": "Video: Hände bei der Massage (Loop, ohne Ton)",
-      "small": "Foto: Kursleiterin mit Teilnehmerin"
+    "alt": {
+      "main": "Kursleiterin Ksenia massiert den Rücken einer Kundin mit einem Massagegerät",
+      "small": "Kursleiterin Ksenia erklärt zwei Teilnehmenden die Anatomie anhand eines Tablets"
     }
   },
   "services": {
@@ -60,7 +60,7 @@
     "items": ["Ganzkörpermassage", "Kopf- und Fußmassage", "Hot-Stone-Massage", "Gesichtsmassage"],
     "note": "Preise und freie Termine auf Anfrage.",
     "cta": "Termin per WhatsApp anfragen",
-    "media": "Foto: Teilnehmerin massiert eine Kundin"
+    "alt": "Kursleiterin Ksenia zeigt zwei Teilnehmern die Handhaltung bei einer Rückenmassage"
   },
   "contactSection": {
     "eyebrow": "Kontakt",
