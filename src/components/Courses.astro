@@ -87,7 +87,7 @@ const { program, catalog } = courses;
 
 <style>
   .program {
-    overflow: hidden;
+    overflow-x: auto;
     margin-bottom: clamp(3.5rem, 2.5rem + 4vw, 6rem);
     background: #fff;
     border: 1px solid var(--color-line);
@@ -136,7 +136,7 @@ const { program, catalog } = courses;
     color: var(--color-sage);
   }
 
-  .program__name { line-height: 1.45; }
+  .program__name { line-height: 1.45; hyphens: auto; overflow-wrap: anywhere; }
 
   .program__hours {
     width: 9rem;
@@ -298,6 +298,6 @@ const { program, catalog } = courses;
     .program__table td { padding: var(--space-3); }
     .program__num { width: 2.5rem; }
     .program__hours { width: auto; font-size: 1.15rem; }
-    .program__table th.program__hours { font-size: 0.65rem; white-space: normal; }
+    .program__table th.program__hours { font-size: 0.65rem; white-space: normal; letter-spacing: 0.04em; overflow-wrap: anywhere; hyphens: auto; }
   }
 </style>
