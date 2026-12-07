@@ -11,7 +11,7 @@ const { team } = getContent(Astro.url);
     {team.members.map((m) => (
       <article class="member">
         <div class="member__photo-wrap" data-reveal>
-          <Photo class="member__photo" src={ksenia} alt={m.alt} sizes="(max-width: 860px) 340px, 460px" widths={[340, 460, 810]} />
+          <Photo class="member__photo" src={ksenia} alt={m.alt} sizes="(max-width: 860px) 340px, 460px" widths={[340, 460, 864]} />
         </div>
 
         <div class="member__body">
@@ -37,6 +37,7 @@ const { team } = getContent(Astro.url);
   }
 
   .member__photo-wrap {
+    --member-radius: 120px 120px var(--radius-lg) var(--radius-lg);
     position: relative;
   }
 
@@ -45,14 +46,15 @@ const { team } = getContent(Astro.url);
     position: absolute;
     inset: 18px -18px -18px 18px;
     border: 1px solid var(--color-gold);
-    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+    border-radius: var(--member-radius);
     opacity: 0.6;
   }
 
   .member__photo-wrap :global(.member__photo) {
     position: relative;
-    aspect-ratio: 3 / 4;
-    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+    aspect-ratio: 4 / 5;
+    object-position: 30% top;
+    border-radius: var(--member-radius);
     box-shadow: var(--shadow-card);
   }
 
