@@ -1,6 +1,8 @@
 ---
 import { getContent } from "../i18n";
-import MediaPlaceholder from "./MediaPlaceholder.astro";
+import Photo from "./Photo.astro";
+import heroMain from "../assets/media/hero.jpg";
+import heroSmall from "../assets/media/hero-small.jpg";
 
 const { site } = getContent(Astro.url);
 const { hero, cta } = site;
@@ -42,8 +44,8 @@ const { hero, cta } = site;
     </div>
 
     <div class="hero__media">
-      <MediaPlaceholder class="hero__main" kind="video" label={hero.media.main} />
-      <MediaPlaceholder class="hero__small" kind="photo" label={hero.media.small} />
+      <Photo class="hero__main" src={heroMain} alt={hero.alt.main} sizes="(max-width: 980px) 520px, 560px" widths={[520, 780, 1086]} priority />
+      <Photo class="hero__small" src={heroSmall} alt={hero.alt.small} sizes="240px" widths={[240, 480]} />
 
       <div class="hero__card">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">

@@ -1,6 +1,7 @@
 ---
 import { getContent } from "../i18n";
-import MediaPlaceholder from "./MediaPlaceholder.astro";
+import Photo from "./Photo.astro";
+import ksenia from "../assets/media/team-ksenia.jpg";
 
 const { team } = getContent(Astro.url);
 ---
@@ -10,7 +11,7 @@ const { team } = getContent(Astro.url);
     {team.members.map((m) => (
       <article class="member">
         <div class="member__photo-wrap" data-reveal>
-          <MediaPlaceholder class="member__photo" label={m.photo} />
+          <Photo class="member__photo" src={ksenia} alt={m.alt} sizes="(max-width: 860px) 340px, 460px" widths={[340, 460, 810]} />
         </div>
 
         <div class="member__body">

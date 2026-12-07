@@ -1,7 +1,8 @@
 ---
 import { getContent } from "../i18n";
 import SectionHeader from "./SectionHeader.astro";
-import MediaPlaceholder from "./MediaPlaceholder.astro";
+import Photo from "./Photo.astro";
+import aboutPhoto from "../assets/media/about.jpg";
 
 const { training } = getContent(Astro.url);
 const { about, formats } = training;
@@ -30,7 +31,7 @@ const icons: Record<string, string> = {
       </div>
 
       <div class="training__media" data-reveal style="--reveal-delay: .1s">
-        <MediaPlaceholder class="training__photo" label={about.media} />
+        <Photo class="training__photo" src={aboutPhoto} alt={about.alt} sizes="(max-width: 900px) 460px, 460px" widths={[460, 920]} />
       </div>
     </div>
 
