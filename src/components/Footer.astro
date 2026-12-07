@@ -2,6 +2,7 @@
 import { getContent, withBase } from "../i18n";
 import { mapsUrl } from "../lib/contact";
 import ContactLink from "./ContactLink.astro";
+import Icon from "./Icon.astro";
 
 const { site } = getContent(Astro.url);
 const { brand, nav, contact, footer, ui } = site;
@@ -24,11 +25,16 @@ const year = new Date().getFullYear();
 
     <div>
       <p class="footer__title">{ui.footerContact}</p>
-      <ul class="footer__list">
-        <li><a href={mapsUrl(contact)} target="_blank" rel="noopener">{contact.street}, {contact.zip} {contact.city}</a></li>
-        <li><ContactLink kind="tel">{ui.callAction}</ContactLink></li>
-        <li><ContactLink kind="mail">{ui.mailAction}</ContactLink></li>
-        <li>{contact.hours}</li>
+      <ul class="footer__list footer__list--contact">
+        <li>
+          <a href={mapsUrl(contact)} target="_blank" rel="noopener">
+            <Icon name="pin" size={18} />
+            <span>{contact.street},<br />{contact.zip} {contact.city}<Icon name="external" size={13} class="footer__ext" /></span>
+          </a>
+        </li>
+        <li><ContactLink kind="tel"><Icon name="phone" size={18} /><span>{ui.callAction}</span></ContactLink></li>
+        <li><ContactLink kind="mail"><Icon name="mail" size={18} /><span>{ui.mailAction}</span></ContactLink></li>
+        <li class="footer__hours"><Icon name="clock" size={18} /><span>{contact.hours}</span></li>
       </ul>
     </div>
 
@@ -106,6 +112,39 @@ const year = new Date().getFullYear();
     text-decoration: none;
     color: var(--color-text);
   }
+
+  .footer__list.footer__list--contact :global(a),
+  .footer__hours {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .footer__list.footer__list--contact :global(a) {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-underline-offset: 0.25em;
+  }
+
+  .footer__list--contact :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.2em;
+    color: var(--color-sage-text);
+  }
+
+  .footer__list--contact :global(.footer__ext) {
+    display: inline-block;
+    margin: 0 0 0 0.3em;
+    vertical-align: 0.1em;
+  }
+
+  .footer__hours {
+    padding-block: 0.3rem;
+    color: var(--color-text);
+  }
+
+  .footer__list.footer__list--contact :global(a:hover) { color: var(--color-accent); }
 
   .footer__list a:hover,
   .footer__legal a:hover { color: var(--color-accent); text-decoration: underline; }

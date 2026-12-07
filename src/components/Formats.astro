@@ -19,7 +19,7 @@ const icons: Record<string, string> = {
     <div class="formats">
       {formats.items.map((item, i) => (
         <article
-          class:list={["format", { "format--highlight": item.highlight }]}
+          class="format"
           data-reveal
           style={`--reveal-delay: ${i * 0.08}s`}
         >
@@ -63,15 +63,11 @@ const icons: Record<string, string> = {
     border-color: var(--color-gold-text);
   }
 
-  .format--highlight {
     background: var(--color-accent);
     border-color: var(--color-accent);
     color: #f4f1e8;
   }
 
-  .format--highlight .format__name { color: #fff; }
-  .format--highlight .format__icon { background: rgb(255 255 255 / 0.12); color: #fff; }
-  .format--highlight .format__text { color: rgb(255 255 255 / 0.85); }
 
   .format__icon {
     display: grid;

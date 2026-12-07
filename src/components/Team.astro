@@ -37,16 +37,16 @@ const { team } = getContent(Astro.url);
   }
 
   .member__photo-wrap {
-    --member-radius: 120px 120px var(--radius-lg) var(--radius-lg);
+    --member-top: 120px;
     position: relative;
   }
 
   .member__photo-wrap::before {
     content: "";
     position: absolute;
-    inset: 18px -18px -18px 18px;
+    inset: -12px;
     border: 1px solid var(--color-gold);
-    border-radius: var(--member-radius);
+    border-radius: calc(var(--member-top) + 12px) calc(var(--member-top) + 12px) calc(var(--radius-lg) + 12px) calc(var(--radius-lg) + 12px);
     opacity: 0.6;
   }
 
@@ -54,7 +54,7 @@ const { team } = getContent(Astro.url);
     position: relative;
     aspect-ratio: 4 / 5;
     object-position: 30% top;
-    border-radius: var(--member-radius);
+    border-radius: var(--member-top) var(--member-top) var(--radius-lg) var(--radius-lg);
     box-shadow: var(--shadow-card);
   }
 
