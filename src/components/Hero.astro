@@ -30,6 +30,13 @@ const { hero, cta } = site;
         <a class="btn btn--ghost" href="#kurse">{hero.secondary}</a>
       </div>
 
+      <p class="hero__start">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M12 3c2.5 3 2.5 6.5 0 10-2.5-3.5-2.5-7 0-10zM5 9c3 .4 5.4 2.6 7 6-3.7.6-6.4-1.4-7-6zm14 0c-.6 4.6-3.3 6.6-7 6 1.6-3.4 4-5.6 7-6z" fill="currentColor" />
+        </svg>
+        <span><strong>{hero.card.title}.</strong> {hero.card.text}</span>
+      </p>
+
       <dl class="facts">
         {hero.facts.map((fact) => (
           <div class="fact">
@@ -47,15 +54,6 @@ const { hero, cta } = site;
       <Photo class="hero__main" src={heroMain} alt={hero.alt.main} sizes="(max-width: 980px) 520px, 560px" widths={[520, 780, 1086]} priority />
       <Photo class="hero__small" src={heroSmall} alt={hero.alt.small} sizes="240px" widths={[240, 480]} />
 
-      <div class="hero__card">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <path d="M12 3c2.5 3 2.5 6.5 0 10-2.5-3.5-2.5-7 0-10zM5 9c3 .4 5.4 2.6 7 6-3.7.6-6.4-1.4-7-6zm14 0c-.6 4.6-3.3 6.6-7 6 1.6-3.4 4-5.6 7-6z" fill="currentColor" />
-        </svg>
-        <div>
-          <p class="hero__card-title">{hero.card.title}</p>
-          <p class="hero__card-text">{hero.card.text}</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -106,6 +104,23 @@ const { hero, cta } = site;
     gap: var(--space-3);
     margin-top: var(--space-6);
   }
+
+  .hero__start {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    max-width: 34em;
+    color: var(--color-text-muted);
+  }
+
+  .hero__start svg {
+    flex-shrink: 0;
+    margin-top: 0.15em;
+    color: var(--color-sage-text);
+  }
+
+  .hero__start strong { color: var(--color-brown); font-weight: 600; }
 
   .facts {
     display: grid;
@@ -166,38 +181,9 @@ const { hero, cta } = site;
     box-shadow: var(--shadow-card);
   }
 
-  .hero__card {
-    position: absolute;
-    right: calc(var(--space-5) * -1);
-    bottom: 16%;
-    display: flex;
-    gap: var(--space-3);
-    max-width: 240px;
-    padding: var(--space-4) var(--space-5);
-    background: rgb(255 252 245 / 0.92);
-    backdrop-filter: blur(6px);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-card);
-    color: var(--color-sage-text);
-  }
 
-  .hero__card svg { flex-shrink: 0; align-self: flex-start; width: 22px; height: 22px; margin-top: 2px; }
 
-  .hero__card-title {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--color-brown);
-  }
 
-  .hero__card-text {
-    margin-top: var(--space-1);
-    font-size: var(--fs-sm);
-    line-height: 1.45;
-    color: var(--color-text-muted);
-  }
 
   .hero__text > *,
   .hero__media {
@@ -217,7 +203,6 @@ const { hero, cta } = site;
   @media (max-width: 980px) {
     .hero__grid { grid-template-columns: 1fr; }
     .hero__media { max-width: 520px; width: 100%; margin-inline: auto; }
-    .hero__card { right: 0; }
     .facts { grid-template-columns: repeat(2, auto); }
   }
 
@@ -226,13 +211,6 @@ const { hero, cta } = site;
     .hero__media { padding: 0; }
     .hero__media :global(.hero__small) { display: none; }
     .hero__swoosh { height: 220px; }
-    .hero__card {
-      position: relative;
-      top: auto;
-      right: auto;
-      max-width: none;
-      margin: calc(var(--space-7) * -1) var(--space-4) 0;
-    }
     .fact__value { font-size: 1.7rem; }
   }
 </style>
