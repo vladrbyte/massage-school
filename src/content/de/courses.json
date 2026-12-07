@@ -1,7 +1,8 @@
 {
   "eyebrow": "Kurse",
-  "title": "10 Massagearten in einem Lehrgang",
-  "lead": "Alle Techniken gehören zum 220-stündigen Lehrgang:",
+  "title": "10 Massagemodule in einer Ausbildung – inklusive eines Wahlmoduls",
+  "lead": "Alle Module gehören zur 220-stündigen Ausbildung:",
+  "totalNote": "Dazu kommen 50 Stunden Theorie – insgesamt 220 Stunden.",
   "program": {
     "colNum": "Nr.",
     "colModule": "Praxismodul",
@@ -22,7 +23,7 @@
   },
   "catalog": {
     "title": "Unsere Massagetechniken",
-    "lead": "Techniken, die zum 220-stündigen Lehrgang gehören, sind markiert.",
+    "lead": "Techniken, die zum 220-stündigen Lehrgang gehören, sind markiert. Darüber hinaus bieten wir weitere Massagen als einzelne Kurse an.",
     "inProgram": "Im Lehrgang"
   },
   "groups": [

@@ -38,7 +38,8 @@
     "eyebrow": "Preis",
     "title": "Kompletter Lehrgang",
     "amount": "2.600 €",
-    "note": "220 Stunden: 65 Theorie, 155 Praxis",
+    "note": "220 Stunden: 50 Theorie, 149 Praxis, 21 Prüfungsvorbereitung und Prüfung",
+    "formatsNote": "Der Preis gilt für alle drei Unterrichtsformate: online, vor Ort oder kombiniert.",
     "installments": "Ratenzahlung über 6 oder 12 Monate möglich",
     "includesTitle": "Inklusive",
     "includes": [
