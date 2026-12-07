@@ -1,0 +1,56 @@
+---
+import { getContent, getLang, langHome } from "../i18n";
+
+const { site, training, faq } = getContent(Astro.url);
+const lang = getLang(Astro.url);
+const { contact, brand, seo } = site;
+
+const url = Astro.site ? new URL(langHome[lang], Astro.site).href : langHome[lang];
+const orgId = `${url}#organization`;
+
+// No phone/email on purpose: contact details are only exposed through the encoded buttons.
+const graph = [
+  {
+    "@type": ["EducationalOrganization", "LocalBusiness"],
+    "@id": orgId,
+    name: brand.name,
+    url,
+    description: seo.description,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: contact.street,
+      postalCode: contact.zip,
+      addressLocality: contact.city,
+      addressCountry: "DE",
+    },
+    sameAs: [contact.instagram, contact.tiktok],
+    knowsLanguage: ["de", "ru"],
+  },
+  {
+    "@type": "Course",
+    name: training.certificate.title.replace(/[„“«»]/g, ""),
+    description: seo.description,
+    inLanguage: ["de", "ru"],
+    timeRequired: "PT220H",
+    provider: { "@id": orgId },
+    educationalCredentialAwarded: training.certificate.title.replace(/[„“«»]/g, ""),
+    offers: {
+      "@type": "Offer",
+      price: training.price.amount.replace(/\D/g, ""),
+      priceCurrency: "EUR",
+      url,
+    },
+  },
+  {
+    "@type": "FAQPage",
+    inLanguage: lang,
+    mainEntity: faq.items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })} />
