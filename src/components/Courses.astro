@@ -21,7 +21,7 @@ const { program, catalog } = courses;
         </thead>
         <tbody>
           {program.items.map((m, i) => (
-            <tr class:list={{ "is-exam": m.exam }}>
+            <tr>
               <td class="program__num">{String(i + 1).padStart(2, "0")}</td>
               <td class="program__name">{m.name}</td>
               <td class="program__hours">{m.hours}</td>
@@ -157,10 +157,6 @@ const { program, catalog } = courses;
     white-space: nowrap;
   }
 
-  .program__table tr.is-exam td {
-    background: var(--color-surface);
-    font-weight: 600;
-  }
 
   .catalog__header {
     display: grid;

@@ -18,7 +18,7 @@
       { "name": "Schwedische Wellnessmassage", "hours": 20 },
       { "name": "Sport-Wellnessmassage mit Elementen lymphatischer Massagetechniken und Dehnung", "hours": 24 },
       { "name": "Entspannende Ölmassage mit Lomi-Lomi-Elementen oder klassische Wellnessmassage für Gesicht, Hals und Dekolleté – nach Wahl", "hours": 16 },
-      { "name": "Vorbereitung auf die Abschlussprüfung und Abschlussprüfung", "hours": 21, "exam": true }
+      { "name": "Vorbereitung auf die Abschlussprüfung und Abschlussprüfung", "hours": 21 }
     ]
   },
   "catalog": {

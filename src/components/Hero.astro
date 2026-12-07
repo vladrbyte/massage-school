@@ -51,7 +51,7 @@ const { hero, cta } = site;
     </div>
 
     <div class="hero__media">
-      <Photo class="hero__main" src={heroMain} alt={hero.alt.main} sizes="(max-width: 980px) 520px, 560px" widths={[520, 780, 1079]} priority />
+      <Photo class="hero__main" src={heroMain} alt={hero.alt.main} sizes="(max-width: 980px) 520px, 560px" widths={[520, 780, 1086]} priority />
       <Photo class="hero__small" src={heroSmall} alt={hero.alt.small} sizes="240px" widths={[240, 480]} />
     </div>
   </div>
@@ -164,7 +164,7 @@ const { hero, cta } = site;
   }
 
   .hero__media :global(.hero__main) {
-    aspect-ratio: 1079 / 1196;
+    aspect-ratio: 3 / 4;
     border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
     box-shadow: var(--shadow-card);
   }
