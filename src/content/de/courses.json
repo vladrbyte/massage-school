@@ -54,7 +54,7 @@
       "group": "body",
       "inProgram": true,
       "name": "Schwedische Massage",
-      "text": "Klassisches Massagesystem aus Streichungen, Reibungen, Knetungen, Vibrationen und Klopfungen zur Behandlung der Weichteile und Lockerung der Muskulatur."
+      "text": "Klassisches Massagesystem aus Streichungen, Reibungen, Knetungen, Vibrationen und Klopfungen zur Lockerung und Entspannung der Muskulatur."
     },
     {
       "group": "body",
@@ -65,7 +65,7 @@
       "group": "special",
       "inProgram": true,
       "name": "Breuss-Massage",
-      "text": "Sanfte Rückenmassage mit Johanniskrautöl. Langsame, fließende, dehnende Bewegungen entlang der Wirbelsäule – ganz ohne Kraftaufwand. Ziel ist die Dehnung der Rückenmuskulatur und die Entlastung der Bandscheiben."
+      "text": "Sanfte Rückenmassage mit Johanniskrautöl. Langsame, fließende, dehnende Bewegungen entlang der Wirbelsäule – ganz ohne Kraftaufwand. Ziel sind eine sanfte Dehnung der Rückenmuskulatur und tiefe Entspannung."
     },
     {
       "group": "warmth",
@@ -129,7 +129,7 @@
     {
       "group": "special",
       "name": "Anti-Cellulite-Massagetechniken",
-      "text": "Intensive Massagegriffe für Haut und Unterhautgewebe, die Aussehen und Struktur der Haut verbessern sollen."
+      "text": "Intensive Massagegriffe für Haut und Unterhautgewebe, für ein gepflegtes Hautgefühl."
     },
     {
       "group": "special",

@@ -2,20 +2,20 @@
   "about": {
     "eyebrow": "Über uns",
     "title": "Massage lernen – mit Ruhe, Praxis und persönlicher Begleitung",
-    "lead": "Seit 15 Jahren unterrichten wir Massage, seit 5 Jahren in Deutschland. In 220 Stunden lernen Sie Theorie und Technik der nichtmedizinischen Wellness- und Entspannungsmassage – und alles, was Sie für einen sicheren Start brauchen.",
+    "lead": "Seit über 15 Jahren unterrichten wir Massage, seit über 7 Jahren in Deutschland. In 220 Stunden lernen Sie Theorie und Technik der nichtmedizinischen Wellness- und Entspannungsmassage – und alles, was Sie für einen sicheren Start brauchen.",
     "extras": {
       "title": "Mehr als Technik",
       "items": [
-        "Marketing für Wellness-Masseurinnen und -Masseure",
+        "Marketing für Wellness-Masseur/innen",
         "Grundlagen der Finanzplanung",
-        "Psychologie im Umgang mit Kundinnen und Kunden",
+        "Psychologie im Umgang mit Kund/innen",
         "Grundlagen der Anatomie"
       ]
     },
     "alt": "Kursleiterin Ksenia bei einer Nackenmassage im Studio, im Hintergrund eine Anatomietafel der Wirbelsäule"
   },
   "formats": {
-    "title": "Drei Wege zum Abschluss",
+    "title": "So findet der Unterricht statt",
     "items": [
       {
         "icon": "online",
@@ -64,7 +64,7 @@
     "eyebrow": "Abschluss",
     "title": "Zertifikat „Wellness- und Massagepraktiker/in“",
     "text": "Nach bestandener Abschlussprüfung erhalten Sie ein privatrechtliches Zertifikat „Wellness- und Massagepraktiker/in“.",
-    "careersTitle": "Hier können Sie mit dem Zertifikat arbeiten",
+    "careersTitle": "Mögliche Einsatzbereiche",
     "careers": [
       "Wellness- und Spa-Salons",
       "Sportzentren",
@@ -72,7 +72,8 @@
       "Hotels",
       "Schwimmbäder und Thermen",
       "Eigenes Gewerbe"
-    ]
+    ],
+    "disclaimer": "Hinweis: Der Lehrgang vermittelt nichtmedizinische Wellness- und Entspannungsmassage. Er berechtigt nicht zur Ausübung der Heilkunde und nicht zur Berufsbezeichnung „Masseur/in und medizinische/r Bademeister/in“."
   },
   "steps": {
     "eyebrow": "Ablauf",

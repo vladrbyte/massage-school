@@ -32,7 +32,7 @@
     { "label": "Kontakt", "href": "/#kontakt" }
   ],
   "cta": {
-    "primary": "Kostenlose Beratung",
+    "primary": "Beratung vereinbaren",
     "header": "Beratung anfragen"
   },
   "hero": {
@@ -43,7 +43,7 @@
     "secondary": "Kurse ansehen",
     "facts": [
       { "value": "220", "unit": "Std.", "label": "Theorie & Praxis" },
-      { "value": "15", "unit": "Jahre", "label": "Erfahrung, davon 5 in Deutschland" },
+      { "value": "15+", "unit": "Jahre", "label": "Erfahrung, davon 7+ in Deutschland" },
       { "value": "DE · RU", "unit": "", "label": "Unterricht & Prüfung" },
       { "value": "6 / 12", "unit": "Monate", "label": "Ratenzahlung möglich" }
     ],
@@ -53,13 +53,13 @@
     },
     "alt": {
       "main": "Kursleiterin Ksenia massiert den Rücken einer Kundin mit einem Massagegerät",
-      "small": "Kursleiterin Ksenia erklärt zwei Teilnehmenden die Anatomie anhand eines Tablets"
+      "small": "Kursleiterin Ksenia erklärt zwei Teilnehmer/innen die Anatomie anhand eines Tablets"
     }
   },
   "services": {
     "eyebrow": "Massage genießen",
-    "title": "Massage-Termine bei unseren Kursteilnehmerinnen",
-    "text": "Unsere Kursteilnehmerinnen massieren unter Aufsicht ihrer Kursleiterin – mit viel Sorgfalt und Aufmerksamkeit. So unterstützen Sie die Teilnehmerinnen beim Üben und gönnen sich gleichzeitig eine Auszeit.",
+    "title": "Massage-Termine bei unseren Kursteilnehmer/innen",
+    "text": "Unsere Kursteilnehmer/innen massieren unter Aufsicht ihrer Kursleiterin – mit viel Sorgfalt und Aufmerksamkeit. So unterstützen Sie die Teilnehmer/innen beim Üben und gönnen sich gleichzeitig eine Auszeit.",
     "items": ["Ganzkörpermassage", "Kopf- und Fußmassage", "Hot-Stone-Massage", "Gesichtsmassage"],
     "note": "Preise und freie Termine auf Anfrage.",
     "cta": "Termin per WhatsApp anfragen",
@@ -67,7 +67,7 @@
   },
   "contactSection": {
     "eyebrow": "Kontakt",
-    "title": "Lassen Sie sich kostenlos beraten",
+    "title": "Lassen Sie sich beraten",
     "lead": "Schreiben Sie uns – wir melden uns so schnell wie möglich und beantworten alle Fragen zum Lehrgang.",
     "form": {
       "name": "Ihr Name",

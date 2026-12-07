@@ -27,11 +27,19 @@ const { certificate } = training;
       <ul class="careers" data-reveal>
         {certificate.careers.map((c) => <li>{c}</li>)}
       </ul>
+      <p class="certificate__note" data-reveal>{certificate.disclaimer}</p>
     </div>
   </div>
 </section>
 
 <style>
+  .certificate__note {
+    margin-top: var(--space-5);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    max-width: 40em;
+  }
+
   .certificate__grid {
     display: grid;
     grid-template-columns: 0.8fr 1.2fr;
