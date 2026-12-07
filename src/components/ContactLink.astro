@@ -12,13 +12,14 @@ interface Props {
 const { kind, waText, showValue = false, ...attrs } = Astro.props;
 const { site } = getContent(Astro.url);
 const encoded = encodeContact(contactTarget(site.contact, kind, waText));
+const display = showValue ? encodeContact(kind === "tel" ? site.contact.phone : site.contact.email) : undefined;
 ---
 
 <a
   href="#kontakt"
   data-contact={encoded}
   data-contact-new={kind === "wa" ? "" : undefined}
-  data-contact-show={showValue ? "" : undefined}
+  data-contact-show={display}
   {...attrs}
 ><slot /></a>
 
@@ -28,7 +29,7 @@ const encoded = encodeContact(contactTarget(site.contact, kind, waText));
   const target = (el: HTMLElement) => decodeContact(el.dataset.contact ?? "");
 
   document.querySelectorAll<HTMLElement>("[data-contact-show]").forEach((el) => {
-    el.textContent = target(el).replace(/^(mailto:|tel:)/, "");
+    el.textContent = decodeContact(el.dataset.contactShow ?? "");
   });
 
   document.addEventListener("click", (e) => {

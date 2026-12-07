@@ -1,5 +1,6 @@
 ---
 import Legal from "../layouts/Legal.astro";
+import ContactLink from "../components/ContactLink.astro";
 import site from "../content/de/site.json";
 
 const { contact } = site;
@@ -7,25 +8,68 @@ const { contact } = site;
 
 <Legal title="Impressum">
   <p class="todo">
-    Entwurf: Die Angaben in eckigen Klammern müssen von der Schule ergänzt und vor dem Livegang geprüft werden.
+    Entwurf: Die Angaben in eckigen Klammern fehlen noch und müssen von der Inhaberin ergänzt werden. Alle übrigen Angaben stammen aus dem bisherigen Impressum und sind vor dem Livegang zu prüfen.
   </p>
 
   <h2>Angaben gemäß § 5 DDG</h2>
   <address>
-    [Vor- und Nachname der Inhaberin / Name des Unternehmens]<br />
-    {contact.street}<br />
-    {contact.zip} {contact.city}
+    Ksenija Krutiakova-Neulinger<br />
+    {contact.street}, 1. OG<br />
+    {contact.zip} {contact.city}<br />
+    Deutschland
   </address>
 
   <h2>Kontakt</h2>
   <p>
-    Telefon: {contact.phone}<br />
-    E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    Telefon: <ContactLink kind="tel" showValue>…</ContactLink><br />
+    E-Mail: <ContactLink kind="mail" showValue>…</ContactLink>
   </p>
 
-  <h2>Umsatzsteuer-ID</h2>
-  <p>[Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG, falls vorhanden]</p>
+  <h2>Angaben zum Gewerbe</h2>
+  <p>
+    Das Gewerbe ist bei der Stadt Nürnberg angemeldet.<br />
+    Tätigkeit: Maniküre, Fußpflege, Wellnessmassagen, Massageschule (auch mobil nach Vereinbarung).
+  </p>
 
-  <h2>Verantwortlich für den Inhalt</h2>
-  <p>[Name, Anschrift wie oben]</p>
+  <h2>Zuständige Aufsichtsbehörde</h2>
+  <address>
+    Stadt Nürnberg – Ordnungsamt<br />
+    Innerer Laufer Platz 3<br />
+    90403 Nürnberg
+  </address>
+
+  <h2>Umsatzsteuer-ID</h2>
+  <p>[Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG – oder Hinweis auf Kleinunternehmerregelung nach § 19 UStG]</p>
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <address>
+    Ksenija Krutiakova-Neulinger<br />
+    {contact.street}, 1. OG<br />
+    {contact.zip} {contact.city}
+  </address>
+
+  <h2>Hinweis zum Angebot</h2>
+  <p>
+    Die angebotenen Lehrgänge vermitteln nichtmedizinische Wellness- und Entspannungsmassage. Sie berechtigen nicht zur Ausübung der Heilkunde und nicht zur Führung der Berufsbezeichnung „Masseur/in und medizinische/r Bademeister/in“. Massagen dienen der Entspannung und ersetzen keine ärztliche Behandlung.
+  </p>
+
+  <h2>Streitbeilegung</h2>
+  <p>
+    Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+  </p>
+
+  <h2>Haftung für Inhalte</h2>
+  <p>
+    Als Diensteanbieterin sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir bemühen uns, die Inhalte aktuell und richtig zu halten, übernehmen aber keine Gewähr für Vollständigkeit und Richtigkeit.
+  </p>
+
+  <h2>Haftung für Links</h2>
+  <p>
+    Diese Website enthält Links zu externen Websites Dritter (z. B. Instagram, TikTok, WhatsApp, Google Maps), auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte ist stets der jeweilige Anbieter verantwortlich.
+  </p>
+
+  <h2>Urheberrecht</h2>
+  <p>
+    Die von uns erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Beiträge Dritter sind als solche gekennzeichnet. Eine Vervielfältigung oder Verwendung bedarf der schriftlichen Zustimmung.
+  </p>
 </Legal>
