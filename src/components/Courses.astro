@@ -29,6 +29,7 @@ const { program, catalog } = courses;
           ))}
         </tbody>
       </table>
+      <p class="program__total">{courses.totalNote}</p>
     </div>
 
     <header class="catalog__header" data-reveal>
@@ -93,6 +94,13 @@ const { program, catalog } = courses;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-soft);
+  }
+
+  .program__total {
+    padding: var(--space-4) var(--space-5);
+    border-top: 1px solid var(--color-line);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
   }
 
   .program__table {

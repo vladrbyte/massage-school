@@ -56,63 +56,6 @@ const { about } = training;
     box-shadow: var(--shadow-card);
   }
 
-  .formats__title {
-    margin: clamp(3.5rem, 2.5rem + 4vw, 6rem) 0 var(--space-6);
-    font-size: var(--fs-h3);
-  }
-
-  .formats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-5);
-  }
-
-  .format {
-    display: grid;
-    align-content: start;
-    gap: var(--space-3);
-    padding: var(--space-6);
-    background: #fff;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-lg);
-    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
-  }
-
-  .format:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-card);
-    border-color: var(--color-gold-text);
-  }
-
-  .format--highlight {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: #f4f1e8;
-  }
-
-  .format--highlight .format__name { color: #fff; }
-  .format--highlight .format__icon { background: rgb(255 255 255 / 0.12); color: #fff; }
-  .format--highlight .format__text { color: rgb(255 255 255 / 0.85); }
-
-  .format__icon {
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: var(--color-surface);
-    color: var(--color-sage-text);
-    margin-bottom: var(--space-2);
-  }
-
-  .format__name {
-    font-size: 1.7rem;
-  }
-
-  .format__text {
-    color: var(--color-text-muted);
-  }
-
   @media (max-width: 900px) {
     .training__intro { grid-template-columns: 1fr; }
     .training__media { max-width: 460px; }
