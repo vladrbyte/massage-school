@@ -5,7 +5,7 @@ import SectionHeader from "./SectionHeader.astro";
 const { faq } = getContent(Astro.url);
 ---
 
-<section class="section faq" aria-labelledby="faq-title">
+<section class="section section--soft faq" id="faq" aria-labelledby="faq-title">
   <div class="container faq__grid">
     <SectionHeader id="faq-title" eyebrow={faq.eyebrow} title={faq.title} />
 

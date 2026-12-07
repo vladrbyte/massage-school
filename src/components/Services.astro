@@ -8,7 +8,7 @@ const { site } = getContent(Astro.url);
 const { services, ui } = site;
 ---
 
-<section class="section services" aria-labelledby="massage-title">
+<section class="section services" id="massage" aria-labelledby="massage-title">
   <div class="container services__card" data-reveal>
     <div class="services__media">
       <Photo class="services__photo" src={servicesPhoto} alt={services.alt} sizes="(max-width: 860px) 100vw, 560px" widths={[560, 860, 1200, 1504]} />

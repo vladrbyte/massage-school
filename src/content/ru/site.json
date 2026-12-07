@@ -27,8 +27,10 @@
     { "label": "Обучение", "href": "/ru/#ueber-uns" },
     { "label": "Курсы", "href": "/ru/#kurse" },
     { "label": "Как проходит", "href": "/ru/#ablauf" },
+    { "label": "Цена", "href": "/ru/#preis" },
     { "label": "Преподаватель", "href": "/ru/#team" },
-    { "label": "Отзывы", "href": "/ru/#bewertungen" },
+    { "label": "Вопросы", "href": "/ru/#faq" },
+    { "label": "Массаж", "href": "/ru/#massage" },
     { "label": "Контакты", "href": "/ru/#kontakt" }
   ],
   "cta": {

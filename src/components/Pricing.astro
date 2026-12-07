@@ -5,7 +5,7 @@ const { training, site } = getContent(Astro.url);
 const { price, requirements } = training;
 ---
 
-<section class="section section--soft pricing" aria-labelledby="preis-title">
+<section class="section section--soft pricing" id="preis" aria-labelledby="preis-title">
   <div class="container pricing__grid">
     <article class="price-card" data-reveal>
       <p class="eyebrow price-card__eyebrow">{price.eyebrow}</p>
@@ -23,7 +23,7 @@ const { price, requirements } = training;
     </article>
 
     <article class="req-card" data-reveal style="--reveal-delay: .1s">
-      <h2 class="req-card__title">{requirements.title}</h2>
+      <h3 class="req-card__title">{requirements.title}</h3>
       <ul class="req-list">
         {requirements.items.map((item) => (
           <li>

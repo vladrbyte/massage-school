@@ -27,8 +27,10 @@
     { "label": "Über uns", "href": "/#ueber-uns" },
     { "label": "Kurse", "href": "/#kurse" },
     { "label": "Ablauf", "href": "/#ablauf" },
+    { "label": "Preis", "href": "/#preis" },
     { "label": "Team", "href": "/#team" },
-    { "label": "Bewertungen", "href": "/#bewertungen" },
+    { "label": "FAQ", "href": "/#faq" },
+    { "label": "Massage", "href": "/#massage" },
     { "label": "Kontakt", "href": "/#kontakt" }
   ],
   "cta": {

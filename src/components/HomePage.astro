@@ -3,14 +3,15 @@ import Base from "../layouts/Base.astro";
 import Header from "./Header.astro";
 import Hero from "./Hero.astro";
 import Training from "./Training.astro";
-import Pricing from "./Pricing.astro";
 import Courses from "./Courses.astro";
 import Steps from "./Steps.astro";
+import Formats from "./Formats.astro";
+import Pricing from "./Pricing.astro";
 import Certificate from "./Certificate.astro";
 import Team from "./Team.astro";
+import FAQ from "./FAQ.astro";
 import Services from "./Services.astro";
 import Reviews from "./Reviews.astro";
-import FAQ from "./FAQ.astro";
 import Contact from "./Contact.astro";
 import Footer from "./Footer.astro";
 import StickyCTA from "./StickyCTA.astro";
@@ -24,14 +25,15 @@ const { site } = getContent(Astro.url);
   <main id="main">
     <Hero />
     <Training />
-    <Pricing />
     <Courses />
     <Steps />
+    <Formats />
     <Certificate />
+    <Pricing />
     <Team />
+    <FAQ />
     <Services />
     <Reviews />
-    <FAQ />
     <Contact />
   </main>
   <Footer />

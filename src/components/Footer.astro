@@ -16,14 +16,14 @@ const year = new Date().getFullYear();
     </div>
 
     <nav aria-label={ui.footerNav}>
-      <h2 class="footer__title">{ui.footerPage}</h2>
+      <p class="footer__title">{ui.footerPage}</p>
       <ul class="footer__list">
         {nav.map((item) => <li><a href={withBase(item.href)}>{item.label}</a></li>)}
       </ul>
     </nav>
 
     <div>
-      <h2 class="footer__title">{ui.footerContact}</h2>
+      <p class="footer__title">{ui.footerContact}</p>
       <ul class="footer__list">
         <li><a href={mapsUrl(contact)} target="_blank" rel="noopener">{contact.street}, {contact.zip} {contact.city}</a></li>
         <li><ContactLink kind="tel">{ui.callAction}</ContactLink></li>
@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div>
-      <h2 class="footer__title">{ui.footerFollow}</h2>
+      <p class="footer__title">{ui.footerFollow}</p>
       <ul class="footer__social">
         <li>
           <a href={contact.instagram} target="_blank" rel="noopener" aria-label="Instagram">

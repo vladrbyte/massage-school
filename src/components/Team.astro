@@ -6,7 +6,7 @@ import ksenia from "../assets/media/team-ksenia.jpg";
 const { team } = getContent(Astro.url);
 ---
 
-<section class="section section--soft team" id="team" aria-labelledby="team-title">
+<section class="section team" id="team" aria-labelledby="team-title">
   <div class="container">
     {team.members.map((m) => (
       <article class="member">
