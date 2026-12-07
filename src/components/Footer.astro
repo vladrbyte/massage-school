@@ -1,5 +1,7 @@
 ---
 import { getContent, withBase } from "../i18n";
+import { mapsUrl } from "../lib/contact";
+import ContactLink from "./ContactLink.astro";
 
 const { site } = getContent(Astro.url);
 const { brand, nav, contact, footer, ui } = site;
@@ -23,9 +25,9 @@ const year = new Date().getFullYear();
     <div>
       <h2 class="footer__title">{ui.footerContact}</h2>
       <ul class="footer__list">
-        <li>{contact.street}, {contact.zip} {contact.city}</li>
-        <li><a href={contact.phoneHref}>{contact.phone}</a></li>
-        <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        <li><a href={mapsUrl(contact)} target="_blank" rel="noopener">{contact.street}, {contact.zip} {contact.city}</a></li>
+        <li><ContactLink kind="tel">{ui.callAction}</ContactLink></li>
+        <li><ContactLink kind="mail">{ui.mailAction}</ContactLink></li>
         <li>{contact.hours}</li>
       </ul>
     </div>

@@ -1,0 +1,42 @@
+---
+import { getContent } from "../i18n";
+import { contactTarget, encodeContact, type ContactKind } from "../lib/contact";
+
+interface Props {
+  kind: ContactKind;
+  waText?: string;
+  showValue?: boolean;
+  [attr: string]: unknown;
+}
+
+const { kind, waText, showValue = false, ...attrs } = Astro.props;
+const { site } = getContent(Astro.url);
+const encoded = encodeContact(contactTarget(site.contact, kind, waText));
+---
+
+<a
+  href="#kontakt"
+  data-contact={encoded}
+  data-contact-new={kind === "wa" ? "" : undefined}
+  data-contact-show={showValue ? "" : undefined}
+  {...attrs}
+><slot /></a>
+
+<script>
+  import { decodeContact } from "../lib/contact";
+
+  const target = (el: HTMLElement) => decodeContact(el.dataset.contact ?? "");
+
+  document.querySelectorAll<HTMLElement>("[data-contact-show]").forEach((el) => {
+    el.textContent = target(el).replace(/^(mailto:|tel:)/, "");
+  });
+
+  document.addEventListener("click", (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>("[data-contact]");
+    if (!el) return;
+    e.preventDefault();
+    const url = target(el);
+    if (el.hasAttribute("data-contact-new")) window.open(url, "_blank", "noopener");
+    else window.location.href = url;
+  });
+</script>
