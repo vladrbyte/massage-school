@@ -5,13 +5,15 @@
   --color-line: #e6dcc9;
 
   --color-text: #3a3930;
-  --color-text-muted: #6a695b;
+  --color-text-muted: #62614f;
 
   --color-brown: #755637;
   --color-sage: #7d8a68;
   --color-accent: #5f6c4c;
   --color-accent-hover: #4e5a3d;
   --color-gold: #b8925a;
+  --color-sage-text: #5a6747;
+  --color-gold-text: #7d6030;
 
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-body: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;

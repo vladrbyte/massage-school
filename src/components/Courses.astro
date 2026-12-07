@@ -108,7 +108,7 @@ const { program, catalog } = courses;
     letter-spacing: 0.1em;
     text-align: left;
     text-transform: uppercase;
-    color: var(--color-sage);
+    color: var(--color-sage-text);
   }
 
   .program__table td {
@@ -126,14 +126,14 @@ const { program, catalog } = courses;
     font-size: 1.1rem;
     font-weight: 600;
     font-variant-numeric: lining-nums;
-    color: var(--color-gold);
+    color: var(--color-gold-text);
   }
 
   .program__table th.program__num,
   .program__table th.program__hours {
     font-family: var(--font-body);
     font-size: 0.75rem;
-    color: var(--color-sage);
+    color: var(--color-sage-text);
   }
 
   .program__name { line-height: 1.45; hyphens: auto; overflow-wrap: anywhere; }
@@ -204,7 +204,7 @@ const { program, catalog } = courses;
     transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
   }
 
-  .filter:hover { border-color: var(--color-gold); }
+  .filter:hover { border-color: var(--color-gold-text); }
 
   .filter[aria-pressed="true"] {
     background: var(--color-accent);
@@ -238,7 +238,7 @@ const { program, catalog } = courses;
   .course[hidden] { display: none; }
 
   .course:hover {
-    border-color: var(--color-gold);
+    border-color: var(--color-gold-text);
     box-shadow: var(--shadow-soft);
   }
 
@@ -254,7 +254,7 @@ const { program, catalog } = courses;
     font-size: 1.1rem;
     font-weight: 600;
     font-variant-numeric: lining-nums;
-    color: var(--color-gold);
+    color: var(--color-gold-text);
   }
 
   .course__name {
@@ -276,7 +276,7 @@ const { program, catalog } = courses;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.04em;
-    color: var(--color-sage);
+    color: var(--color-sage-text);
   }
 
   @media (max-width: 980px) {
