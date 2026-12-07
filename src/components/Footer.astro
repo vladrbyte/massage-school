@@ -18,7 +18,7 @@ const year = new Date().getFullYear();
 
     <nav aria-label={ui.footerNav}>
       <p class="footer__title">{ui.footerPage}</p>
-      <ul class="footer__list">
+      <ul class="footer__list footer__list--pages" style={`--rows: ${Math.ceil(nav.length / 2)}`}>
         {nav.map((item) => <li><a href={withBase(item.href)}>{item.label}</a></li>)}
       </ul>
     </nav>
@@ -73,7 +73,7 @@ const year = new Date().getFullYear();
 
   .footer__grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1.2fr 0.8fr;
+    grid-template-columns: 1.3fr 1.3fr 1.2fr 0.8fr;
     gap: var(--space-6);
   }
 
@@ -125,6 +125,13 @@ const year = new Date().getFullYear();
     text-decoration: underline;
     text-decoration-color: var(--color-line);
     text-underline-offset: 0.25em;
+  }
+
+  .footer__list--pages {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(var(--rows), auto);
+    grid-auto-columns: max-content;
+    column-gap: var(--space-6);
   }
 
   .footer__list--contact :global(svg) {
