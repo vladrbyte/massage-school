@@ -21,10 +21,10 @@ async function htmlFiles(dir) {
 }
 
 // innermost text containers: elements that hold no block-level child, so every tag inside is inline
+const TAGS = ["h1", "h2", "h3", "h4", "h5", "h6", "address", "p", "li", "dt", "dd", "th", "td", "button", "summary", "label", "a", "span", "strong"];
+// one pass per tag name, so a <p> nested in an <li> is still seen on its own
 const containers = (html) =>
-  [...html.matchAll(/<(h[1-6]|address|p|li|dt|dd|th|td|button|summary|label|a)\b[^>]*>([\s\S]*?)<\/\1>/g)]
-    .map((m) => m[2])
-    .filter((inner) => !BLOCK.test(inner));
+  TAGS.flatMap((tag) => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`, "g"))].map((m) => m[1])).filter((inner) => !BLOCK.test(inner));
 
 function glued(inner) {
   const cleaned = inner

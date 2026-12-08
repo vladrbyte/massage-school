@@ -70,9 +70,7 @@
     "format": "Einzelunterricht oder Mini-Gruppe (2–4 Personen)",
     "certTitle": "Abschluss",
     "cert": "Zertifikat des Zentrum für Wellness & Massage",
-    "enroll": "Anmelden",
-    "honigFormat": "Vor Ort, Einzelunterricht oder Mini-Gruppe (2–4 Personen)",
-    "honigCert": "Praktische Prüfung; nach bestandener Prüfung Zertifikat „Honig-Gesichtsmassage“"
+    "enroll": "Anmelden"
   },
   "groups": [
     {
@@ -272,21 +270,23 @@
     },
     {
       "id": "gesicht",
-      "name": "Klassische Wellness-Gesichtsmassage",
+      "name": "Wellness-Gesichtsmassage",
       "text": "Klassische Massagegriffe zur Entspannung der Muskulatur von Gesicht, Hals und Dekolleté – für ein schöneres Hautbild und mehr Wohlbefinden.",
       "learn": [
-        "Grundlagen der Anatomie von Gesicht und Hals",
-        "Lage der wichtigsten Gesichtsmuskeln",
-        "Vorbereitung der Haut auf die Massage",
-        "Klassische Gesichtsmassagetechniken",
-        "Sanfte lymphatische Massagegriffe",
-        "Entspannende Techniken für Hals und Dekolleté",
-        "Auswahl kosmetischer Massageprodukte",
-        "Aufbau einer vollständigen Anwendung",
-        "Erkennen von Kontraindikationen"
+        "Grundlagen der Anatomie von Gesicht, Hals und Dekolleté: Muskeln, Haut, Bindegewebe, Lage der wichtigsten Blut- und Lymphgefäße",
+        "Physiologische Grundlagen der Wirkung der Wellnessmassage auf den Körper",
+        "Kontraindikationen, Hygiene- und Sicherheitsregeln",
+        "Organisation des Arbeitsplatzes, Vorbereitung der Kund/innen und Auswahl der Massageprodukte nach Hauttyp",
+        "Grundgriffe: Streichen, Reiben, sanftes Kneten und feine Vibrationstechniken",
+        "Entspannungstechniken für Mimik- und Kaumuskulatur",
+        "Techniken für Hals, Dekolleté und Kopfhaut",
+        "Richtige Handhaltung, Ergonomie der Massagearbeit, Regulierung von Intensität, Tempo und Rhythmus",
+        "Aufbau einer vollständigen Massageanwendung und ihre Anpassung an die individuellen Bedürfnisse der Kund/innen"
       ],
-      "goal": "Erlernen einer eigenständigen Wellness-Anwendung zur Entspannung der Gesichtsmuskulatur und für die ästhetische Pflege.",
-      "audience": "Masseur/innen, Kosmetiker/innen, Fachkräfte der Schönheitsbranche und Einsteiger/innen ohne Vorkenntnisse"
+      "goal": "Aufbau von theoretischem Wissen und praktischen Fertigkeiten, um eine umfassende Wellness-Massage für Gesicht, Hals und Dekolleté selbstständig, fachgerecht und sicher durchzuführen, sie an die Besonderheiten der Kund/innen anzupassen und in die professionelle Wellness-Praxis zu integrieren.",
+      "audience": "Einsteiger/innen ohne Vorkenntnisse, praktizierende Wellness-Masseur/innen, Kosmetiker/innen und Fachkräfte der Schönheitsbranche, Mitarbeitende von SPA- und Wellness-Zentren, Fachkräfte, die ihr Angebot erweitern möchten, sowie Interessierte an einer neuen Massagetechnik",
+      "format": "Vor Ort, Einzelunterricht oder Mini-Gruppe (2–4 Personen)",
+      "cert": "Praktische Prüfung; nach bestandener Prüfung Zertifikat „Wellness-Gesichtsmassage“"
     },
     {
       "id": "honig",
@@ -304,7 +304,9 @@
         "Integration der Honigmassage in umfassende Wellness-Programme"
       ],
       "goal": "Erlernen einer eigenständigen, fachgerechten und sicheren Honig-Gesichtsmassage für die professionelle Wellness-Praxis.",
-      "audience": "Einsteiger/innen, praktizierende Wellness-Masseur/innen, Kosmetiker/innen, Mitarbeitende von SPA- und Wellness-Zentren, Fachkräfte, die ihr Angebot erweitern möchten, sowie Personen ohne Massageerfahrung"
+      "audience": "Einsteiger/innen, praktizierende Wellness-Masseur/innen, Kosmetiker/innen, Mitarbeitende von SPA- und Wellness-Zentren, Fachkräfte, die ihr Angebot erweitern möchten, sowie Personen ohne Massageerfahrung",
+      "format": "Vor Ort, Einzelunterricht oder Mini-Gruppe (2–4 Personen)",
+      "cert": "Praktische Prüfung; nach bestandener Prüfung Zertifikat „Honig-Gesichtsmassage“"
     }
   ]
 }

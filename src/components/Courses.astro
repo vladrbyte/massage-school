@@ -64,7 +64,7 @@ const items = getCourseItems(Astro.url);
           </div>
           <h4 class="course__name">{item.name}</h4>
           <p class="course__facts">
-            <strong>{item.ue} {catalog.unit}</strong>
+            <strong>{item.ue} {catalog.unit}</strong>{" "}
             <span>{catalog.theory} {item.theory} · {catalog.practice} {item.practice}</span>
           </p>
           <p class="course__price">{item.price} €</p>
@@ -81,8 +81,8 @@ const items = getCourseItems(Astro.url);
             <button class="course-dialog__close" type="button" data-close aria-label={site.ui.close}>×</button>
             <h4 id={`course-${item.id}-title`} class="course-dialog__title">{item.name}</h4>
             <p class="course__facts">
-              <strong>{item.ue} {catalog.unit}</strong>
-              <span>{catalog.theory} {item.theory} · {catalog.practice} {item.practice}</span>
+              <strong>{item.ue} {catalog.unit}</strong>{" "}
+              <span>{catalog.theory} {item.theory} · {catalog.practice} {item.practice}</span>{" "}
               <strong>{item.price} €</strong>
             </p>
             <div class="course__details">
@@ -95,9 +95,9 @@ const items = getCourseItems(Astro.url);
               <h5>{catalog.audienceTitle}</h5>
               <p>{item.audience}</p>
               <h5>{catalog.formatTitle}</h5>
-              <p>{item.id === "honig" ? catalog.honigFormat : catalog.format}</p>
+              <p>{item.format ?? catalog.format}</p>
               <h5>{catalog.certTitle}</h5>
-              <p>{item.id === "honig" ? catalog.honigCert : catalog.cert}</p>
+              <p>{item.cert ?? catalog.cert}</p>
             </div>
             <ContactLink kind="wa" waText={site.ui.waCourse.replace("{name}", item.name)} class="btn btn--primary course-dialog__enroll">{catalog.enroll}</ContactLink>
           </dialog>
