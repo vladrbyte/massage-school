@@ -17,7 +17,7 @@ const { team } = getContent(Astro.url);
         <div class="member__body">
           <p class="eyebrow" data-reveal>{team.eyebrow}</p>
           <h2 id="team-title" class="member__heading" data-reveal>
-            {team.title}<span class="member__name">{m.name}</span>
+            {team.title}{" "}<span class="member__name">{m.name}</span>
           </h2>
           <p class="member__role" data-reveal>{m.role}</p>
           <p class="member__experience" data-reveal>{m.experience}</p>

@@ -26,7 +26,7 @@ const FORM_ENDPOINT = "";
             <span class="channel__icon" aria-hidden="true">
               <Icon name="phone" />
             </span>
-            <span><span class="channel__label">{ui.phone}</span>{ui.callAction}</span>
+            <span><span class="channel__label">{ui.phone}</span>{" "}{ui.callAction}</span>
           </ContactLink>
         </li>
         <li>
@@ -34,7 +34,7 @@ const FORM_ENDPOINT = "";
             <span class="channel__icon" aria-hidden="true">
               <Icon name="whatsapp" />
             </span>
-            <span><span class="channel__label">WhatsApp</span>{ui.chatAction}</span>
+            <span><span class="channel__label">WhatsApp</span>{" "}{ui.chatAction}</span>
           </ContactLink>
         </li>
         <li>
@@ -42,7 +42,7 @@ const FORM_ENDPOINT = "";
             <span class="channel__icon" aria-hidden="true">
               <Icon name="mail" />
             </span>
-            <span><span class="channel__label">{ui.email}</span>{ui.mailAction}</span>
+            <span><span class="channel__label">{ui.email}</span>{" "}{ui.mailAction}</span>
           </ContactLink>
         </li>
       </ul>
@@ -51,7 +51,7 @@ const FORM_ENDPOINT = "";
         <div>
           <h3 class="visit__title">{ui.studio}</h3>
           <address class="visit__address">
-            <a href={routeUrl} target="_blank" rel="noopener">{contact.street}<br />{contact.zip} {contact.city}</a>
+            <a href={routeUrl} target="_blank" rel="noopener">{contact.street},<br />{contact.zip} {contact.city}</a>
           </address>
           <a class="visit__route" href={routeUrl} target="_blank" rel="noopener">{cs.routeLabel} →</a>
         </div>

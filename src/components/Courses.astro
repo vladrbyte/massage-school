@@ -1,9 +1,11 @@
 ---
-import { getContent } from "../i18n";
+import { getContent, getCourseItems } from "../i18n";
 import SectionHeader from "./SectionHeader.astro";
+import ContactLink from "./ContactLink.astro";
 
 const { courses, site } = getContent(Astro.url);
 const { program, catalog } = courses;
+const items = getCourseItems(Astro.url);
 ---
 
 <section class="section section--soft courses" id="kurse" aria-labelledby="kurse-title">
@@ -35,7 +37,7 @@ const { program, catalog } = courses;
     <header class="catalog__header" data-reveal>
       <h3 class="catalog__title">{catalog.title}</h3>
       <p class="catalog__lead">
-        <span class="badge" aria-hidden="true">{catalog.inProgram}</span>
+        <span class="badge" aria-hidden="true">{catalog.inProgram}</span>{" "}
         {catalog.lead}
       </p>
     </header>
@@ -54,15 +56,51 @@ const { program, catalog } = courses;
     </div>
 
     <ul class="course-grid" data-courses>
-      {courses.items.map((item, i) => (
-        <li class:list={["course", { "course--program": item.inProgram }]} data-group={item.group} data-reveal style={`--reveal-delay: ${(i % 3) * 0.06}s`}>
+      {items.map((item, i) => (
+        <li class="course" data-group={item.group} data-reveal style={`--reveal-delay: ${(i % 3) * 0.06}s`}>
           <div class="course__top">
             <span class="course__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-            {item.inProgram && <span class="badge">{catalog.inProgram}</span>}
+            <span class:list={["badge", { "badge--soft": !item.inProgram }]}>{item.inProgram ? catalog.inProgram : catalog.onlyCourse}</span>
           </div>
           <h4 class="course__name">{item.name}</h4>
+          <p class="course__facts">
+            <strong>{item.ue} {catalog.unit}</strong>{" "}
+            <span>{catalog.theory} {item.theory} · {catalog.practice} {item.practice}</span>
+          </p>
+          <p class="course__price">{item.price} €</p>
           <p class="course__text">{item.text}</p>
-          <span class="course__tag">{courses.groups.find((g) => g.id === item.group)?.label}</span>
+
+          <button class="course__more" type="button" data-dialog={`course-${item.id}`} aria-haspopup="dialog">{catalog.more}</button>
+
+          <div class="course__bottom">
+            <span class="course__tag">{courses.groups.find((g) => g.id === item.group)?.label}</span>
+            <ContactLink kind="wa" waText={site.ui.waCourse.replace("{name}", item.name)} class="btn btn--primary btn--sm">{catalog.enroll}</ContactLink>
+          </div>
+
+          <dialog class="course-dialog" id={`course-${item.id}`} aria-labelledby={`course-${item.id}-title`}>
+            <button class="course-dialog__close" type="button" data-close aria-label={site.ui.close}>×</button>
+            <h4 id={`course-${item.id}-title`} class="course-dialog__title">{item.name}</h4>
+            <p class="course__facts">
+              <strong>{item.ue} {catalog.unit}</strong>{" "}
+              <span>{catalog.theory} {item.theory} · {catalog.practice} {item.practice}</span>{" "}
+              <strong>{item.price} €</strong>
+            </p>
+            <div class="course__details">
+              <h5>{catalog.learnTitle}</h5>
+              <ul class="leaf-list">
+                {item.learn.map((point) => <li>{point}</li>)}
+              </ul>
+              <h5>{catalog.goalTitle}</h5>
+              <p>{item.goal}</p>
+              <h5>{catalog.audienceTitle}</h5>
+              <p>{item.audience}</p>
+              <h5>{catalog.formatTitle}</h5>
+              <p>{item.format ?? catalog.format}</p>
+              <h5>{catalog.certTitle}</h5>
+              <p>{item.cert ?? catalog.cert}</p>
+            </div>
+            <ContactLink kind="wa" waText={site.ui.waCourse.replace("{name}", item.name)} class="btn btn--primary course-dialog__enroll">{catalog.enroll}</ContactLink>
+          </dialog>
         </li>
       ))}
     </ul>
@@ -70,6 +108,27 @@ const { program, catalog } = courses;
 </section>
 
 <script>
+  document.addEventListener("click", (e) => {
+    const target = e.target as HTMLElement;
+    const opener = target.closest<HTMLElement>("[data-dialog]");
+    if (opener) {
+      document.getElementById(opener.dataset.dialog!)?.showModal();
+      return;
+    }
+    if (target.closest("[data-close]")) {
+      target.closest("dialog")?.close();
+      return;
+    }
+    // click on the dimmed backdrop (the dialog element itself) closes it
+    if (target instanceof HTMLDialogElement) {
+      target.close();
+      return;
+    }
+    // a click anywhere on the card opens it, except on its own links and buttons
+    const card = target.closest<HTMLElement>(".course");
+    if (card && !target.closest("a, button, dialog")) card.querySelector("dialog")?.showModal();
+  });
+
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
   const cards = document.querySelectorAll<HTMLElement>("[data-courses] [data-group]");
 
@@ -89,7 +148,7 @@ const { program, catalog } = courses;
 <style>
   .program {
     overflow-x: auto;
-    margin-bottom: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+    margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
     background: #fff;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-lg);
@@ -237,8 +296,6 @@ const { program, catalog } = courses;
     transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
   }
 
-  .course--program { border-color: rgb(95 108 76 / 0.35); }
-
   .course[hidden] { display: none; }
 
   .course:hover {
@@ -271,9 +328,112 @@ const { program, catalog } = courses;
     color: var(--color-text-muted);
   }
 
-  .course__tag {
+  .badge--soft {
+    background: var(--color-surface-2);
+    color: var(--color-brown);
+  }
+
+  .course__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  .course__facts strong { color: var(--color-text); }
+
+  .course__price {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-brown);
+    font-variant-numeric: lining-nums;
+  }
+
+  .course__more {
     align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+
+  .course__more:hover { color: var(--color-accent-hover); }
+
+  .course-dialog {
+    width: min(640px, calc(100% - 2rem));
+    max-height: min(90vh, 880px);
+    padding: var(--space-6);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: var(--shadow-card);
+    overflow-y: auto;
+  }
+
+  .course-dialog::backdrop { background: rgb(58 57 48 / 0.55); }
+
+  .course-dialog__title {
+    padding-right: var(--space-6);
+    margin-bottom: var(--space-3);
+    font-size: var(--fs-h3);
+  }
+
+  .course-dialog__close {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    background: transparent;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--color-brown);
+    cursor: pointer;
+  }
+
+  .course-dialog :global(.course-dialog__enroll) { margin-top: var(--space-5); }
+
+  .course__details {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+  }
+
+  .course__details h5 {
+    margin: var(--space-3) 0 0;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-sage-text);
+  }
+
+  .course__bottom {
     margin-top: auto;
+    padding-top: var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .course__tag {
     padding: 0.2rem 0.7rem;
     border-radius: var(--radius-pill);
     background: var(--color-surface);

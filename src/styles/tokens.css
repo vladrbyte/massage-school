@@ -33,7 +33,7 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4rem;
-  --space-section: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --space-section: clamp(2.5rem, 1.75rem + 3.5vw, 5rem);
 
   --radius-sm: 8px;
   --radius-md: 16px;

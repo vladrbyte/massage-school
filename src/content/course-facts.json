@@ -1,0 +1,98 @@
+[
+  {
+    "id": "reflex",
+    "group": "points",
+    "inProgram": true,
+    "theory": 2,
+    "practice": 8,
+    "price": 300
+  },
+  {
+    "id": "breuss",
+    "group": "special",
+    "inProgram": true,
+    "theory": 1,
+    "practice": 4,
+    "price": 200
+  },
+  {
+    "id": "aroma",
+    "group": "body",
+    "inProgram": true,
+    "theory": 2,
+    "practice": 8,
+    "price": 300
+  },
+  {
+    "id": "ganzkoerper",
+    "group": "body",
+    "inProgram": true,
+    "theory": 5,
+    "practice": 15,
+    "price": 400
+  },
+  {
+    "id": "hotstone",
+    "group": "warmth",
+    "inProgram": true,
+    "theory": 2,
+    "practice": 8,
+    "price": 300
+  },
+  {
+    "id": "kraeuter",
+    "group": "warmth",
+    "inProgram": true,
+    "theory": 2,
+    "practice": 8,
+    "price": 300
+  },
+  {
+    "id": "schroepf",
+    "group": "special",
+    "inProgram": true,
+    "theory": 2,
+    "practice": 8,
+    "price": 300
+  },
+  {
+    "id": "schwedisch",
+    "group": "body",
+    "inProgram": true,
+    "theory": 2,
+    "practice": 8,
+    "price": 400
+  },
+  {
+    "id": "sport",
+    "group": "special",
+    "inProgram": true,
+    "theory": 2,
+    "practice": 8,
+    "price": 400
+  },
+  {
+    "id": "lomi",
+    "group": "body",
+    "inProgram": true,
+    "theory": 2,
+    "practice": 8,
+    "price": 400
+  },
+  {
+    "id": "gesicht",
+    "group": "face",
+    "inProgram": true,
+    "theory": 3,
+    "practice": 12,
+    "price": 400
+  },
+  {
+    "id": "honig",
+    "group": "face",
+    "inProgram": false,
+    "theory": 1,
+    "practice": 4,
+    "price": 200
+  }
+]
