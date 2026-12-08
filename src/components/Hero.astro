@@ -61,7 +61,8 @@ const { hero, cta } = site;
   .hero {
     position: relative;
     overflow: hidden;
-    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) clamp(2.5rem, 1.5rem + 3.5vw, 5rem);
+    --hero-pad-bottom: clamp(3rem, 2rem + 3.5vw, 5.5rem);
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) var(--hero-pad-bottom);
   }
 
   .hero__swoosh {
@@ -69,7 +70,7 @@ const { hero, cta } = site;
     left: 0;
     bottom: 0;
     width: 100%;
-    height: 60%;
+    height: calc(var(--hero-pad-bottom) * 1.3);
     color: var(--color-gold);
     opacity: 0.45;
     pointer-events: none;
@@ -209,7 +210,6 @@ const { hero, cta } = site;
     .hero__actions .btn { flex: 1 1 100%; }
     .hero__media { padding: 0; }
     .hero__media :global(.hero__small) { display: none; }
-    .hero__swoosh { height: 220px; }
     .fact__value { font-size: 1.7rem; }
   }
 </style>
