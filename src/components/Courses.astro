@@ -70,8 +70,21 @@ const items = getCourseItems(Astro.url);
           <p class="course__price">{item.price} €</p>
           <p class="course__text">{item.text}</p>
 
-          <details class="course__more">
-            <summary>{catalog.more}</summary>
+          <button class="course__more" type="button" data-dialog={`course-${item.id}`} aria-haspopup="dialog">{catalog.more}</button>
+
+          <div class="course__bottom">
+            <span class="course__tag">{courses.groups.find((g) => g.id === item.group)?.label}</span>
+            <ContactLink kind="wa" waText={site.ui.waCourse.replace("{name}", item.name)} class="btn btn--primary btn--sm">{catalog.enroll}</ContactLink>
+          </div>
+
+          <dialog class="course-dialog" id={`course-${item.id}`} aria-labelledby={`course-${item.id}-title`}>
+            <button class="course-dialog__close" type="button" data-close aria-label={site.ui.close}>×</button>
+            <h4 id={`course-${item.id}-title`} class="course-dialog__title">{item.name}</h4>
+            <p class="course__facts">
+              <strong>{item.ue} {catalog.unit}</strong>
+              <span>{catalog.theory} {item.theory} · {catalog.practice} {item.practice}</span>
+              <strong>{item.price} €</strong>
+            </p>
             <div class="course__details">
               <h5>{catalog.learnTitle}</h5>
               <ul class="leaf-list">
@@ -86,12 +99,8 @@ const items = getCourseItems(Astro.url);
               <h5>{catalog.certTitle}</h5>
               <p>{item.id === "honig" ? catalog.honigCert : catalog.cert}</p>
             </div>
-          </details>
-
-          <div class="course__bottom">
-            <span class="course__tag">{courses.groups.find((g) => g.id === item.group)?.label}</span>
-            <ContactLink kind="wa" waText={site.ui.waCourse.replace("{name}", item.name)} class="btn btn--primary btn--sm">{catalog.enroll}</ContactLink>
-          </div>
+            <ContactLink kind="wa" waText={site.ui.waCourse.replace("{name}", item.name)} class="btn btn--primary course-dialog__enroll">{catalog.enroll}</ContactLink>
+          </dialog>
         </li>
       ))}
     </ul>
@@ -99,6 +108,21 @@ const items = getCourseItems(Astro.url);
 </section>
 
 <script>
+  document.addEventListener("click", (e) => {
+    const target = e.target as HTMLElement;
+    const opener = target.closest<HTMLElement>("[data-dialog]");
+    if (opener) {
+      document.getElementById(opener.dataset.dialog!)?.showModal();
+      return;
+    }
+    if (target.closest("[data-close]")) {
+      target.closest("dialog")?.close();
+      return;
+    }
+    // click on the dimmed backdrop (the dialog element itself) closes it
+    if (target instanceof HTMLDialogElement) target.close();
+  });
+
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
   const cards = document.querySelectorAll<HTMLElement>("[data-courses] [data-group]");
 
@@ -118,7 +142,7 @@ const items = getCourseItems(Astro.url);
 <style>
   .program {
     overflow-x: auto;
-    margin-bottom: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+    margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
     background: #fff;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-lg);
@@ -246,7 +270,6 @@ const items = getCourseItems(Astro.url);
   }
 
   .course-grid {
-    align-items: start;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-4);
@@ -323,12 +346,58 @@ const items = getCourseItems(Astro.url);
     font-variant-numeric: lining-nums;
   }
 
-  .course__more summary {
-    cursor: pointer;
+  .course__more {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
     font-size: var(--fs-sm);
     font-weight: 600;
     color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
   }
+
+  .course__more:hover { color: var(--color-accent-hover); }
+
+  .course-dialog {
+    width: min(640px, calc(100% - 2rem));
+    max-height: min(90vh, 880px);
+    padding: var(--space-6);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: var(--shadow-card);
+    overflow-y: auto;
+  }
+
+  .course-dialog::backdrop { background: rgb(58 57 48 / 0.55); }
+
+  .course-dialog__title {
+    padding-right: var(--space-6);
+    margin-bottom: var(--space-3);
+    font-size: var(--fs-h3);
+  }
+
+  .course-dialog__close {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    background: transparent;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--color-brown);
+    cursor: pointer;
+  }
+
+  .course-dialog :global(.course-dialog__enroll) { margin-top: var(--space-5); }
 
   .course__details {
     display: grid;
@@ -349,12 +418,13 @@ const items = getCourseItems(Astro.url);
   }
 
   .course__bottom {
+    margin-top: auto;
+    padding-top: var(--space-2);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-    margin-top: var(--space-2);
   }
 
   .course__tag {
