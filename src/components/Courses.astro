@@ -2,6 +2,7 @@
 import { getContent, getCourseItems } from "../i18n";
 import SectionHeader from "./SectionHeader.astro";
 import ContactLink from "./ContactLink.astro";
+import CourseFacts from "./CourseFacts.astro";
 
 const { courses, site } = getContent(Astro.url);
 const { program, catalog } = courses;
@@ -64,10 +65,7 @@ const items = getCourseItems(Astro.url);
             <span class:list={["badge", { "badge--soft": !item.inProgram }]}>{item.inProgram ? catalog.inProgram : catalog.onlyCourse}</span>
           </div>
           <h4 class="course__name">{item.name}</h4>
-          <p class="course__facts">
-            <strong>{item.ue} {catalog.unit}</strong>{" "}
-            <span>{catalog.theory} {item.theory} · {catalog.practice} {item.practice}</span>
-          </p>
+          <CourseFacts ue={item.ue} theory={item.theory} practice={item.practice} labels={catalog} />
           <p class="course__price">{item.price} €</p>
           <p class="course__text">{item.text}</p>
 
@@ -81,11 +79,7 @@ const items = getCourseItems(Astro.url);
           <dialog class="course-dialog" id={`course-${item.id}`} aria-labelledby={`course-${item.id}-title`}>
             <button class="course-dialog__close" type="button" data-close aria-label={site.ui.close}>×</button>
             <h4 id={`course-${item.id}-title`} class="course-dialog__title">{item.name}</h4>
-            <p class="course__facts">
-              <strong>{item.ue} {catalog.unit}</strong>{" "}
-              <span>{catalog.theory} {item.theory} · {catalog.practice} {item.practice}</span>{" "}
-              <strong>{item.price} €</strong>
-            </p>
+            <CourseFacts ue={item.ue} theory={item.theory} practice={item.practice} price={item.price} labels={catalog} />
             <div class="course__details">
               <h5>{catalog.learnTitle}</h5>
               <ul class="leaf-list">
@@ -171,7 +165,7 @@ const items = getCourseItems(Astro.url);
   .program__table th {
     padding: var(--space-4) var(--space-5);
     background: var(--color-surface);
-    font-size: 0.8125rem;
+    font-size: var(--fs-xs);
     font-weight: 700;
     letter-spacing: 0.1em;
     text-align: left;
@@ -200,7 +194,7 @@ const items = getCourseItems(Astro.url);
   .program__table th.program__num,
   .program__table th.program__hours {
     font-family: var(--font-body);
-    font-size: 0.8125rem;
+    font-size: var(--fs-xs);
     color: var(--color-sage-text);
   }
 
@@ -241,7 +235,7 @@ const items = getCourseItems(Astro.url);
     border-radius: var(--radius-pill);
     background: var(--color-accent);
     color: #fff;
-    font-size: 0.8125rem;
+    font-size: var(--fs-xs);
     font-weight: 700;
     letter-spacing: 0.04em;
     white-space: nowrap;
@@ -255,7 +249,7 @@ const items = getCourseItems(Astro.url);
   }
 
   .filter {
-    min-height: 44px;
+    min-height: var(--target-min);
     padding: 0 var(--space-4);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-pill);
@@ -334,16 +328,6 @@ const items = getCourseItems(Astro.url);
     color: var(--color-brown);
   }
 
-  .course__facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-3);
-    font-size: var(--fs-sm);
-    color: var(--color-text-muted);
-  }
-
-  .course__facts strong { color: var(--color-text); }
-
   .course__price {
     font-family: var(--font-display);
     font-size: 1.9rem;
@@ -355,7 +339,7 @@ const items = getCourseItems(Astro.url);
 
   .course__more {
     align-self: flex-start;
-    min-height: 44px;
+    min-height: var(--target-min);
     padding: 0;
     border: 0;
     background: none;
@@ -418,7 +402,7 @@ const items = getCourseItems(Astro.url);
   .course__details h5 {
     margin: var(--space-3) 0 0;
     font-family: var(--font-body);
-    font-size: 0.8125rem;
+    font-size: var(--fs-xs);
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -439,7 +423,7 @@ const items = getCourseItems(Astro.url);
     padding: 0.2rem 0.7rem;
     border-radius: var(--radius-pill);
     background: var(--color-surface);
-    font-size: 0.8125rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     letter-spacing: 0.04em;
     color: var(--color-sage-text);

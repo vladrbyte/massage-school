@@ -3,6 +3,7 @@ import { getContent, getLang, withBase } from "../i18n";
 import { encodeContact, mapsUrl } from "../lib/contact";
 import ContactLink from "./ContactLink.astro";
 import Icon from "./Icon.astro";
+import ExternalLink from "./ExternalLink.astro";
 
 const { site } = getContent(Astro.url);
 const lang = getLang(Astro.url);
@@ -51,9 +52,9 @@ const FORM_ENDPOINT = "";
         <div>
           <h3 class="visit__title">{ui.studio}</h3>
           <address class="visit__address">
-            <a href={routeUrl} target="_blank" rel="noopener">{contact.street},<br />{contact.zip} {contact.city}<span class="visually-hidden"> ({ui.newTab})</span></a>
+            <ExternalLink href={routeUrl}>{contact.street},<br />{`${contact.zip} ${contact.city}`}</ExternalLink>
           </address>
-          <a class="visit__route" href={routeUrl} target="_blank" rel="noopener">{cs.routeLabel} →<span class="visually-hidden"> ({ui.newTab})</span></a>
+          <ExternalLink class="visit__route" href={routeUrl}>{cs.routeLabel} →</ExternalLink>
         </div>
         <div>
           <h3 class="visit__title">{ui.hours}</h3>
@@ -267,7 +268,7 @@ const FORM_ENDPOINT = "";
 
   .channel__label {
     display: block;
-    font-size: 0.8125rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -289,10 +290,10 @@ const FORM_ENDPOINT = "";
   }
 
   .visit__address { font-style: normal; }
-  .visit__address a { color: inherit; text-decoration: none; }
-  .visit__address a:hover { text-decoration: underline; }
+  .visit__address :global(a) { color: inherit; text-decoration: none; }
+  .visit__address :global(a:hover) { text-decoration: underline; }
 
-  .visit__route {
+  :global(.visit__route) {
     display: inline-block;
     margin-top: var(--space-2);
     font-weight: 600;
@@ -300,7 +301,7 @@ const FORM_ENDPOINT = "";
     text-decoration: none;
   }
 
-  .visit__route:hover { text-decoration: underline; }
+  :global(.visit__route:hover) { text-decoration: underline; }
 
   .visit__note {
     margin-top: var(--space-1);

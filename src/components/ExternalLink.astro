@@ -1,0 +1,17 @@
+---
+import { getContent } from "../i18n";
+
+interface Props {
+  href: string;
+  label?: string; // for icon-only links: becomes the accessible name
+  [attr: string]: unknown;
+}
+
+const { href, label, ...attrs } = Astro.props;
+const { site } = getContent(Astro.url);
+const hint = site.ui.newTab;
+---
+
+<a href={href} target="_blank" rel="noopener" aria-label={label ? `${label} (${hint})` : undefined} {...attrs}
+  ><slot />{!label && <span class="visually-hidden"> ({hint})</span>}</a
+>

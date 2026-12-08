@@ -187,6 +187,7 @@
     "newTab": "öffnet in neuem Tab",
     "hintTel": "startet einen Anruf",
     "hintMail": "öffnet das E-Mail-Programm",
-    "hintWa": "öffnet WhatsApp in neuem Tab"
+    "hintWa": "öffnet WhatsApp in neuem Tab",
+    "menuClose": "Menü schließen"
   }
 }

@@ -35,7 +35,10 @@ function glued(inner) {
     .replace(new RegExp(`</?(${INLINE})\\b[^>]*>`, "gi"), "\u0001")
     .replace(/<[^>]+>/g, "")
     .replace(/&[a-z#0-9]+;/gi, " ");
-  return [...marked.matchAll(/([\p{L}\p{N}])\u0001+([\p{L}\p{N}])/gu)].map((m) => m[1] + "|" + m[2]);
+  const tags = [...marked.matchAll(/([\p{L}\p{N}])\u0001+([\p{L}\p{N}])/gu)].map((m) => m[1] + "|" + m[2]);
+  // a postcode followed straight by the city ("90441Nürnberg"): whitespace lost between two expressions
+  const zip = [...marked.matchAll(/\d{5}[\p{Lu}]/gu)].map((m) => m[0]);
+  return [...tags, ...zip];
 }
 
 let problems = 0;

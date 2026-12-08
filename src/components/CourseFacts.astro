@@ -1,0 +1,29 @@
+---
+interface Props {
+  ue: number;
+  theory: number;
+  practice: number;
+  price?: number; // shown inline when given (the dialog), otherwise the card shows it larger on its own
+  labels: { unit: string; theory: string; practice: string };
+}
+
+const { ue, theory, practice, price, labels } = Astro.props;
+---
+
+<p class="course-facts">
+  <strong>{ue} {labels.unit}</strong>{" "}
+  <span>{labels.theory} {theory} · {labels.practice} {practice}</span>
+  {price !== undefined && <>{" "}<strong>{price} €</strong></>}
+</p>
+
+<style>
+  .course-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  .course-facts strong { color: var(--color-text); }
+</style>
