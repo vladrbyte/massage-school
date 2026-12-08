@@ -12,6 +12,8 @@ import ruTeam from "./content/ru/team.json";
 import ruReviews from "./content/ru/reviews.json";
 import ruFaq from "./content/ru/faq.json";
 
+import courseFacts from "./content/course-facts.json";
+
 export type Lang = "de" | "ru";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, "");
@@ -36,3 +38,12 @@ export function getContent(url: URL) {
 }
 
 export const langHome: Record<Lang, string> = { de: withBase("/"), ru: withBase("/ru/") };
+
+// Language-neutral facts (hours, price, group) live once in course-facts.json; texts come per language.
+export function getCourseItems(url: URL) {
+  const { courses } = getContent(url);
+  return courses.items.map((item) => {
+    const facts = courseFacts.find((f) => f.id === item.id)!;
+    return { ...item, ...facts, ue: facts.theory + facts.practice };
+  });
+}

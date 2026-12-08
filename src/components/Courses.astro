@@ -1,9 +1,11 @@
 ---
-import { getContent } from "../i18n";
+import { getContent, getCourseItems } from "../i18n";
 import SectionHeader from "./SectionHeader.astro";
+import ContactLink from "./ContactLink.astro";
 
 const { courses, site } = getContent(Astro.url);
 const { program, catalog } = courses;
+const items = getCourseItems(Astro.url);
 ---
 
 <section class="section section--soft courses" id="kurse" aria-labelledby="kurse-title">
@@ -54,15 +56,42 @@ const { program, catalog } = courses;
     </div>
 
     <ul class="course-grid" data-courses>
-      {courses.items.map((item, i) => (
-        <li class:list={["course", { "course--program": item.inProgram }]} data-group={item.group} data-reveal style={`--reveal-delay: ${(i % 3) * 0.06}s`}>
+      {items.map((item, i) => (
+        <li class="course" data-group={item.group} data-reveal style={`--reveal-delay: ${(i % 3) * 0.06}s`}>
           <div class="course__top">
             <span class="course__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-            {item.inProgram && <span class="badge">{catalog.inProgram}</span>}
+            <span class:list={["badge", { "badge--soft": !item.inProgram }]}>{item.inProgram ? catalog.inProgram : catalog.onlyCourse}</span>
           </div>
           <h4 class="course__name">{item.name}</h4>
+          <p class="course__facts">
+            <strong>{item.ue} {catalog.unit}</strong>
+            <span>{catalog.theory} {item.theory} · {catalog.practice} {item.practice}</span>
+          </p>
+          <p class="course__price">{item.price} €</p>
           <p class="course__text">{item.text}</p>
-          <span class="course__tag">{courses.groups.find((g) => g.id === item.group)?.label}</span>
+
+          <details class="course__more">
+            <summary>{catalog.more}</summary>
+            <div class="course__details">
+              <h5>{catalog.learnTitle}</h5>
+              <ul class="leaf-list">
+                {item.learn.map((point) => <li>{point}</li>)}
+              </ul>
+              <h5>{catalog.goalTitle}</h5>
+              <p>{item.goal}</p>
+              <h5>{catalog.audienceTitle}</h5>
+              <p>{item.audience}</p>
+              <h5>{catalog.formatTitle}</h5>
+              <p>{item.id === "honig" ? catalog.honigFormat : catalog.format}</p>
+              <h5>{catalog.certTitle}</h5>
+              <p>{item.id === "honig" ? catalog.honigCert : catalog.cert}</p>
+            </div>
+          </details>
+
+          <div class="course__bottom">
+            <span class="course__tag">{courses.groups.find((g) => g.id === item.group)?.label}</span>
+            <ContactLink kind="wa" waText={site.ui.waCourse.replace("{name}", item.name)} class="btn btn--primary btn--sm">{catalog.enroll}</ContactLink>
+          </div>
         </li>
       ))}
     </ul>
@@ -217,6 +246,7 @@ const { program, catalog } = courses;
   }
 
   .course-grid {
+    align-items: start;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-4);
@@ -236,8 +266,6 @@ const { program, catalog } = courses;
     border-radius: var(--radius-md);
     transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
   }
-
-  .course--program { border-color: rgb(95 108 76 / 0.35); }
 
   .course[hidden] { display: none; }
 
@@ -271,9 +299,65 @@ const { program, catalog } = courses;
     color: var(--color-text-muted);
   }
 
+  .badge--soft {
+    background: var(--color-surface-2);
+    color: var(--color-brown);
+  }
+
+  .course__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
+
+  .course__facts strong { color: var(--color-text); }
+
+  .course__price {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-brown);
+    font-variant-numeric: lining-nums;
+  }
+
+  .course__more summary {
+    cursor: pointer;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .course__details {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+  }
+
+  .course__details h5 {
+    margin: var(--space-3) 0 0;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-sage-text);
+  }
+
+  .course__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
   .course__tag {
-    align-self: flex-start;
-    margin-top: auto;
     padding: 0.2rem 0.7rem;
     border-radius: var(--radius-pill);
     background: var(--color-surface);

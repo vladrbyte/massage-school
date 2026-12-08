@@ -1,9 +1,10 @@
 ---
-import { getContent, getLang, langHome } from "../i18n";
+import { getContent, getCourseItems, getLang, langHome } from "../i18n";
 
 const { site, training, faq } = getContent(Astro.url);
 const lang = getLang(Astro.url);
 const { contact, brand, seo } = site;
+const singleCourses = getCourseItems(Astro.url);
 
 const url = Astro.site ? new URL(langHome[lang], Astro.site).href : langHome[lang];
 const orgId = `${url}#organization`;
@@ -41,6 +42,14 @@ const graph = [
       url,
     },
   },
+  ...singleCourses.map((course) => ({
+    "@type": "Course",
+    name: course.name,
+    description: course.text,
+    inLanguage: lang,
+    provider: { "@id": orgId },
+    offers: { "@type": "Offer", price: String(course.price), priceCurrency: "EUR", url },
+  })),
   {
     "@type": "FAQPage",
     inLanguage: lang,
