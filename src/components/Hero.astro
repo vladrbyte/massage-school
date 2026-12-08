@@ -68,9 +68,9 @@ const { hero, cta } = site;
   .hero__swoosh {
     position: absolute;
     left: 0;
-    bottom: 0;
+    bottom: -28px;
     width: 100%;
-    height: calc(var(--hero-pad-bottom) * 1.3);
+    height: 60%;
     color: var(--color-gold);
     opacity: 0.45;
     pointer-events: none;
@@ -207,6 +207,7 @@ const { hero, cta } = site;
   }
 
   @media (max-width: 520px) {
+    .hero__swoosh { height: 220px; }
     .hero__actions .btn { flex: 1 1 100%; }
     .hero__media { padding: 0; }
     .hero__media :global(.hero__small) { display: none; }
