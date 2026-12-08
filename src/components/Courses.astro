@@ -120,7 +120,13 @@ const items = getCourseItems(Astro.url);
       return;
     }
     // click on the dimmed backdrop (the dialog element itself) closes it
-    if (target instanceof HTMLDialogElement) target.close();
+    if (target instanceof HTMLDialogElement) {
+      target.close();
+      return;
+    }
+    // a click anywhere on the card opens it, except on its own links and buttons
+    const card = target.closest<HTMLElement>(".course");
+    if (card && !target.closest("a, button, dialog")) card.querySelector("dialog")?.showModal();
   });
 
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
@@ -287,6 +293,7 @@ const items = getCourseItems(Astro.url);
     background: #fff;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-md);
+    cursor: pointer;
     transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
   }
 
