@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "test:photos": "node scripts/photo-tone.mjs check",
-    "photos:normalize": "node scripts/photo-tone.mjs normalize"
+    "photos:normalize": "node scripts/photo-tone.mjs normalize",
+    "test:text": "node scripts/check-text.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",

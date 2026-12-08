@@ -37,7 +37,7 @@ const items = getCourseItems(Astro.url);
     <header class="catalog__header" data-reveal>
       <h3 class="catalog__title">{catalog.title}</h3>
       <p class="catalog__lead">
-        <span class="badge" aria-hidden="true">{catalog.inProgram}</span>
+        <span class="badge" aria-hidden="true">{catalog.inProgram}</span>{" "}
         {catalog.lead}
       </p>
     </header>

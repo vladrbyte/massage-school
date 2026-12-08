@@ -2,7 +2,7 @@
   "about": {
     "eyebrow": "Über uns",
     "title": "Massage lernen – mit Ruhe, Praxis und persönlicher Begleitung",
-    "lead": "Seit über 15 Jahren unterrichten wir Massage, seit über 7 Jahren in Deutschland. In 220 Stunden lernen Sie Theorie und Technik der nichtmedizinischen Wellness- und Entspannungsmassage – und alles, was Sie für einen sicheren Start brauchen.",
+    "lead": "Über 15 Jahre Erfahrung in der Massage, davon über 7 Jahre in Deutschland. In 220 Stunden lernen Sie Theorie und Technik der nichtmedizinischen Wellness- und Entspannungsmassage – und alles, was Sie für einen sicheren Start brauchen.",
     "extras": {
       "title": "Mehr als Technik",
       "items": [
@@ -25,7 +25,7 @@
       {
         "icon": "studio",
         "name": "Präsenz",
-        "text": "Einzelunterricht mit der Kursleiterin in unserem Studio: theoretische Vorbereitung, Vorführung der Massagetechniken, praktisches Üben und persönliches Feedback."
+        "text": "Einzelunterricht oder Mini-Gruppe (2–4 Personen) mit der Kursleiterin in unserem Studio: theoretische Vorbereitung, Vorführung der Massagetechniken, praktisches Üben und persönliches Feedback."
       },
       {
         "icon": "mixed",
@@ -38,7 +38,7 @@
     "eyebrow": "Preis",
     "title": "Kompletter Lehrgang",
     "amount": "2.600 €",
-    "note": "220 Stunden: 50 Theorie, 149 Praxis, 21 Prüfungsvorbereitung und Prüfung",
+    "note": "220 Stunden: 50 Theorie, 170 Praxismodule",
     "formatsNote": "Der Preis gilt für alle drei Unterrichtsformate: online, vor Ort oder kombiniert.",
     "installments": "Ratenzahlung über 6 oder 12 Monate möglich",
     "includesTitle": "Inklusive",
@@ -58,7 +58,7 @@
       "Keine medizinische Vorbildung nötig",
       "Arbeitskleidung (wird individuell abgestimmt)"
     ],
-    "equipment": "Die Ausstattung – Schröpfgläser, Ohrkerzen, Massageöl, Steine für die Hot-Stone-Massage und eine Massageliege für die Übungsaufgaben – schaffen Sie nach und nach an, mit Beratung durch Ihre Kursleiterin."
+    "equipment": "Die Ausstattung – Schröpfgläser, Massageöl, Steine für die Hot-Stone-Massage und eine Massageliege für die Übungsaufgaben – schaffen Sie nach und nach an, mit Beratung durch Ihre Kursleiterin."
   },
   "certificate": {
     "eyebrow": "Abschluss",
@@ -68,7 +68,7 @@
     "careers": [
       "Wellness- und Spa-Salons",
       "Sportzentren",
-      "Physiotherapiepraxen",
+      "Physiotherapiepraxen (nur nichtmedizinische Wellness-Leistungen)",
       "Hotels",
       "Schwimmbäder und Thermen",
       "Eigenes Gewerbe"
