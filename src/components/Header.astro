@@ -19,7 +19,7 @@ const langs = [
       aria-expanded="false"
       data-nav-toggle
     >
-      <span class="visually-hidden">{ui.menuOpen}</span>
+      <span class="visually-hidden" data-nav-label data-open-text={ui.menuOpen} data-close-text={ui.menuClose}>{ui.menuOpen}</span>
       <span class="burger__line burger__line--top"></span>
       <span class="burger__line burger__line--bottom"></span>
     </button>
@@ -69,8 +69,11 @@ const langs = [
   const nav = document.querySelector<HTMLElement>("[data-nav]");
   const backdrop = document.querySelector<HTMLElement>("[data-nav-backdrop]");
 
+  const label = document.querySelector<HTMLElement>("[data-nav-label]");
+
   function setOpen(open: boolean) {
     toggle?.setAttribute("aria-expanded", String(open));
+    if (label) label.textContent = (open ? label.dataset.closeText : label.dataset.openText) ?? "";
     nav?.classList.toggle("is-open", open);
     if (backdrop) {
       if (open) backdrop.hidden = false;
@@ -91,7 +94,9 @@ const langs = [
   );
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") setOpen(false);
+    if (e.key !== "Escape" || toggle?.getAttribute("aria-expanded") !== "true") return;
+    setOpen(false);
+    toggle.focus();
   });
 
   const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 8);
@@ -156,6 +161,7 @@ const langs = [
   .brand {
     display: flex;
     align-items: center;
+    min-height: var(--target-min);
     gap: var(--space-3);
     margin-right: auto;
     text-decoration: none;
@@ -188,7 +194,7 @@ const langs = [
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    font-size: 0.72rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;

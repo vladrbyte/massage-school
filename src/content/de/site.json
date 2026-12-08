@@ -22,14 +22,38 @@
     "tiktok": "https://www.tiktok.com/@massageschule.iman"
   },
   "nav": [
-    { "label": "Über uns", "href": "/#ueber-uns" },
-    { "label": "Kurse", "href": "/#kurse" },
-    { "label": "Ablauf", "href": "/#ablauf" },
-    { "label": "Preis", "href": "/#preis" },
-    { "label": "Team", "href": "/#team" },
-    { "label": "FAQ", "href": "/#faq" },
-    { "label": "Massage", "href": "/#massage" },
-    { "label": "Kontakt", "href": "/#kontakt" }
+    {
+      "label": "Über uns",
+      "href": "/#ueber-uns"
+    },
+    {
+      "label": "Kurse",
+      "href": "/#kurse"
+    },
+    {
+      "label": "Ablauf",
+      "href": "/#ablauf"
+    },
+    {
+      "label": "Preis",
+      "href": "/#preis"
+    },
+    {
+      "label": "Team",
+      "href": "/#team"
+    },
+    {
+      "label": "FAQ",
+      "href": "/#faq"
+    },
+    {
+      "label": "Massage",
+      "href": "/#massage"
+    },
+    {
+      "label": "Kontakt",
+      "href": "/#kontakt"
+    }
   ],
   "cta": {
     "primary": "Beratung vereinbaren",
@@ -42,10 +66,26 @@
     "lead": "220 Stunden Theorie und Praxis, ein Zeitplan, der zu Ihrem Leben passt, und ein privatrechtliches Zertifikat zum Abschluss des Lehrgangs.",
     "secondary": "Kurse ansehen",
     "facts": [
-      { "value": "220", "unit": "Std.", "label": "Theorie & Praxis" },
-      { "value": "15+", "unit": "Jahre", "label": "Erfahrung, davon 7+ in Deutschland" },
-      { "value": "DE · RU", "unit": "", "label": "Unterricht & Prüfung" },
-      { "value": "6 / 12", "unit": "Monate", "label": "Ratenzahlung möglich" }
+      {
+        "value": "220",
+        "unit": "Std.",
+        "label": "Theorie & Praxis"
+      },
+      {
+        "value": "15+",
+        "unit": "Jahre",
+        "label": "Erfahrung, davon 7+ in Deutschland"
+      },
+      {
+        "value": "DE · RU",
+        "unit": "",
+        "label": "Unterricht & Prüfung"
+      },
+      {
+        "value": "6 / 12",
+        "unit": "Monate",
+        "label": "Ratenzahlung möglich"
+      }
     ],
     "card": {
       "title": "Start jederzeit",
@@ -60,7 +100,12 @@
     "eyebrow": "Massage genießen",
     "title": "Massage-Termine bei unseren Kursteilnehmer/innen",
     "text": "Unsere Kursteilnehmer/innen massieren unter Aufsicht ihrer Kursleiterin – mit viel Sorgfalt und Aufmerksamkeit. So unterstützen Sie die Teilnehmer/innen beim Üben und gönnen sich gleichzeitig eine Auszeit.",
-    "items": ["Ganzkörpermassage", "Kopf- und Fußmassage", "Hot-Stone-Massage", "Gesichtsmassage"],
+    "items": [
+      "Ganzkörpermassage",
+      "Kopf- und Fußmassage",
+      "Hot-Stone-Massage",
+      "Gesichtsmassage"
+    ],
     "note": "Preise und freie Termine auf Anfrage.",
     "cta": "Termin per WhatsApp anfragen",
     "alt": "Kursleiterin Ksenia korrigiert die Handführung eines Kursteilnehmers bei einer Rückenmassage"
@@ -73,21 +118,36 @@
       "name": "Ihr Name",
       "contact": "Telefon oder E-Mail",
       "interest": "Ich interessiere mich für",
-      "interestOptions": ["Den kompletten Lehrgang (220 Stunden)", "Einen bestimmten Kurs", "Einen Massage-Termin", "Etwas anderes"],
+      "interestOptions": [
+        "Den kompletten Lehrgang (220 Stunden)",
+        "Einen bestimmten Kurs",
+        "Einen Massage-Termin",
+        "Etwas anderes"
+      ],
       "message": "Nachricht (optional)",
       "consent": "Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Mehr dazu in der",
       "consentLink": "Datenschutzerklärung",
       "submit": "Anfrage senden",
       "success": "Danke! Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage – bitte dort noch auf „Senden“ tippen.",
-      "error": "Bitte füllen Sie die markierten Felder aus."
+      "error": "Bitte füllen Sie die markierten Felder aus.",
+      "errorField": "Bitte füllen Sie dieses Feld aus.",
+      "errorConsent": "Bitte stimmen Sie der Datenschutzerklärung zu.",
+      "fallback": "Öffnet sich kein E-Mail-Programm? Schreiben Sie uns einfach per",
+      "fallbackLink": "WhatsApp"
     },
     "routeLabel": "Route planen"
   },
   "footer": {
     "text": "Private Wellness- und Massagelehrgänge sowie Massage-Termine in Nürnberg.",
     "legal": [
-      { "label": "Impressum", "href": "/impressum" },
-      { "label": "Datenschutz", "href": "/datenschutz" }
+      {
+        "label": "Impressum",
+        "href": "/impressum"
+      },
+      {
+        "label": "Datenschutz",
+        "href": "/datenschutz"
+      }
     ]
   },
   "sticky": {
@@ -123,6 +183,11 @@
     "mailName": "Name",
     "mailContact": "Kontakt",
     "mailInterest": "Interesse",
-    "certNote": "Privatrechtliches Zertifikat"
+    "certNote": "Privatrechtliches Zertifikat",
+    "newTab": "öffnet in neuem Tab",
+    "hintTel": "startet einen Anruf",
+    "hintMail": "öffnet das E-Mail-Programm",
+    "hintWa": "öffnet WhatsApp in neuem Tab",
+    "menuClose": "Menü schließen"
   }
 }

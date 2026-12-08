@@ -18,6 +18,7 @@
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-body: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
+  --fs-xs: 0.8125rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
   --fs-lead: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
@@ -45,6 +46,7 @@
   --container: 1180px;
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
   --header-h: 76px;
+  --target-min: 44px;
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
