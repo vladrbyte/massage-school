@@ -51,9 +51,9 @@ const FORM_ENDPOINT = "";
         <div>
           <h3 class="visit__title">{ui.studio}</h3>
           <address class="visit__address">
-            <a href={routeUrl} target="_blank" rel="noopener">{contact.street},<br />{contact.zip} {contact.city}</a>
+            <a href={routeUrl} target="_blank" rel="noopener">{contact.street},<br />{contact.zip} {contact.city}<span class="visually-hidden"> ({ui.newTab})</span></a>
           </address>
-          <a class="visit__route" href={routeUrl} target="_blank" rel="noopener">{cs.routeLabel} →</a>
+          <a class="visit__route" href={routeUrl} target="_blank" rel="noopener">{cs.routeLabel} →<span class="visually-hidden"> ({ui.newTab})</span></a>
         </div>
         <div>
           <h3 class="visit__title">{ui.hours}</h3>
@@ -76,11 +76,13 @@ const FORM_ENDPOINT = "";
       <div class="field">
         <label for="f-name">{f.name}</label>
         <input id="f-name" name="name" type="text" autocomplete="name" required />
+        <p class="field__error" id="err-name" data-error hidden>{f.errorField}</p>
       </div>
 
       <div class="field">
         <label for="f-contact">{f.contact}</label>
         <input id="f-contact" name="contact" type="text" autocomplete="email" inputmode="email" required />
+        <p class="field__error" id="err-contact" data-error hidden>{f.errorField}</p>
       </div>
 
       <div class="field">
@@ -102,12 +104,14 @@ const FORM_ENDPOINT = "";
 
       <label class="consent">
         <input type="checkbox" name="consent" required />
-        <span>{f.consent} <a href={withBase("/datenschutz")} hreflang="de">{f.consentLink}</a>.</span>
+        <span>{f.consent} <a href={withBase(lang === "ru" ? "/ru/datenschutz" : "/datenschutz")}>{f.consentLink}</a>.</span>
       </label>
+      <p class="field__error" id="err-consent" data-error hidden>{f.errorConsent}</p>
 
       <button class="btn btn--primary form__submit" type="submit">{f.submit}</button>
 
       <p class="form__status" role="status" aria-live="polite" data-status hidden></p>
+      <p class="form__fallback" data-fallback hidden>{f.fallback} <ContactLink kind="wa">{f.fallbackLink}</ContactLink>.</p>
       <template data-msg-success>{f.success}</template>
       <template data-msg-error>{f.error}</template>
       <template data-msg-sent>{ui.formSent}</template>
@@ -145,8 +149,18 @@ const FORM_ENDPOINT = "";
       let valid = true;
       form.querySelectorAll<HTMLInputElement>("[required]").forEach((field) => {
         const ok = field.type === "checkbox" ? field.checked : field.value.trim() !== "";
-        field.closest(".field, .consent")?.classList.toggle("is-invalid", !ok);
-        if (!ok) valid = false;
+        const wrap = field.closest(".field, .consent");
+        wrap?.classList.toggle("is-invalid", !ok);
+        const error = (wrap?.querySelector("[data-error]") ?? wrap?.nextElementSibling) as HTMLElement | null;
+        if (error?.hasAttribute("data-error")) error.hidden = ok;
+        if (ok) {
+          field.removeAttribute("aria-invalid");
+          field.removeAttribute("aria-describedby");
+        } else {
+          field.setAttribute("aria-invalid", "true");
+          if (error?.id) field.setAttribute("aria-describedby", error.id);
+          valid = false;
+        }
       });
 
       if (!valid) {
@@ -186,10 +200,18 @@ const FORM_ENDPOINT = "";
       window.location.href =
         `mailto:${decodeContact(form.dataset.email ?? "")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       show(msg("success"), "ok");
+      form.querySelector<HTMLElement>("[data-fallback]")!.hidden = false;
     });
 
     form.addEventListener("input", (e) => {
-      (e.target as HTMLElement).closest(".is-invalid")?.classList.remove("is-invalid");
+      const field = e.target as HTMLElement;
+      const wrap = field.closest(".is-invalid");
+      if (!wrap) return;
+      wrap.classList.remove("is-invalid");
+      field.removeAttribute("aria-invalid");
+      field.removeAttribute("aria-describedby");
+      const error = (wrap.querySelector("[data-error]") ?? wrap.nextElementSibling) as HTMLElement | null;
+      if (error?.hasAttribute("data-error")) error.hidden = true;
     });
   }
 </script>
@@ -245,7 +267,7 @@ const FORM_ENDPOINT = "";
 
   .channel__label {
     display: block;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -368,6 +390,17 @@ const FORM_ENDPOINT = "";
 
   .form__status[data-kind="ok"] { background: #eef1e6; color: var(--color-accent-hover); }
   .form__status[data-kind="error"] { background: #f8e9e4; color: #8f3f2c; }
+
+  .field__error {
+    margin-top: var(--space-1);
+    font-size: var(--fs-sm);
+    color: #8f3f2c;
+  }
+
+  .form__fallback {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+  }
 
   .hp {
     position: absolute;

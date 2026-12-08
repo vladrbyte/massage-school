@@ -12,6 +12,7 @@ interface Props {
 const { kind, waText, showValue = false, ...attrs } = Astro.props;
 const { site } = getContent(Astro.url);
 const encoded = encodeContact(contactTarget(site.contact, kind, waText));
+const hint = { tel: site.ui.hintTel, mail: site.ui.hintMail, wa: site.ui.hintWa }[kind];
 const display = showValue ? encodeContact(kind === "tel" ? site.contact.phone : site.contact.email) : undefined;
 ---
 
@@ -21,7 +22,7 @@ const display = showValue ? encodeContact(kind === "tel" ? site.contact.phone : 
   data-contact-new={kind === "wa" ? "" : undefined}
   data-contact-show={display}
   {...attrs}
-><slot /></a>
+><slot />{!showValue && <span class="visually-hidden"> ({hint})</span>}</a>
 
 <script>
   import { decodeContact } from "../lib/contact";

@@ -178,7 +178,7 @@ a { color: inherit; }
 }
 
 .btn--sm {
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 var(--space-5);
   font-size: var(--fs-sm);
 }
@@ -190,4 +190,12 @@ a { color: inherit; }
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+@media print {
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

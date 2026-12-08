@@ -48,7 +48,7 @@ const graph = [
     description: course.text,
     inLanguage: lang,
     provider: { "@id": orgId },
-    offers: { "@type": "Offer", price: String(course.price), priceCurrency: "EUR", url },
+    offers: { "@type": "Offer", price: String(course.price), priceCurrency: "EUR", url: `${url}#kurse` },
   })),
   {
     "@type": "FAQPage",

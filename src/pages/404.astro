@@ -1,0 +1,12 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { withBase } from "../i18n";
+---
+
+<Legal title="Seite nicht gefunden · Страница не найдена">
+  <p>Diese Seite gibt es nicht (mehr). Bitte prüfen Sie die Adresse oder gehen Sie zurück zur Startseite.</p>
+  <p><a href={withBase("/")}>Zur Startseite</a></p>
+
+  <p>Такой страницы нет. Проверьте адрес или вернитесь на главную.</p>
+  <p><a href={withBase("/ru/")}>На главную</a></p>
+</Legal>

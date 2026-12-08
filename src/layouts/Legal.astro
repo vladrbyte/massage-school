@@ -13,7 +13,7 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<Base title={`${title} – ${site.brand.name}`} description={`${title} der ${site.brand.tagline}.`}>
+<Base title={`${title} – ${site.brand.name}`} description={`${title} – ${site.brand.name}`}>
   <Header />
   <main id="main" class="legal">
     <div class="container legal__inner">
