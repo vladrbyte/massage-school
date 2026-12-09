@@ -18,19 +18,19 @@
     "title": "So findet der Unterricht statt",
     "items": [
       {
-        "icon": "online",
-        "name": "Online",
-        "text": "Für alle, die neue Massagetechniken erlernen, ihre beruflichen Fähigkeiten erweitern oder vorhandenes Wissen vertiefen möchten. Unterricht mit der Kursleiterin, praktische Empfehlungen und ein Zertifikat zum Abschluss des Kurses."
-      },
-      {
         "icon": "studio",
         "name": "Präsenz",
-        "text": "Einzelunterricht oder Mini-Gruppe (2–4 Personen) mit der Kursleiterin in unserem Studio: theoretische Vorbereitung, Vorführung der Massagetechniken, praktisches Üben und persönliches Feedback."
+        "text": "Alles vor Ort in unserem Studio: Theorie, Vorführung der Massagetechniken, praktisches Üben, persönliches Feedback und Abschlussprüfung. Einzelunterricht oder Mini-Gruppe (2–4 Personen)."
+      },
+      {
+        "icon": "online",
+        "name": "Kombiniert: Theorie live online",
+        "text": "Die Theorie lernen Sie online – live in der Videokonferenz mit der Kursleiterin. Praktischer Unterricht, Üben der Massagetechniken, Überprüfung der Fertigkeiten und Abschlussprüfung finden immer vor Ort im Studio statt."
       },
       {
         "icon": "mixed",
-        "name": "Kombiniert",
-        "text": "Theorie online mit Lernmaterialien und Beratung durch die Kursleiterin. Praktischer Unterricht, Üben der Massagetechniken und Überprüfung der Fertigkeiten – vor Ort im Studio."
+        "name": "Kombiniert: Theorie als Aufzeichnung",
+        "text": "Die Theorie lernen Sie online anhand von Aufzeichnungen und unseren Lernmaterialien, mit Beratung durch die Kursleiterin. Praktischer Unterricht, Üben der Massagetechniken, Überprüfung der Fertigkeiten und Abschlussprüfung finden immer vor Ort im Studio statt."
       }
     ]
   },
@@ -39,7 +39,7 @@
     "title": "Kompletter Lehrgang",
     "amount": "2.600 €",
     "note": "220 Stunden: 50 Theorie, 170 Praxismodule",
-    "formatsNote": "Der Preis gilt für alle drei Unterrichtsformate: online, vor Ort oder kombiniert.",
+    "formatsNote": "Der Preis ist für alle drei Formate gleich. Praktische Übungen und Abschlussprüfung finden immer vor Ort statt.",
     "installments": "Ratenzahlung über 6 oder 12 Monate möglich",
     "includesTitle": "Inklusive",
     "includes": [
@@ -83,7 +83,7 @@
     "items": [
       {
         "title": "Lernen",
-        "text": "Unterricht besuchen und Video-Lektionen ansehen – wann es Ihnen passt, immer mit Unterstützung Ihrer Kursleiterin."
+        "text": "Theorie live online oder per Aufzeichnung lernen, Praxis im Studio – immer mit Unterstützung Ihrer Kursleiterin."
       },
       {
         "title": "Üben",

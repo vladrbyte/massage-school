@@ -24,6 +24,7 @@ const { contact } = site;
     {contact.owner}<br />{" "}
     {contact.street}, 1-й этаж<br />{" "}
     {contact.zip} {contact.city}<br />{" "}
+    Телефон: <a href={contact.phoneHref}>{contact.phone}</a><br />{" "}
     E-mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
   </address>
   <p>Уполномоченный по защите данных не назначен, так как законной обязанности для этого нет.</p>

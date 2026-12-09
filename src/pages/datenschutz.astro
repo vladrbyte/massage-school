@@ -20,6 +20,7 @@ const { contact } = site;
     {contact.owner}<br />{" "}
     {contact.street}, 1. OG<br />{" "}
     {contact.zip} {contact.city}<br />{" "}
+    Telefon: <a href={contact.phoneHref}>{contact.phone}</a><br />{" "}
     E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
   </address>
   <p>Ein Datenschutzbeauftragter ist nicht bestellt, da hierzu keine gesetzliche Pflicht besteht.</p>

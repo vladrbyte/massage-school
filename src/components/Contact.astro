@@ -1,6 +1,6 @@
 ---
 import { getContent, getLang, withBase } from "../i18n";
-import { encodeContact, mapsUrl } from "../lib/contact";
+import { mapsUrl } from "../lib/contact";
 import ContactLink from "./ContactLink.astro";
 import Icon from "./Icon.astro";
 import ExternalLink from "./ExternalLink.astro";
@@ -68,7 +68,7 @@ const FORM_ENDPOINT = "";
       class="form"
       data-contact-form
       data-endpoint={FORM_ENDPOINT}
-      data-email={encodeContact(contact.email)}
+      data-email={contact.email}
       data-lang={lang}
       novalidate
       data-reveal
@@ -126,8 +126,6 @@ const FORM_ENDPOINT = "";
 </section>
 
 <script>
-  import { decodeContact } from "../lib/contact";
-
   const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
 
   if (form) {
@@ -199,7 +197,7 @@ const FORM_ENDPOINT = "";
       const body =
         `${msg("name")}: ${payload.name}\n${msg("contact")}: ${payload.contact}\n${msg("interest")}: ${payload.interest}\n\n${payload.message}`;
       window.location.href =
-        `mailto:${decodeContact(form.dataset.email ?? "")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        `mailto:${form.dataset.email ?? ""}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       show(msg("success"), "ok");
       form.querySelector<HTMLElement>("[data-fallback]")!.hidden = false;
     });
