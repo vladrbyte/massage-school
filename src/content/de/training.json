@@ -60,7 +60,17 @@
       "Keine medizinische Vorbildung nötig",
       "Arbeitskleidung (wird individuell abgestimmt)"
     ],
-    "equipment": "Die Ausstattung – Schröpfgläser, Massageöl, Steine für die Hot-Stone-Massage und eine Massageliege für die Übungsaufgaben – schaffen Sie nach und nach an, mit Beratung durch Ihre Kursleiterin."
+    "equipment": "Die Ausstattung – Schröpfgläser, Massageöl, Steine für die Hot-Stone-Massage und eine Massageliege für die Übungsaufgaben – schaffen Sie nach und nach an, mit Beratung durch Ihre Kursleiterin.",
+    "path": {
+      "title": "So läuft der Lehrgang ab",
+      "items": [
+        "Start jederzeit, mit individuellem Zeitplan",
+        "Einzelunterricht oder Mini-Gruppe (2–4 Personen)",
+        "Theorie online – live oder als Aufzeichnung",
+        "Praxis und Abschlussprüfung immer vor Ort",
+        "Zertifikat des Zentrums"
+      ]
+    }
   },
   "certificate": {
     "eyebrow": "Abschluss",

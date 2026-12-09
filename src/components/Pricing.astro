@@ -37,6 +37,10 @@ const { price, requirements } = training;
           </li>
         ))}
       </ul>
+      <h3 class="req-card__title req-card__title--path">{requirements.path.title}</h3>
+      <ol class="path-list">
+        {requirements.path.items.map((item) => <li>{item}</li>)}
+      </ol>
       <p class="req-card__equipment">{requirements.equipment}</p>
     </article>
   </div>
@@ -164,6 +168,39 @@ const { price, requirements } = training;
     flex-shrink: 0;
     margin-top: 3px;
     color: var(--color-sage-text);
+  }
+
+  .req-card__title--path { margin-top: var(--space-6); }
+
+  .path-list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: path;
+  }
+
+  .path-list li {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    counter-increment: path;
+  }
+
+  .path-list li::before {
+    content: counter(path);
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid var(--color-sage-text);
+    border-radius: 50%;
+    color: var(--color-sage-text);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1.4rem;
+    text-align: center;
+    margin-top: 2px;
   }
 
   .req-card__equipment {
