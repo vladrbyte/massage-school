@@ -14,6 +14,7 @@ const { price, requirements } = training;
       <p class="price-card__note">{price.note}</p>
       <p class="price-card__note">{price.formatsNote}</p>
       <p class="price-card__badge">{price.installments}</p>
+      <p class="price-card__single">{price.singleNote} <a href="#einzelkurse">{price.singleLink}</a></p>
 
       <h3 class="price-card__subtitle">{price.includesTitle}</h3>
       <ul class="leaf-list price-card__list">
@@ -95,6 +96,14 @@ const { price, requirements } = training;
     margin-top: var(--space-2);
     color: rgb(246 238 225 / 0.92);
   }
+
+  .price-card__single {
+    margin-top: var(--space-3);
+    font-size: var(--fs-sm);
+    color: rgb(246 238 225 / 0.92);
+  }
+
+  .price-card__single a { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
 
   .price-card__badge {
     display: inline-block;

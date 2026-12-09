@@ -36,7 +36,7 @@ const items = getCourseItems(Astro.url);
       <p class="program__total">{courses.totalNote}</p>
     </div>
 
-    <header class="catalog__header" data-reveal>
+    <header class="catalog__header" id="einzelkurse" data-reveal>
       <h3 class="catalog__title">{catalog.title}</h3>
       <p class="catalog__lead">
         <span class="badge" aria-hidden="true">{catalog.inProgram}</span>{" "}

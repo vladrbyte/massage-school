@@ -1,6 +1,5 @@
 ---
 import Legal from "../layouts/Legal.astro";
-import ContactLink from "../components/ContactLink.astro";
 import site from "../content/de/site.json";
 
 const { contact } = site;
@@ -21,8 +20,7 @@ const { contact } = site;
     {contact.owner}<br />{" "}
     {contact.street}, 1. OG<br />{" "}
     {contact.zip} {contact.city}<br />{" "}
-    Telefon: <ContactLink kind="tel" showValue>…</ContactLink><br />{" "}
-    E-Mail: <ContactLink kind="mail" showValue>…</ContactLink>
+    E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
   </address>
   <p>Ein Datenschutzbeauftragter ist nicht bestellt, da hierzu keine gesetzliche Pflicht besteht.</p>
 

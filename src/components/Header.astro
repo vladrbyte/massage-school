@@ -39,7 +39,7 @@ const langs = [
     </a>
 
     <div class="header__actions">
-      <div class="lang" aria-label={ui.language}>
+      <div class="lang" role="group" aria-label={ui.language}>
         {langs.map((l, i) => (
           <>
             {i > 0 && <span class="lang__sep" aria-hidden="true">/</span>}

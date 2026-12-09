@@ -1,6 +1,5 @@
 ---
 import Legal from "../layouts/Legal.astro";
-import ContactLink from "../components/ContactLink.astro";
 import site from "../content/de/site.json";
 
 const { contact } = site;
@@ -21,8 +20,7 @@ const { contact } = site;
 
   <h2>Kontakt</h2>
   <p>
-    Telefon: <ContactLink kind="tel" showValue>…</ContactLink><br />{" "}
-    E-Mail: <ContactLink kind="mail" showValue>…</ContactLink>
+    E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
   </p>
 
   <h2>Angaben zum Gewerbe</h2>
