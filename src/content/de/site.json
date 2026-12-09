@@ -74,7 +74,7 @@
       {
         "value": "15+",
         "unit": "Jahre",
-        "label": "Erfahrung, davon 7+ in Deutschland"
+        "label": "Erfahrung, davon 6+ in Deutschland"
       },
       {
         "value": "DE · RU",
@@ -89,7 +89,7 @@
     ],
     "card": {
       "title": "Start jederzeit",
-      "text": "Sie beginnen, wann es Ihnen passt – mit individuellem Zeitplan."
+      "text": "Sie beginnen, wann es Ihnen passt – mit individuellem Zeitplan, im Einzelunterricht oder in Mini-Gruppen (2–4 Personen)."
     },
     "alt": {
       "main": "Kursleiterin Ksenia leitet einen Kursteilnehmer bei einer Fuß- und Beinmassage an",
@@ -98,17 +98,47 @@
   },
   "services": {
     "eyebrow": "Massage genießen",
-    "title": "Massage-Termine bei unseren Kursteilnehmer/innen",
-    "text": "Unsere Kursteilnehmer/innen massieren unter Aufsicht ihrer Kursleiterin – mit viel Sorgfalt und Aufmerksamkeit. So unterstützen Sie die Teilnehmer/innen beim Üben und gönnen sich gleichzeitig eine Auszeit.",
-    "items": [
-      "Ganzkörpermassage",
-      "Kopf- und Fußmassage",
-      "Hot-Stone-Massage",
-      "Gesichtsmassage"
-    ],
-    "note": "60 € pro 60 Minuten. Freie Termine auf Anfrage.",
-    "cta": "Termin per WhatsApp anfragen",
-    "alt": "Kursleiterin Ksenia korrigiert die Handführung eines Kursteilnehmers bei einer Rückenmassage"
+    "title": "Massage-Termine",
+    "lead": "Zwei Möglichkeiten, sich eine Auszeit zu gönnen.",
+    "cards": [
+      {
+        "id": "ksenia",
+        "badge": "Nur für Frauen",
+        "title": "Massage bei Ksenia",
+        "text": "Persönliche Massage bei Ksenia, der Gründerin und Leiterin des Zentrums – ausschließlich für Frauen, nach Terminvereinbarung.",
+        "note": "Preis auf Anfrage.",
+        "cta": "Termin per WhatsApp anfragen",
+        "waText": "Hallo! Ich möchte gern einen Massage-Termin bei Ksenia vereinbaren.",
+        "alt": "Kursleiterin Ksenia massiert den Rücken einer Kundin mit einem Massagegerät",
+        "items": [
+          "Klassische Massage",
+          "Rückenmassage",
+          "Nacken- und Schultermassage",
+          "Lymphdrainage",
+          "Anti-Cellulite-Massage",
+          "Thai-Massage",
+          "Schwangerenmassage",
+          "Faszienmassage",
+          "Weitere Arten auf Anfrage"
+        ]
+      },
+      {
+        "id": "students",
+        "title": "Massage bei unseren Kursteilnehmer/innen",
+        "text": "Unsere Kursteilnehmer/innen massieren unter Aufsicht ihrer Kursleiterin – mit viel Sorgfalt und Aufmerksamkeit. So unterstützen Sie die Teilnehmer/innen beim Üben und gönnen sich gleichzeitig eine Auszeit.",
+        "items": [
+          "Ganzkörpermassage",
+          "Kopf- und Fußmassage",
+          "Hot-Stone-Massage",
+          "Gesichtsmassage"
+        ],
+        "note": "60 € pro 60 Minuten. Freie Termine auf Anfrage.",
+        "cta": "Termin per WhatsApp anfragen",
+        "waText": "Hallo! Ich möchte gern einen Massage-Termin bei einer Kursteilnehmerin oder einem Kursteilnehmer vereinbaren.",
+        "alt": "Kursleiterin Ksenia korrigiert die Handführung eines Kursteilnehmers bei einer Rückenmassage",
+        "badge": "Unter Aufsicht der Kursleiterin"
+      }
+    ]
   },
   "contactSection": {
     "eyebrow": "Kontakt",
@@ -176,7 +206,6 @@
     "backHome": "← Zur Startseite",
     "close": "Schließen",
     "waCourse": "Hallo! Ich interessiere mich für den Kurs „{name}“.",
-    "waMassage": "Hallo! Ich möchte gern einen Massage-Termin vereinbaren.",
     "formSent": "Danke! Wir melden uns bald bei Ihnen.",
     "formFailed": "Leider ist etwas schiefgelaufen. Bitte rufen Sie uns an oder schreiben Sie per WhatsApp.",
     "mailSubject": "Anfrage",
