@@ -109,7 +109,18 @@
         "note": "Preis auf Anfrage.",
         "cta": "Termin per WhatsApp anfragen",
         "waText": "Hallo! Ich möchte gern einen Massage-Termin bei Ksenia vereinbaren.",
-        "alt": "Kursleiterin Ksenia massiert den Rücken einer Kundin mit einem Massagegerät"
+        "alt": "Kursleiterin Ksenia massiert den Rücken einer Kundin mit einem Massagegerät",
+        "items": [
+          "Klassische Massage",
+          "Rückenmassage",
+          "Nacken- und Schultermassage",
+          "Lymphdrainage",
+          "Anti-Cellulite-Massage",
+          "Thai-Massage",
+          "Schwangerenmassage",
+          "Faszienmassage",
+          "Weitere Arten auf Anfrage"
+        ]
       },
       {
         "id": "students",
