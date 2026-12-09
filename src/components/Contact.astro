@@ -294,7 +294,9 @@ const FORM_ENDPOINT = "";
   .visit__address :global(a:hover) { text-decoration: underline; }
 
   :global(.visit__route) {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
     margin-top: var(--space-2);
     font-weight: 600;
     color: var(--color-accent);
@@ -363,7 +365,8 @@ const FORM_ENDPOINT = "";
   .consent {
     display: flex;
     gap: var(--space-3);
-    align-items: flex-start;
+    align-items: center;
+    min-height: var(--target-min);
     font-size: var(--fs-sm);
     color: var(--color-text-muted);
     line-height: 1.5;
@@ -371,9 +374,8 @@ const FORM_ENDPOINT = "";
 
   .consent input {
     flex-shrink: 0;
-    width: 20px;
-    height: 20px;
-    margin-top: 1px;
+    width: 24px;
+    height: 24px;
     accent-color: var(--color-accent);
   }
 
