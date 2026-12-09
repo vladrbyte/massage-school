@@ -1,14 +1,9 @@
-// Contact values never appear in the HTML as plain tel:/mailto: links: they are
-// reversed + base64 encoded at build time and decoded in the browser on click,
-// so address-harvesting bots reading raw HTML find nothing.
 export type ContactKind = "tel" | "mail" | "wa";
 
-export function encodeContact(value: string): string {
-  return btoa([...value].reverse().join(""));
-}
-
-export function decodeContact(encoded: string): string {
-  return [...atob(encoded)].reverse().join("");
+// Numeric HTML entities: invisible for people, browsers and screen readers, but a simple
+// address harvester that scans the raw HTML for "name@host" finds nothing.
+export function obfuscate(value: string): string {
+  return [...value].map((char) => `&#${char.codePointAt(0)};`).join("");
 }
 
 interface ContactData {

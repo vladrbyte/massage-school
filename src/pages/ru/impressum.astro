@@ -1,6 +1,7 @@
 ---
 import Legal from "../../layouts/Legal.astro";
 import ContactLink from "../../components/ContactLink.astro";
+import { obfuscate } from "../../lib/contact";
 import site from "../../content/ru/site.json";
 import { withBase } from "../../i18n";
 
@@ -25,8 +26,8 @@ const { contact } = site;
 
   <h2>Контакты</h2>
   <p>
-    Телефон: <ContactLink kind="tel" showValue>…</ContactLink><br />{" "}
-    E-mail: <ContactLink kind="mail" showValue>…</ContactLink>
+    Телефон: <a href={contact.phoneHref}>{contact.phone}</a><br />{" "}
+    E-mail: <ContactLink kind="mail"><Fragment set:html={obfuscate(contact.email)} /></ContactLink>
   </p>
 
   <h2>Сведения о предпринимательской деятельности</h2>

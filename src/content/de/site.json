@@ -12,7 +12,7 @@
     "phoneHref": "tel:+4917662600510",
     "whatsapp": "https://wa.me/4917662600510",
     "owner": "Kseniia Kruhliakova-Neulinger",
-    "email": "ksu.krug@gmail.com",
+    "email": "wema.nuernberg@gmail.com",
     "street": "Turnerheimstraße 45",
     "zip": "90441",
     "city": "Nürnberg",
@@ -64,7 +64,7 @@
     "titleStart": "Werden Sie",
     "titleAccent": "Wellness- und Massagepraktiker/in",
     "lead": "220 Stunden Theorie und Praxis, ein Zeitplan, der zu Ihrem Leben passt, und ein privatrechtliches Zertifikat zum Abschluss des Lehrgangs.",
-    "secondary": "Kurse ansehen",
+    "secondary": "Einzelkurse ab 200 €",
     "facts": [
       {
         "value": "220",
@@ -106,7 +106,7 @@
       "Hot-Stone-Massage",
       "Gesichtsmassage"
     ],
-    "note": "Preise und freie Termine auf Anfrage.",
+    "note": "60 € pro 60 Minuten. Freie Termine auf Anfrage.",
     "cta": "Termin per WhatsApp anfragen",
     "alt": "Kursleiterin Ksenia korrigiert die Handführung eines Kursteilnehmers bei einer Rückenmassage"
   },
@@ -185,8 +185,6 @@
     "mailInterest": "Interesse",
     "certNote": "Privatrechtliches Zertifikat",
     "newTab": "öffnet in neuem Tab",
-    "hintTel": "startet einen Anruf",
-    "hintMail": "öffnet das E-Mail-Programm",
     "hintWa": "öffnet WhatsApp in neuem Tab",
     "menuClose": "Menü schließen"
   }
