@@ -1,7 +1,7 @@
 {
   "eyebrow": "Kurse",
-  "title": "10 Massagemodule in einer Ausbildung – inklusive eines Wahlmoduls",
-  "lead": "Alle Module gehören zur 220-stündigen Ausbildung:",
+  "title": "10 Massagemodule im Lehrgang – inklusive eines Wahlmoduls",
+  "lead": "Alle Module gehören zum 220-stündigen Lehrgang:",
   "totalNote": "50 Stunden Theorie + 170 Stunden Praxismodule = 220 Stunden.",
   "program": {
     "colNum": "Nr.",
@@ -57,7 +57,7 @@
   },
   "catalog": {
     "title": "Einzelkurse",
-    "lead": "Alle Kurse sind einzeln buchbar – ab 200 €, im Einzelunterricht oder in Mini-Gruppen mit 2–4 Personen. Nach erfolgreichem Abschluss erhalten Sie ein Zertifikat des Zentrums. Mit „Im Lehrgang“ markierte Kurse sind auch Teil der 220-stündigen Ausbildung; ihr Umfang dort kann abweichen (siehe Tabelle).",
+    "lead": "Alle Kurse sind einzeln buchbar – ab 200 €, im Einzelunterricht oder in Mini-Gruppen mit 2–4 Personen. Nach erfolgreichem Abschluss erhalten Sie ein Zertifikat des Zentrums. Mit „Im Lehrgang“ markierte Kurse sind auch Teil des 220-stündigen Lehrgangs; ihr Umfang dort kann abweichen (siehe Tabelle).",
     "inProgram": "Im Lehrgang",
     "onlyCourse": "Nur als Einzelkurs",
     "unit": "UE",
