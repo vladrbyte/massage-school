@@ -4,10 +4,6 @@ import { langHome, withBase } from "../i18n";
 const pages = [
   { path: langHome.de, alternates: { de: langHome.de, ru: langHome.ru, "x-default": langHome.de } },
   { path: langHome.ru, alternates: { de: langHome.de, ru: langHome.ru, "x-default": langHome.de } },
-  { path: withBase("/impressum") },
-  { path: withBase("/datenschutz") },
-  { path: withBase("/ru/impressum") },
-  { path: withBase("/ru/datenschutz") },
 ];
 
 export const GET: APIRoute = ({ site }) => {

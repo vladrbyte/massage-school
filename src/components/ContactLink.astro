@@ -1,6 +1,6 @@
 ---
 import { getContent } from "../i18n";
-import { contactTarget, type ContactKind } from "../lib/contact";
+import { contactTarget, obfuscate, type ContactKind } from "../lib/contact";
 
 interface Props {
   kind: ContactKind;
@@ -10,12 +10,25 @@ interface Props {
 
 const { kind, waText, ...attrs } = Astro.props;
 const { site } = getContent(Astro.url);
+const href = contactTarget(site.contact, kind, waText);
 const newTab = kind === "wa";
+
+// mail links are written as raw HTML so the address can be entity-encoded (see obfuscate)
+const escapeAttr = (value: string) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+const attrString = Object.entries(attrs)
+  .filter(([, value]) => value !== undefined && value !== false)
+  .map(([name, value]) => ` ${name}="${escapeAttr(String(value))}"`)
+  .join("");
+const inner = kind === "mail" ? await Astro.slots.render("default") : "";
 ---
 
-<a
-  href={contactTarget(site.contact, kind, waText)}
-  target={newTab ? "_blank" : undefined}
-  rel={newTab ? "noopener" : undefined}
-  {...attrs}
-><slot />{newTab && <span class="visually-hidden"> ({site.ui.newTab})</span>}</a>
+{
+  kind === "mail" ? (
+    <Fragment set:html={`<a href="${obfuscate(href)}"${attrString}>${inner}</a>`} />
+  ) : (
+    <a href={href} target={newTab ? "_blank" : undefined} rel={newTab ? "noopener" : undefined} {...attrs}>
+      <slot />
+      {newTab && <span class="visually-hidden"> ({site.ui.newTab})</span>}
+    </a>
+  )
+}

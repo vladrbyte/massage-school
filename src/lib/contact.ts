@@ -1,5 +1,11 @@
 export type ContactKind = "tel" | "mail" | "wa";
 
+// Numeric HTML entities: invisible for people, browsers and screen readers, but a simple
+// address harvester that scans the raw HTML for "name@host" finds nothing.
+export function obfuscate(value: string): string {
+  return [...value].map((char) => `&#${char.codePointAt(0)};`).join("");
+}
+
 interface ContactData {
   phoneHref: string;
   whatsapp: string;

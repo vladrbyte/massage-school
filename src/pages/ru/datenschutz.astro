@@ -1,5 +1,7 @@
 ---
 import Legal from "../../layouts/Legal.astro";
+import ContactLink from "../../components/ContactLink.astro";
+import { obfuscate } from "../../lib/contact";
 import site from "../../content/ru/site.json";
 import { withBase } from "../../i18n";
 
@@ -25,7 +27,7 @@ const { contact } = site;
     {contact.street}, 1-й этаж<br />{" "}
     {contact.zip} {contact.city}<br />{" "}
     Телефон: <a href={contact.phoneHref}>{contact.phone}</a><br />{" "}
-    E-mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    E-mail: <ContactLink kind="mail"><Fragment set:html={obfuscate(contact.email)} /></ContactLink>
   </address>
   <p>Уполномоченный по защите данных не назначен, так как законной обязанности для этого нет.</p>
 

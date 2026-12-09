@@ -68,7 +68,7 @@ const FORM_ENDPOINT = "";
       class="form"
       data-contact-form
       data-endpoint={FORM_ENDPOINT}
-      data-email={contact.email}
+      data-email-reversed={[...contact.email].reverse().join("")}
       data-lang={lang}
       novalidate
       data-reveal
@@ -197,7 +197,7 @@ const FORM_ENDPOINT = "";
       const body =
         `${msg("name")}: ${payload.name}\n${msg("contact")}: ${payload.contact}\n${msg("interest")}: ${payload.interest}\n\n${payload.message}`;
       window.location.href =
-        `mailto:${form.dataset.email ?? ""}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        `mailto:${[...(form.dataset.emailReversed ?? "")].reverse().join("")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       show(msg("success"), "ok");
       form.querySelector<HTMLElement>("[data-fallback]")!.hidden = false;
     });

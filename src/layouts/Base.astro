@@ -15,9 +15,10 @@ interface Props {
   title: string;
   description: string;
   alternates?: boolean; // есть ли у страницы версия на другом языке
+  noindex?: boolean; // keep the page out of search results (it stays reachable and crawlable)
 }
 
-const { title, description, alternates = false } = Astro.props;
+const { title, description, alternates = false, noindex = false } = Astro.props;
 const lang = getLang(Astro.url);
 const { site } = getContent(Astro.url);
 const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
@@ -36,7 +37,7 @@ const og = await getImage({ src: ogSource, width: 1200, height: 630, format: "jp
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href={withBase("/favicon.ico")} sizes="any" />
     <link rel="icon" type="image/png" href={withBase("/favicon.png")} />
-    {isPreview && <meta name="robots" content="noindex, nofollow" />}
+    {isPreview ? <meta name="robots" content="noindex, nofollow" /> : noindex && <meta name="robots" content="noindex, follow" />}
     {alternates && (
       <>
         <link rel="alternate" hreflang="de" href={absolute(langHome.de)} />
