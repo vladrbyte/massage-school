@@ -1,18 +1,13 @@
 ---
-import { getContent, getLang, withBase } from "../i18n";
+import { getContent } from "../i18n";
 import { mapsUrl } from "../lib/contact";
 import ContactLink from "./ContactLink.astro";
 import Icon from "./Icon.astro";
 import ExternalLink from "./ExternalLink.astro";
 
 const { site } = getContent(Astro.url);
-const lang = getLang(Astro.url);
 const { contactSection: cs, contact, ui } = site;
-const f = cs.form;
 const routeUrl = mapsUrl(contact);
-
-// Stopgap while empty: the form falls back to mailto. `npm run test:launch` fails until the Apps Script address is set.
-const FORM_ENDPOINT = "";
 ---
 
 <section class="section contact" id="kontakt" aria-labelledby="kontakt-title">
@@ -48,188 +43,24 @@ const FORM_ENDPOINT = "";
           </ContactLink>
         </li>
       </ul>
-
-      <div class="visit" data-reveal>
-        <div>
-          <h3 class="visit__title">{ui.studio}</h3>
-          <address class="visit__address">
-            <ExternalLink href={routeUrl}>{contact.street},<br />{`${contact.zip} ${contact.city}`}</ExternalLink>
-          </address>
-          <ExternalLink class="visit__route" href={routeUrl}>{cs.routeLabel} →</ExternalLink>
-        </div>
-        <div>
-          <h3 class="visit__title">{ui.hours}</h3>
-          <p>{contact.hours}</p>
-          <p class="visit__note">{contact.hoursNote}</p>
-        </div>
-      </div>
     </div>
 
-    <form
-      class="form"
-      data-contact-form
-      data-endpoint={FORM_ENDPOINT}
-      data-email-reversed={[...contact.email].reverse().join("")}
-      data-lang={lang}
-      novalidate
-      data-reveal
-      style="--reveal-delay: .1s"
-    >
-      <div class="field">
-        <label for="f-name">{f.name}</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" required />
-        <p class="field__error" id="err-name" data-error hidden>{f.errorField}</p>
+    <div class="visit" data-reveal style="--reveal-delay: .1s">
+      <div>
+        <h3 class="visit__title">{ui.studio}</h3>
+        <address class="visit__address">
+          <ExternalLink href={routeUrl}>{contact.street},<br />{`${contact.zip} ${contact.city}`}</ExternalLink>
+        </address>
+        <ExternalLink class="visit__route" href={routeUrl}>{cs.routeLabel} →</ExternalLink>
       </div>
-
-      <div class="field">
-        <label for="f-email">{f.email}</label>
-        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required />
-        <p class="field__error" id="err-email" data-error hidden>{f.errorEmail}</p>
+      <div>
+        <h3 class="visit__title">{ui.hours}</h3>
+        <p>{contact.hours}</p>
+        <p class="visit__note">{contact.hoursNote}</p>
       </div>
-
-      <div class="field">
-        <label for="f-phone">{f.phone}</label>
-        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
-      </div>
-
-      <div class="field">
-        <label for="f-interest">{f.interest}</label>
-        <select id="f-interest" name="interest">
-          {f.interestOptions.map((o) => <option>{o}</option>)}
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="f-message">{f.message}</label>
-        <textarea id="f-message" name="message" rows="4"></textarea>
-      </div>
-
-      <div class="hp" aria-hidden="true">
-        <label for="f-website">Website</label>
-        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
-      </div>
-
-      <label class="consent">
-        <input type="checkbox" name="consent" required />
-        <span>{f.consent} <a href={withBase(lang === "ru" ? "/ru/datenschutz" : "/datenschutz")}>{f.consentLink}</a>.</span>
-      </label>
-      <p class="field__error" id="err-consent" data-error hidden>{f.errorConsent}</p>
-
-      <button class="btn btn--primary form__submit" type="submit">{f.submit}</button>
-
-      <p class="form__status" role="status" aria-live="polite" data-status hidden></p>
-      <p class="form__fallback" data-fallback hidden>{f.fallback} <ContactLink kind="wa">{f.fallbackLink}</ContactLink>.</p>
-      <template data-msg-success>{f.success}</template>
-      <template data-msg-error>{f.error}</template>
-      <template data-msg-sent>{ui.formSent}</template>
-      <template data-msg-sent-no-copy>{ui.formSentNoCopy}</template>
-      <template data-msg-failed>{ui.formFailed}</template>
-      <template data-msg-subject>{ui.mailSubject}</template>
-      <template data-msg-name>{ui.mailName}</template>
-      <template data-msg-contact>{ui.mailContact}</template>
-      <template data-msg-interest>{ui.mailInterest}</template>
-    </form>
+    </div>
   </div>
 </section>
-
-<script>
-  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
-
-  if (form) {
-    const status = form.querySelector<HTMLElement>("[data-status]")!;
-    const msg = (name: string) =>
-      form.querySelector<HTMLTemplateElement>(`[data-msg-${name}]`)?.content.textContent ?? "";
-
-    const show = (text: string, kind: "ok" | "error") => {
-      status.hidden = false;
-      status.textContent = text;
-      status.dataset.kind = kind;
-    };
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const data = new FormData(form);
-
-      if (data.get("website")) return;
-
-      let valid = true;
-      form.querySelectorAll<HTMLInputElement>("[required]").forEach((field) => {
-        const ok = field.type === "checkbox" ? field.checked : field.value.trim() !== "" && field.checkValidity();
-        const wrap = field.closest(".field, .consent");
-        wrap?.classList.toggle("is-invalid", !ok);
-        const error = (wrap?.querySelector("[data-error]") ?? wrap?.nextElementSibling) as HTMLElement | null;
-        if (error?.hasAttribute("data-error")) error.hidden = ok;
-        if (ok) {
-          field.removeAttribute("aria-invalid");
-          field.removeAttribute("aria-describedby");
-        } else {
-          field.setAttribute("aria-invalid", "true");
-          if (error?.id) field.setAttribute("aria-describedby", error.id);
-          valid = false;
-        }
-      });
-
-      if (!valid) {
-        show(msg("error"), "error");
-        form.querySelector<HTMLElement>(".is-invalid input, .is-invalid textarea")?.focus();
-        return;
-      }
-
-      const payload = {
-        name: String(data.get("name")).trim(),
-        email: String(data.get("email")).trim(),
-        phone: String(data.get("phone") ?? "").trim(),
-        interest: String(data.get("interest")),
-        message: String(data.get("message") ?? "").trim(),
-        lang: form.dataset.lang,
-        website: String(data.get("website") ?? ""),
-      };
-
-      const endpoint = form.dataset.endpoint;
-
-      if (endpoint) {
-        const submit = form.querySelector<HTMLButtonElement>("[type=submit]")!;
-        submit.disabled = true;
-        try {
-          // text/plain keeps the request "simple" so the browser sends no CORS preflight to Apps Script
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload),
-          });
-          const result = await res.json();
-          if (!res.ok || !result.ok) throw new Error("rejected");
-          show(result.copy ? msg("sent").replace("{email}", payload.email) : msg("sent-no-copy"), "ok");
-          form.reset();
-        } catch {
-          show(msg("failed"), "error");
-        } finally {
-          submit.disabled = false;
-        }
-        return;
-      }
-
-      const subject = `${msg("subject")}: ${payload.interest}`;
-      const body =
-        `${msg("name")}: ${payload.name}\n${msg("contact")}: ${payload.email}${payload.phone ? `, ${payload.phone}` : ""}\n${msg("interest")}: ${payload.interest}\n\n${payload.message}`;
-      window.location.href =
-        `mailto:${[...(form.dataset.emailReversed ?? "")].reverse().join("")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      show(msg("success"), "ok");
-      form.querySelector<HTMLElement>("[data-fallback]")!.hidden = false;
-    });
-
-    form.addEventListener("input", (e) => {
-      const field = e.target as HTMLElement;
-      const wrap = field.closest(".is-invalid");
-      if (!wrap) return;
-      wrap.classList.remove("is-invalid");
-      field.removeAttribute("aria-invalid");
-      field.removeAttribute("aria-describedby");
-      const error = (wrap.querySelector("[data-error]") ?? wrap.nextElementSibling) as HTMLElement | null;
-      if (error?.hasAttribute("data-error")) error.hidden = true;
-    });
-  }
-</script>
 
 <style>
   .contact__grid {
@@ -293,9 +124,12 @@ const FORM_ENDPOINT = "";
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-5);
-    margin-top: var(--space-4);
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--color-line);
+    align-self: end;
+    padding: clamp(1.5rem, 1rem + 2.5vw, 2.75rem);
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
   }
 
   .visit__title {
@@ -323,138 +157,6 @@ const FORM_ENDPOINT = "";
     margin-top: var(--space-1);
     font-size: var(--fs-sm);
     color: var(--color-text-muted);
-  }
-
-  .form {
-    display: grid;
-    gap: var(--space-4);
-    padding: clamp(1.5rem, 1rem + 2.5vw, 2.75rem);
-    background: #fff;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
-  }
-
-  .field {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .field label {
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--color-brown);
-  }
-
-  .field input,
-  .field select,
-  .field textarea {
-    width: 100%;
-    min-height: 50px;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-sm);
-    background: var(--color-bg);
-    color: var(--color-text);
-    font: inherit;
-    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-  }
-
-  .field textarea { resize: vertical; min-height: 110px; }
-
-  .field input:focus,
-  .field select:focus,
-  .field textarea:focus {
-    outline: none;
-    border-color: var(--color-sage-text);
-    box-shadow: 0 0 0 3px rgb(125 138 104 / 0.2);
-  }
-
-  .is-invalid input,
-  .is-invalid textarea,
-  .is-invalid input:focus,
-  .is-invalid textarea:focus {
-    border: 2px solid #b4553f;
-    background: #fbeeea;
-    box-shadow: 0 0 0 3px rgb(180 85 63 / 0.2);
-  }
-
-  .field.is-invalid label { color: #8f3f2c; }
-
-  .consent {
-    display: flex;
-    gap: var(--space-3);
-    align-items: center;
-    min-height: var(--target-min);
-    font-size: var(--fs-sm);
-    color: var(--color-text-muted);
-    line-height: 1.5;
-  }
-
-  .consent input {
-    flex-shrink: 0;
-    width: 24px;
-    height: 24px;
-    accent-color: var(--color-accent);
-  }
-
-  .consent.is-invalid {
-    color: #8f3f2c;
-    padding: var(--space-2) var(--space-3);
-    border: 2px solid #b4553f;
-    border-radius: var(--radius-sm);
-    background: #fbeeea;
-  }
-
-  .consent a { color: var(--color-accent); }
-
-  .form__submit { width: 100%; }
-
-  .form__status {
-    padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-sm);
-    font-size: var(--fs-sm);
-  }
-
-  .form__status[data-kind="ok"] { background: #eef1e6; color: var(--color-accent-hover); }
-  .form__status[data-kind="error"] { background: #f8e9e4; color: #8f3f2c; }
-
-  .field__error {
-    display: flex;
-    gap: var(--space-2);
-    align-items: center;
-    margin-top: var(--space-1);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: #8f3f2c;
-  }
-
-  .field__error[hidden] { display: none; }
-
-  .field__error::before {
-    content: "!";
-    flex-shrink: 0;
-    width: 1.25rem;
-    height: 1.25rem;
-    border-radius: 50%;
-    background: #b4553f;
-    color: #fff;
-    font-size: var(--fs-xs);
-    line-height: 1.25rem;
-    text-align: center;
-  }
-
-  .form__fallback {
-    font-size: var(--fs-sm);
-    color: var(--color-text-muted);
-  }
-
-  .hp {
-    position: absolute;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
   }
 
   @media (max-width: 900px) {

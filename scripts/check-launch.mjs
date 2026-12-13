@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const blockers = [];
 
-const contact = read("src/components/Contact.astro");
-if (/const FORM_ENDPOINT = "";/.test(contact)) blockers.push("Contact form: FORM_ENDPOINT is empty, the form falls back to the visitor's mail program (src/components/Contact.astro)");
+const formUsed = /<ContactForm\b/.test(read("src/components/Contact.astro"));
+if (formUsed && /const FORM_ENDPOINT = "";/.test(read("src/components/ContactForm.astro"))) blockers.push("Contact form: FORM_ENDPOINT is empty, the form falls back to the visitor's mail program (src/components/ContactForm.astro)");
 
 for (const page of ["src/pages/impressum.astro", "src/pages/datenschutz.astro", "src/pages/ru/impressum.astro", "src/pages/ru/datenschutz.astro"]) {
   const text = read(page);
