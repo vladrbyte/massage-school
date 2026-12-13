@@ -371,10 +371,15 @@ const FORM_ENDPOINT = "";
   }
 
   .is-invalid input,
-  .is-invalid textarea {
-    border-color: #b4553f;
-    box-shadow: 0 0 0 3px rgb(180 85 63 / 0.12);
+  .is-invalid textarea,
+  .is-invalid input:focus,
+  .is-invalid textarea:focus {
+    border: 2px solid #b4553f;
+    background: #fbeeea;
+    box-shadow: 0 0 0 3px rgb(180 85 63 / 0.2);
   }
+
+  .field.is-invalid label { color: #8f3f2c; }
 
   .consent {
     display: flex;
@@ -393,7 +398,13 @@ const FORM_ENDPOINT = "";
     accent-color: var(--color-accent);
   }
 
-  .consent.is-invalid { color: #b4553f; }
+  .consent.is-invalid {
+    color: #8f3f2c;
+    padding: var(--space-2) var(--space-3);
+    border: 2px solid #b4553f;
+    border-radius: var(--radius-sm);
+    background: #fbeeea;
+  }
 
   .consent a { color: var(--color-accent); }
 
@@ -409,9 +420,28 @@ const FORM_ENDPOINT = "";
   .form__status[data-kind="error"] { background: #f8e9e4; color: #8f3f2c; }
 
   .field__error {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
     margin-top: var(--space-1);
     font-size: var(--fs-sm);
+    font-weight: 600;
     color: #8f3f2c;
+  }
+
+  .field__error[hidden] { display: none; }
+
+  .field__error::before {
+    content: "!";
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: #b4553f;
+    color: #fff;
+    font-size: var(--fs-xs);
+    line-height: 1.25rem;
+    text-align: center;
   }
 
   .form__fallback {
