@@ -1,6 +1,6 @@
 ---
 import { getContent } from "../i18n";
-import { mapsUrl } from "../lib/contact";
+import { mapsUrl, obfuscate } from "../lib/contact";
 import ContactLink from "./ContactLink.astro";
 import Icon from "./Icon.astro";
 import ExternalLink from "./ExternalLink.astro";
@@ -23,7 +23,7 @@ const routeUrl = mapsUrl(contact);
             <span class="channel__icon" aria-hidden="true">
               <Icon name="phone" />
             </span>
-            <span><span class="channel__label">{ui.phone}</span>{" "}{ui.callAction}</span>
+            <span><span class="channel__label">{ui.phone}</span>{" "}{contact.phone}</span>
           </ContactLink>
         </li>
         <li>
@@ -39,7 +39,7 @@ const routeUrl = mapsUrl(contact);
             <span class="channel__icon" aria-hidden="true">
               <Icon name="mail" />
             </span>
-            <span><span class="channel__label">{ui.email}</span>{" "}{ui.mailAction}</span>
+            <span><span class="channel__label">{ui.email}</span>{" "}<span set:html={obfuscate(contact.email)} /></span>
           </ContactLink>
         </li>
       </ul>
@@ -51,7 +51,7 @@ const routeUrl = mapsUrl(contact);
         <address class="visit__address">
           <ExternalLink href={routeUrl}>{contact.street},<br />{`${contact.zip} ${contact.city}`}</ExternalLink>
         </address>
-        <ExternalLink class="visit__route" href={routeUrl}>{cs.routeLabel} →</ExternalLink>
+        <ExternalLink class="visit__route" href={routeUrl}>{cs.routeLabel}{" "}<span aria-hidden="true">→</span></ExternalLink>
       </div>
       <div>
         <h3 class="visit__title">{ui.hours}</h3>
@@ -144,6 +144,7 @@ const routeUrl = mapsUrl(contact);
   :global(.visit__route) {
     display: inline-flex;
     align-items: center;
+    gap: 0.3em;
     min-height: var(--target-min);
     margin-top: var(--space-2);
     font-weight: 600;

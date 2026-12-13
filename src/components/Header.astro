@@ -5,8 +5,8 @@ const { site } = getContent(Astro.url);
 const lang = getLang(Astro.url);
 const { brand, nav, cta, ui } = site;
 const langs = [
-  { code: "de", label: "DE", href: langHome.de },
-  { code: "ru", label: "RU", href: langHome.ru },
+  { code: "de", label: "DE", name: "Deutsch", href: langHome.de },
+  { code: "ru", label: "RU", name: "Русский", href: langHome.ru },
 ] as const;
 ---
 
@@ -33,7 +33,7 @@ const langs = [
         height="290"
       />
       <span class="brand__text">
-        <span class="brand__name">{brand.name}</span>{" "}
+        <span class="brand__name" lang="de">{brand.name}</span>{" "}
         <span class="brand__tagline">{brand.tagline}</span>
       </span>
     </a>
@@ -43,7 +43,7 @@ const langs = [
         {langs.map((l, i) => (
           <>
             {i > 0 && <span class="lang__sep" aria-hidden="true">/</span>}
-            <a class:list={["lang__item", { "is-active": l.code === lang }]} href={l.href} hreflang={l.code} aria-current={l.code === lang ? "true" : undefined}>{l.label}</a>
+            <a class:list={["lang__item", { "is-active": l.code === lang }]} href={l.href} hreflang={l.code} lang={l.code} aria-label={l.name} aria-current={l.code === lang ? "true" : undefined}>{l.label}</a>
           </>
         ))}
       </div>
@@ -81,6 +81,9 @@ const langs = [
       if (!open) setTimeout(() => (backdrop.hidden = true), 300);
     }
     document.documentElement.classList.toggle("nav-locked", open);
+    // keep keyboard and screen-reader focus inside the open menu
+    document.querySelectorAll("main, footer").forEach((el) => el.toggleAttribute("inert", open));
+    if (open) nav?.querySelector<HTMLElement>("a")?.focus();
   }
 
   toggle?.addEventListener("click", () => {
@@ -125,7 +128,7 @@ const langs = [
     display: flex;
     align-items: center;
     gap: var(--space-4);
-    height: var(--header-h);
+    min-height: var(--header-h);
     background: var(--color-bg);
   }
 

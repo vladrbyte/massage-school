@@ -4,8 +4,8 @@
     "tagline": "Wellness- und Massagelehrgänge"
   },
   "seo": {
-    "title": "Wellness- und Massagelehrgänge in Nürnberg – Zentrum für Wellness & Massage",
-    "description": "Privater Lehrgang in Nürnberg mit Zertifikat „Wellness- und Massagepraktiker/in“: 220 Stunden Theorie und Praxis, individueller Zeitplan, Unterricht auf Deutsch und Russisch, Ratenzahlung möglich."
+    "title": "Massagekurs Nürnberg – Lehrgang Wellnessmassage mit Zertifikat | Zentrum für Wellness & Massage",
+    "description": "Privater Lehrgang in Nürnberg mit Zertifikat „Wellness- und Massagepraktiker/in“: 220 Stunden Theorie und Praxis, individueller Zeitplan, Unterricht auf Deutsch und Russisch, Ratenzahlung möglich. Auch Massage-Termine im Studio."
   },
   "contact": {
     "phone": "+49 176 62600510",
@@ -16,7 +16,7 @@
     "street": "Turnerheimstraße 45",
     "zip": "90441",
     "city": "Nürnberg",
-    "hours": "Mo, Di, Do, Fr 10:00–19:00",
+    "hours": "Mo., Di., Do., Fr. 10–19 Uhr",
     "hoursNote": "Nur nach vorheriger Terminvereinbarung",
     "instagram": "https://www.instagram.com/massage_schule.de/",
     "tiktok": "https://www.tiktok.com/@massageschule.nurnberg"
@@ -27,8 +27,8 @@
       "href": "/#ueber-uns"
     },
     {
-      "label": "Kurse",
-      "href": "/#kurse"
+      "label": "Team",
+      "href": "/#team"
     },
     {
       "label": "Ablauf",
@@ -39,16 +39,16 @@
       "href": "/#preis"
     },
     {
-      "label": "Team",
-      "href": "/#team"
-    },
-    {
-      "label": "FAQ",
-      "href": "/#faq"
+      "label": "Kurse",
+      "href": "/#kurse"
     },
     {
       "label": "Massage",
       "href": "/#massage"
+    },
+    {
+      "label": "FAQ",
+      "href": "/#faq"
     },
     {
       "label": "Kontakt",
@@ -56,11 +56,11 @@
     }
   ],
   "cta": {
-    "primary": "Beratung vereinbaren",
+    "primary": "Beratung anfragen",
     "header": "Beratung anfragen"
   },
   "hero": {
-    "eyebrow": "Wellness- und Massagelehrgänge · Nürnberg",
+    "eyebrow": "Massagelehrgänge & Massage-Termine · Nürnberg",
     "titleStart": "Werden Sie",
     "titleAccent": "Wellness- und Massagepraktiker/in",
     "lead": "220 Stunden Theorie und Praxis, ein Zeitplan, der zu Ihrem Leben passt, und ein privatrechtliches Zertifikat zum Abschluss des Lehrgangs.",
@@ -82,18 +82,18 @@
         "label": "Unterricht & Prüfung"
       },
       {
-        "value": "6 / 12",
+        "value": "6 oder 12",
         "unit": "Monate",
         "label": "Ratenzahlung möglich"
       }
     ],
     "card": {
       "title": "Start jederzeit",
-      "text": "Sie beginnen, wann es Ihnen passt – mit individuellem Zeitplan, im Einzelunterricht oder in Mini-Gruppen (2⁠–⁠4 Personen)."
+      "text": "Im Einzelunterricht oder in Mini-Gruppen (2⁠–⁠4 Personen), mit individuellem Zeitplan."
     },
     "alt": {
-      "main": "Kursleiterin Ksenia leitet einen Kursteilnehmer bei einer Fuß- und Beinmassage an",
-      "small": "Kursleiterin Ksenia erklärt zwei Teilnehmer/innen die Anatomie anhand eines Tablets"
+      "main": "Ksenia leitet einen Kursteilnehmer bei einer Fuß- und Beinmassage an",
+      "small": "Ksenia erklärt zwei Teilnehmenden die Anatomie am Tablet"
     }
   },
   "services": {
@@ -109,23 +109,20 @@
         "note": "Preis auf Anfrage.",
         "cta": "Termin per WhatsApp anfragen",
         "waText": "Hallo! Ich möchte gern einen Massage-Termin bei Ksenia vereinbaren.",
-        "alt": "Kursleiterin Ksenia massiert den Rücken einer Kundin mit einem Massagegerät",
+        "alt": "Ksenia massiert den Rücken einer Kundin mit einem Massagegerät",
         "items": [
           "Klassische Massage",
           "Rückenmassage",
           "Nacken- und Schultermassage",
-          "Lymphdrainage",
-          "Anti-Cellulite-Massage",
           "Thai-Massage",
-          "Schwangerenmassage",
           "Faszienmassage",
           "Weitere Arten auf Anfrage"
         ]
       },
       {
         "id": "students",
-        "title": "Massage bei unseren Kursteilnehmer/innen",
-        "text": "Unsere Kursteilnehmer/innen massieren unter Aufsicht ihrer Kursleiterin – mit viel Sorgfalt und Aufmerksamkeit. So unterstützen Sie die Teilnehmer/innen beim Üben und gönnen sich gleichzeitig eine Auszeit.",
+        "title": "Massage bei unseren Kursteilnehmenden",
+        "text": "Unsere Kursteilnehmenden massieren unter Aufsicht ihrer Kursleiterin – mit viel Sorgfalt und Aufmerksamkeit. Sie genießen eine Auszeit – und Ihre Rückmeldung hilft beim Lernen.",
         "items": [
           "Ganzkörpermassage",
           "Kopf- und Fußmassage",
@@ -135,7 +132,7 @@
         "note": "60 € pro 60 Minuten. Freie Termine auf Anfrage.",
         "cta": "Termin per WhatsApp anfragen",
         "waText": "Hallo! Ich möchte gern einen Massage-Termin bei einer Kursteilnehmerin oder einem Kursteilnehmer vereinbaren.",
-        "alt": "Kursleiterin Ksenia korrigiert die Handführung eines Kursteilnehmers bei einer Rückenmassage",
+        "alt": "Ksenia korrigiert die Handführung eines Kursteilnehmers bei einer Rückenmassage",
         "badge": "Unter Aufsicht der Kursleiterin"
       }
     ]
@@ -143,7 +140,7 @@
   "contactSection": {
     "eyebrow": "Kontakt",
     "title": "Lassen Sie sich beraten",
-    "lead": "Schreiben Sie uns – wir melden uns so schnell wie möglich und beantworten alle Fragen zum Lehrgang.",
+    "lead": "Schreiben Sie uns – wir melden uns so schnell wie möglich und beantworten alle Fragen zum Lehrgang, zu Einzelkursen und zu Massage-Terminen.",
     "form": {
       "name": "Ihr Name",
       "interest": "Ich interessiere mich für",
@@ -205,7 +202,7 @@
     "footerPage": "Seite",
     "footerContact": "Kontakt",
     "footerFollow": "Folgen Sie uns",
-    "backHome": "← Zur Startseite",
+    "backHome": "Zur Startseite",
     "close": "Schließen",
     "waCourse": "Hallo! Ich interessiere mich für den Kurs „{name}“.",
     "formSent": "Danke, Ihre Anfrage ist angekommen. Eine Kopie haben wir an {email} gesendet.",
@@ -218,6 +215,7 @@
     "newTab": "öffnet in neuem Tab",
     "hintWa": "öffnet WhatsApp in neuem Tab",
     "menuClose": "Menü schließen",
-    "formSentNoCopy": "Danke, Ihre Anfrage ist angekommen. Wir melden uns bei Ihnen."
+    "formSentNoCopy": "Danke, Ihre Anfrage ist angekommen. Wir melden uns bei Ihnen.",
+    "coursesShown": "{n} Kurse angezeigt"
   }
 }

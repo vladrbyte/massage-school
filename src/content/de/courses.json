@@ -6,34 +6,34 @@
   "program": {
     "colNum": "Nr.",
     "colModule": "Praxismodul",
-    "colHours": "Unterrichtsstunden",
+    "colHours": "Stunden",
     "items": [
       {
-        "name": "Reflexzonenmassage an Füßen und Händen",
+        "name": "Reflex-Wellnessmassage der Hände und Füße",
         "hours": 10
       },
       {
-        "name": "Breuss-Massage",
+        "name": "Breuss-Wellnessmassage",
         "hours": 10
       },
       {
-        "name": "Aromamassage",
+        "name": "Aroma-Wellnessmassage",
         "hours": 10
       },
       {
-        "name": "Ganzkörpermassage – Basismassage des ganzen Körpers",
+        "name": "Wellness-Ganzkörpermassage",
         "hours": 25
       },
       {
-        "name": "Hot-Stone-Massage",
+        "name": "Hot-Stone-Wellnessmassage",
         "hours": 10
       },
       {
-        "name": "Massage mit Kräuterstempeln und Kirschkernsäckchen",
+        "name": "Kräuterstempel- und Kirschkern-Wellnessmassage",
         "hours": 10
       },
       {
-        "name": "Schröpf- und apparative Vakuum-Wellnessmassage",
+        "name": "Schröpfkopf- und apparative Vakuum-Wellnessmassage",
         "hours": 14
       },
       {
@@ -41,19 +41,20 @@
         "hours": 20
       },
       {
-        "name": "Sport-Wellnessmassage mit Elementen lymphatischer Massagetechniken und Dehnung",
+        "name": "Sportliche Wellnessmassage mit Elementen lymphatischer Massagetechniken und Dehnungselementen",
         "hours": 24
       },
       {
-        "name": "Entspannende Ölmassage mit Lomi-Lomi-Elementen oder klassische Wellnessmassage für Gesicht, Hals und Dekolleté – nach Wahl",
+        "name": "Entspannende Wellness-Ölmassage mit Elementen der Lomi-Lomi-Massage oder Wellness-Gesichtsmassage mit Hals und Dekolleté – nach Wahl",
         "hours": 16
       },
       {
         "name": "Vorbereitung auf die Abschlussprüfung und Abschlussprüfung",
-        "hours": 21
+        "hours": 21,
+        "exam": true
       }
     ],
-    "caption": "Lehrplan: Praxismodule mit Unterrichtsstunden",
+    "caption": "Lehrplan: Praxismodule mit Stunden",
     "colHoursShort": "Std."
   },
   "catalog": {
@@ -61,7 +62,7 @@
     "lead": "Alle Kurse sind einzeln buchbar – ab 200 €, im Einzelunterricht oder in Mini-Gruppen mit 2⁠–⁠4 Personen. Nach erfolgreichem Abschluss erhalten Sie ein Zertifikat des Zentrums.",
     "inProgram": "Im Lehrgang",
     "onlyCourse": "Nur als Einzelkurs",
-    "unit": "UE",
+    "unit": "Std.",
     "theory": "Theorie",
     "practice": "Praxis",
     "more": "Mehr erfahren",
@@ -71,8 +72,8 @@
     "formatTitle": "Format",
     "format": "Einzelunterricht oder Mini-Gruppe (2⁠–⁠4 Personen)",
     "certTitle": "Abschluss",
-    "cert": "Zertifikat des Zentrum für Wellness & Massage",
-    "enroll": "Anmelden",
+    "cert": "Zertifikat des Zentrums für Wellness & Massage",
+    "enroll": "Kurs anfragen",
     "legend": "auch Teil des 220-stündigen Lehrgangs; der Umfang dort kann abweichen (siehe Tabelle)."
   },
   "groups": [
@@ -116,7 +117,7 @@
         "Erkennen von Kontraindikationen"
       ],
       "goal": "Erlernen einer eigenständigen, entspannenden Wellness-Anwendung für Hände und Füße.",
-      "audience": "Einsteiger/innen und praktizierende Masseur/innen, Fachkräfte aus SPA und Wellness"
+      "audience": "Einsteigende und praktizierende Masseurinnen und Masseure, Fachkräfte aus Spa und Wellness"
     },
     {
       "id": "breuss",
@@ -124,7 +125,7 @@
       "text": "Sanfte Rückenmassage mit Johanniskrautöl. Langsame, fließende, dehnende Bewegungen entlang der Wirbelsäule – ganz ohne Kraftaufwand. Ziel sind eine sanfte Dehnung der Rückenmuskulatur und tiefe Entspannung.",
       "learn": [
         "Grundlagen der Anatomie der Wirbelsäule",
-        "Vorbereitung der Kund/innen auf die Anwendung",
+        "Vorbereitung der Kundschaft auf die Anwendung",
         "Auswahl des Massageöls",
         "Sanfte Längsmassagetechniken",
         "Entspannende Griffe im Rückenbereich",
@@ -132,7 +133,7 @@
         "Erkennen von Kontraindikationen"
       ],
       "goal": "Erlernen einer sanften, entspannenden Technik der Rückenmassage.",
-      "audience": "Einsteiger/innen und praktizierende Masseur/innen, Wellness-Fachkräfte; Grundkenntnisse in Massage sind wünschenswert"
+      "audience": "Einsteigende und praktizierende Masseurinnen und Masseure, Wellness-Fachkräfte; Grundkenntnisse in Massage sind wünschenswert"
     },
     {
       "id": "aroma",
@@ -148,7 +149,7 @@
         "Kontraindikationen und Vorsichtsmaßnahmen"
       ],
       "goal": "Erlernen einer entspannenden Massage mit aromatischen Ölen.",
-      "audience": "Einsteiger/innen und praktizierende Masseur/innen, Fachkräfte aus SPA und Wellness"
+      "audience": "Einsteigende und praktizierende Masseurinnen und Masseure, Fachkräfte aus Spa und Wellness"
     },
     {
       "id": "ganzkoerper",
@@ -166,7 +167,7 @@
         "Erkennen von Kontraindikationen"
       ],
       "goal": "Erwerb grundlegender professioneller Fähigkeiten, um eine Wellness-Ganzkörpermassage selbstständig durchzuführen.",
-      "audience": "Einsteiger/innen ohne Vorkenntnisse, praktizierende Masseur/innen, Fachkräfte der Wellness-Branche"
+      "audience": "Einsteigende ohne Vorkenntnisse, praktizierende Masseurinnen und Masseure, Fachkräfte der Wellness-Branche"
     },
     {
       "id": "hotstone",
@@ -179,11 +180,11 @@
         "Richtiges Platzieren der Steine",
         "Dynamische Massagetechniken mit Steinen",
         "Kombination aus Handmassage und Wärme",
-        "Aufbau einer vollständigen SPA-Anwendung",
+        "Aufbau einer vollständigen Spa-Anwendung",
         "Erkennen von Kontraindikationen"
       ],
       "goal": "Erlernen einer entspannenden Massage mit erwärmten Steinen.",
-      "audience": "Masseur/innen, Einsteiger/innen, Mitarbeitende von SPA- und Wellness-Zentren"
+      "audience": "Masseurinnen und Masseure, Einsteigende, Mitarbeitende von Spa- und Wellness-Zentren"
     },
     {
       "id": "kraeuter",
@@ -195,11 +196,11 @@
         "Sichere Temperaturkontrolle",
         "Techniken mit sanftem Druck und Rollen",
         "Kombination aus Wärme und Handgriffen",
-        "Gestaltung entspannender SPA-Rituale",
+        "Gestaltung entspannender Spa-Rituale",
         "Erkennen von Kontraindikationen"
       ],
       "goal": "Erlernen von Wellness-Anwendungen mit Wärme und Massagesäckchen.",
-      "audience": "Einsteiger/innen und praktizierende Masseur/innen, Fachkräfte aus SPA und Wellness"
+      "audience": "Einsteigende und praktizierende Masseurinnen und Masseure, Fachkräfte aus Spa und Wellness"
     },
     {
       "id": "schroepf",
@@ -216,7 +217,7 @@
         "Erkennen von Kontraindikationen"
       ],
       "goal": "Erlernen sicherer Vakuum-Massagetechniken im Wellness- und ästhetischen Körperpflegebereich.",
-      "audience": "Masseur/innen, Fachkräfte der ästhetischen Körperpflege, Mitarbeitende von SPA- und Wellness-Zentren"
+      "audience": "Masseurinnen und Masseure, Fachkräfte der ästhetischen Körperpflege, Mitarbeitende von Spa- und Wellness-Zentren"
     },
     {
       "id": "schwedisch",
@@ -233,7 +234,7 @@
         "Erkennen von Kontraindikationen"
       ],
       "goal": "Erlernen einer systematischen Massagetechnik zur Muskelentspannung und für ein besseres allgemeines Wohlbefinden.",
-      "audience": "Einsteiger/innen und praktizierende Masseur/innen, Wellness-Fachkräfte"
+      "audience": "Einsteigende und praktizierende Masseurinnen und Masseure, Wellness-Fachkräfte"
     },
     {
       "id": "sport",
@@ -241,7 +242,7 @@
       "text": "Kombination aus sportlichen Massagegriffen, sanften oberflächlichen Bewegungen und passiven Dehnungen zur Entspannung der Muskulatur nach körperlicher Belastung.",
       "learn": [
         "Grundlagen der funktionellen Muskelanatomie",
-        "Besonderheiten der Arbeit mit körperlich aktiven Kund/innen",
+        "Besonderheiten der Arbeit mit körperlich aktiver Kundschaft",
         "Vorbereitende Massagetechniken",
         "Entspannende Techniken nach körperlicher Belastung",
         "Sanfte Dehnelemente",
@@ -251,7 +252,7 @@
         "Erkennen von Kontraindikationen"
       ],
       "goal": "Erlernen von Massagetechniken zur Entspannung und für gutes Wohlbefinden vor und nach körperlicher Aktivität.",
-      "audience": "Masseur/innen, Fitnesstrainer/innen, Fachkräfte aus SPA und Wellness"
+      "audience": "Masseurinnen und Masseure, Fitnesstrainerinnen und -trainer, Fachkräfte aus Spa und Wellness"
     },
     {
       "id": "lomi",
@@ -265,11 +266,11 @@
         "Arbeit mit Handflächen und Unterarmen",
         "Koordination und Rhythmus der Bewegungen",
         "Ergonomie der Massagearbeit",
-        "Gestaltung eines entspannenden SPA-Rituals",
+        "Gestaltung eines entspannenden Spa-Rituals",
         "Erkennen von Kontraindikationen"
       ],
-      "goal": "Erlernen einer fließenden, entspannenden Massagetechnik, die auf den körperlichen und emotionalen Komfort der Kund/innen ausgerichtet ist.",
-      "audience": "Einsteiger/innen und praktizierende Masseur/innen, Fachkräfte aus SPA und Wellness"
+      "goal": "Erlernen einer fließenden, entspannenden Massagetechnik, die auf den körperlichen und emotionalen Komfort der Kundschaft ausgerichtet ist.",
+      "audience": "Einsteigende und praktizierende Masseurinnen und Masseure, Fachkräfte aus Spa und Wellness"
     },
     {
       "id": "gesicht",
@@ -279,15 +280,15 @@
         "Grundlagen der Anatomie von Gesicht, Hals und Dekolleté: Muskeln, Haut, Bindegewebe, Lage der wichtigsten Blut- und Lymphgefäße",
         "Physiologische Grundlagen der Wirkung der Wellnessmassage auf den Körper",
         "Kontraindikationen, Hygiene- und Sicherheitsregeln",
-        "Organisation des Arbeitsplatzes, Vorbereitung der Kund/innen und Auswahl der Massageprodukte nach Hauttyp",
+        "Organisation des Arbeitsplatzes, Vorbereitung der Kundschaft und Auswahl der Massageprodukte nach Hauttyp",
         "Grundgriffe: Streichen, Reiben, sanftes Kneten und feine Vibrationstechniken",
         "Entspannungstechniken für Mimik- und Kaumuskulatur",
         "Techniken für Hals, Dekolleté und Kopfhaut",
         "Richtige Handhaltung, Ergonomie der Massagearbeit, Regulierung von Intensität, Tempo und Rhythmus",
-        "Aufbau einer vollständigen Massageanwendung und ihre Anpassung an die individuellen Bedürfnisse der Kund/innen"
+        "Aufbau einer vollständigen Massageanwendung und ihre Anpassung an die individuellen Bedürfnisse der Kundschaft"
       ],
-      "goal": "Aufbau von theoretischem Wissen und praktischen Fertigkeiten, um eine umfassende Wellness-Massage für Gesicht, Hals und Dekolleté selbstständig, fachgerecht und sicher durchzuführen, sie an die Besonderheiten der Kund/innen anzupassen und in die professionelle Wellness-Praxis zu integrieren.",
-      "audience": "Einsteiger/innen ohne Vorkenntnisse, praktizierende Wellness-Masseur/innen, Kosmetiker/innen und Fachkräfte der Schönheitsbranche, Mitarbeitende von SPA- und Wellness-Zentren, Fachkräfte, die ihr Angebot erweitern möchten, sowie Interessierte an einer neuen Massagetechnik",
+      "goal": "Aufbau von theoretischem Wissen und praktischen Fertigkeiten, um eine umfassende Wellness-Massage für Gesicht, Hals und Dekolleté selbstständig, fachgerecht und sicher durchzuführen, sie an die Besonderheiten der Kundschaft anzupassen und in die professionelle Wellness-Praxis zu integrieren.",
+      "audience": "Einsteigende ohne Vorkenntnisse, praktizierende Wellness-Masseurinnen und -Masseure, Kosmetikerinnen und Kosmetiker und Fachkräfte der Schönheitsbranche, Mitarbeitende von Spa- und Wellness-Zentren, Fachkräfte, die ihr Angebot erweitern möchten, sowie Interessierte an einer neuen Massagetechnik",
       "format": "Vor Ort, Einzelunterricht oder Mini-Gruppe (2⁠–⁠4 Personen)",
       "cert": "Praktische Prüfung; nach bestandener Prüfung Zertifikat „Wellness-Gesichtsmassage“"
     },
@@ -307,7 +308,7 @@
         "Integration der Honigmassage in umfassende Wellness-Programme"
       ],
       "goal": "Erlernen einer eigenständigen, fachgerechten und sicheren Honig-Gesichtsmassage für die professionelle Wellness-Praxis.",
-      "audience": "Einsteiger/innen, praktizierende Wellness-Masseur/innen, Kosmetiker/innen, Mitarbeitende von SPA- und Wellness-Zentren, Fachkräfte, die ihr Angebot erweitern möchten, sowie Personen ohne Massageerfahrung",
+      "audience": "Einsteigende, praktizierende Wellness-Masseurinnen und -Masseure, Kosmetikerinnen und Kosmetiker, Mitarbeitende von Spa- und Wellness-Zentren, Fachkräfte, die ihr Angebot erweitern möchten, sowie Personen ohne Massageerfahrung",
       "format": "Vor Ort, Einzelunterricht oder Mini-Gruppe (2⁠–⁠4 Personen)",
       "cert": "Praktische Prüfung; nach bestandener Prüfung Zertifikat „Honig-Gesichtsmassage“"
     }

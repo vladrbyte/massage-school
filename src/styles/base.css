@@ -57,9 +57,14 @@ p { margin: 0; text-wrap: pretty; }
 a { color: inherit; }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 3px solid var(--color-text);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* The mobile sticky bar must not hide the focused element. */
+@media (max-width: 720px) {
+  html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
 
 .container {
@@ -73,7 +78,9 @@ a { color: inherit; }
   padding-block: var(--space-section);
 }
 
-.section--soft {
+/* Home page sections alternate plain and soft backgrounds after the hero and the intro, whatever their order. */
+.section--soft,
+main > section.section:nth-of-type(odd):nth-of-type(n + 3) {
   background: var(--color-surface);
 }
 

@@ -1,6 +1,6 @@
 ---
 import { getContent, withBase } from "../i18n";
-import { mapsUrl } from "../lib/contact";
+import { mapsUrl, obfuscate } from "../lib/contact";
 import ContactLink from "./ContactLink.astro";
 import Icon from "./Icon.astro";
 import ExternalLink from "./ExternalLink.astro";
@@ -18,14 +18,14 @@ const year = new Date().getFullYear();
     </div>
 
     <nav aria-label={ui.footerNav}>
-      <p class="footer__title">{ui.footerPage}</p>
+      <h2 class="footer__title">{ui.footerPage}</h2>
       <ul class="footer__list footer__list--pages" style={`--rows: ${Math.ceil(nav.length / 2)}`}>
         {nav.map((item) => <li><a href={withBase(item.href)}>{item.label}</a></li>)}
       </ul>
     </nav>
 
     <div>
-      <p class="footer__title">{ui.footerContact}</p>
+      <h2 class="footer__title">{ui.footerContact}</h2>
       <ul class="footer__list footer__list--contact">
         <li>
           <ExternalLink href={mapsUrl(contact)}>
@@ -33,14 +33,14 @@ const year = new Date().getFullYear();
             <span>{contact.street},<br />{contact.zip} {contact.city}<Icon name="external" size={13} class="footer__ext" /></span>
           </ExternalLink>
         </li>
-        <li><ContactLink kind="tel"><Icon name="phone" size={18} /><span>{ui.callAction}</span></ContactLink></li>
-        <li><ContactLink kind="mail"><Icon name="mail" size={18} /><span>{ui.mailAction}</span></ContactLink></li>
+        <li><ContactLink kind="tel"><Icon name="phone" size={18} /><span>{contact.phone}</span></ContactLink></li>
+        <li><ContactLink kind="mail"><Icon name="mail" size={18} /><span set:html={obfuscate(contact.email)} /></ContactLink></li>
         <li class="footer__hours"><Icon name="clock" size={18} /><span>{contact.hours}</span></li>
       </ul>
     </div>
 
     <div>
-      <p class="footer__title">{ui.footerFollow}</p>
+      <h2 class="footer__title">{ui.footerFollow}</h2>
       <ul class="footer__social">
         <li>
           <ExternalLink href={contact.instagram} label="Instagram"><Icon name="instagram" strokeWidth={1.5} /></ExternalLink>
@@ -53,7 +53,7 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="container footer__bottom">
-    <p>© {year} {brand.name} · {brand.tagline}</p>
+    <p>© {year} <span lang="de">{brand.name}</span> · {brand.tagline}</p>
     <ul class="footer__legal">
       {footer.legal.map((l) => <li><a href={withBase(l.href)}>{l.label}</a></li>)}
     </ul>
@@ -86,6 +86,7 @@ const year = new Date().getFullYear();
 
   .footer__title {
     margin-bottom: var(--space-4);
+    line-height: 1.5;
     font-family: var(--font-body);
     font-size: var(--fs-xs);
     font-weight: 700;

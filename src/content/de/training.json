@@ -2,17 +2,17 @@
   "about": {
     "eyebrow": "Über uns",
     "title": "Massage lernen – mit Ruhe, Praxis und persönlicher Begleitung",
-    "lead": "Über 15 Jahre Erfahrung in der Massage, davon über 6 Jahre in Deutschland. In 220 Stunden lernen Sie Theorie und Technik der nichtmedizinischen Wellness- und Entspannungsmassage – und alles, was Sie für einen sicheren Start brauchen.",
+    "lead": "In 220 Stunden lernen Sie Theorie und Technik der nichtmedizinischen Wellness- und Entspannungsmassage – und alles, was Sie für einen sicheren Start brauchen.",
     "extras": {
       "title": "Mehr als Technik",
       "items": [
-        "Marketing für Wellness-Masseur/innen",
+        "Marketing für die eigene Wellness-Praxis",
         "Grundlagen der Finanzplanung",
-        "Psychologie im Umgang mit Kund/innen",
+        "Psychologie im Umgang mit der Kundschaft",
         "Grundlagen der Anatomie"
       ]
     },
-    "alt": "Kursleiterin Ksenia bei einer Nackenmassage im Studio, im Hintergrund eine Anatomietafel der Wirbelsäule"
+    "alt": "Ksenia bei einer Nackenmassage im Studio, im Hintergrund eine Anatomietafel der Wirbelsäule"
   },
   "formats": {
     "eyebrow": "Formate",
@@ -50,14 +50,14 @@
       "Audiodateien für Sehbehinderte",
       "Abschlussprüfung und privatrechtliches Zertifikat"
     ],
-    "singleNote": "Einzelne Massagekurse gibt es auch separat – ab 200 €.",
+    "singleNote": "Jede Massagetechnik gibt es auch als Einzelkurs – ab 200 €.",
     "singleLink": "Zu den Einzelkursen"
   },
   "requirements": {
     "title": "Voraussetzungen",
     "items": [
       "Mindestalter 18 Jahre",
-      "Freude am Lernen und an Selbstständigkeit",
+      "Freude am Lernen und an der eigenen Entwicklung",
       "Keine medizinische Vorbildung nötig",
       "Arbeitskleidung (wird individuell abgestimmt)"
     ],
@@ -69,7 +69,7 @@
         "Einzelunterricht oder Mini-Gruppe (2⁠–⁠4 Personen)",
         "Theorie online – live oder als Aufzeichnung",
         "Praxis und Abschlussprüfung immer vor Ort",
-        "Zertifikat des Zentrums"
+        "Privatrechtliches Zertifikat"
       ]
     }
   },
@@ -86,7 +86,7 @@
       "Schwimmbäder und Thermen",
       "Eigenes Gewerbe"
     ],
-    "disclaimer": "Hinweis: Der Lehrgang vermittelt nichtmedizinische Wellness- und Entspannungsmassage. Er berechtigt nicht zur Ausübung der Heilkunde und nicht zur Berufsbezeichnung „Masseur/in und medizinische/r Bademeister/in“."
+    "disclaimer": "Wichtig zu wissen: Der Lehrgang bereitet auf nichtmedizinische Wellness- und Entspannungsmassage vor. Heilkunde und die Berufsbezeichnung „Masseur/in und medizinische/r Bademeister/in“ gehören nicht dazu."
   },
   "steps": {
     "eyebrow": "Ablauf",
@@ -94,7 +94,7 @@
     "items": [
       {
         "title": "Lernen",
-        "text": "Theorie live online oder per Aufzeichnung lernen, Praxis im Studio – immer mit Unterstützung Ihrer Kursleiterin."
+        "text": "Theorie im Studio, live online oder per Aufzeichnung lernen, Praxis immer im Studio – mit Unterstützung Ihrer Kursleiterin."
       },
       {
         "title": "Üben",
