@@ -9,7 +9,7 @@ const { program, catalog } = courses;
 const items = getCourseItems(Astro.url);
 ---
 
-<section class="section section--soft courses" id="kurse" aria-labelledby="kurse-title">
+<section class="section courses" id="kurse" aria-labelledby="kurse-title">
   <div class="container">
     <SectionHeader id="kurse-title" eyebrow={courses.eyebrow} title={courses.title} lead={courses.lead} />
 
@@ -20,13 +20,13 @@ const items = getCourseItems(Astro.url);
           <tr>
             <th scope="col" class="program__num">{program.colNum}</th>
             <th scope="col">{program.colModule}</th>
-            <th scope="col" class="program__hours">{program.colHours}</th>
+            <th scope="col" class="program__hours"><span class="program__hours-full">{program.colHours}</span>{" "}<abbr class="program__hours-short" title={program.colHours}>{program.colHoursShort}</abbr></th>
           </tr>
         </thead>
         <tbody>
           {program.items.map((m, i) => (
             <tr>
-              <td class="program__num">{String(i + 1).padStart(2, "0")}</td>
+              <td class="program__num">{m.exam ? "–" : String(i + 1).padStart(2, "0")}</td>
               <td class="program__name">{m.name}</td>
               <td class="program__hours">{m.hours}</td>
             </tr>
@@ -38,10 +38,8 @@ const items = getCourseItems(Astro.url);
 
     <header class="catalog__header" id="einzelkurse" data-reveal>
       <h3 class="catalog__title">{catalog.title}</h3>
-      <p class="catalog__lead">
-        <span class="badge" aria-hidden="true">{catalog.inProgram}</span>{" "}
-        {catalog.lead}
-      </p>
+      <p class="catalog__lead">{catalog.lead}</p>
+      <p class="catalog__legend"><span class="badge">{catalog.inProgram}</span>{" "}{catalog.legend}</p>
     </header>
 
     <div class="filters" role="group" aria-label={site.ui.filterCourses} data-reveal>
@@ -57,11 +55,12 @@ const items = getCourseItems(Astro.url);
       ))}
     </div>
 
+    <p class="visually-hidden" aria-live="polite" data-courses-status data-template={site.ui.coursesShown}></p>
+
     <ul class="course-grid" data-courses>
       {items.map((item, i) => (
         <li class="course" data-group={item.group} data-reveal style={`--reveal-delay: ${(i % 3) * 0.06}s`}>
           <div class="course__top">
-            <span class="course__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
             <span class:list={["badge", { "badge--soft": !item.inProgram }]}>{item.inProgram ? catalog.inProgram : catalog.onlyCourse}</span>
           </div>
           <h4 class="course__name">{item.name}</h4>
@@ -126,6 +125,7 @@ const items = getCourseItems(Astro.url);
 
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
   const cards = document.querySelectorAll<HTMLElement>("[data-courses] [data-group]");
+  const status = document.querySelector<HTMLElement>("[data-courses-status]");
 
   buttons.forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -136,6 +136,10 @@ const items = getCourseItems(Astro.url);
         card.hidden = !show;
         if (show) card.classList.add("is-visible");
       });
+      if (status) {
+        const shown = [...cards].filter((card) => !card.hidden).length;
+        status.textContent = (status.dataset.template ?? "").replace("{n}", String(shown));
+      }
     })
   );
 </script>
@@ -198,7 +202,9 @@ const items = getCourseItems(Astro.url);
     color: var(--color-sage-text);
   }
 
-  .program__name { line-height: 1.45; hyphens: auto; overflow-wrap: anywhere; }
+  .program__hours-short { display: none; text-decoration: none; }
+
+  .program__name { line-height: 1.45; hyphens: manual; overflow-wrap: break-word; }
 
   .program__hours {
     width: 9rem;
@@ -220,13 +226,15 @@ const items = getCourseItems(Astro.url);
 
   .catalog__title { font-size: var(--fs-h3); }
 
-  .catalog__lead {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
+  .catalog__lead { color: var(--color-text-muted); }
+
+  .catalog__legend {
+    margin-top: var(--space-3);
+    font-size: var(--fs-sm);
     color: var(--color-text-muted);
   }
+
+  .catalog__legend .badge { margin-right: 0.35em; vertical-align: 0.1em; }
 
   .badge {
     display: inline-flex;
@@ -301,17 +309,10 @@ const items = getCourseItems(Astro.url);
   .course__top {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: var(--space-3);
   }
 
-  .course__num {
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-    font-weight: 600;
-    font-variant-numeric: lining-nums;
-    color: var(--color-gold-text);
-  }
 
   .course__name {
     font-size: 1.4rem;
@@ -339,6 +340,7 @@ const items = getCourseItems(Astro.url);
 
   .course__more {
     align-self: flex-start;
+    justify-self: start;
     min-height: var(--target-min);
     padding: 0;
     border: 0;
@@ -419,7 +421,21 @@ const items = getCourseItems(Astro.url);
     gap: var(--space-3);
   }
 
+  .course__more { margin-top: auto; }
+
+  @media (min-width: 601px) {
+    .course-grid { grid-auto-rows: auto; }
+    .course {
+      display: grid;
+      grid-row: span 7;
+      grid-template-rows: subgrid;
+    }
+  }
+
+  .course__bottom :global(.btn) { flex: 1 0 100%; }
+
   .course__tag {
+    white-space: nowrap;
     padding: 0.2rem 0.7rem;
     border-radius: var(--radius-pill);
     background: var(--color-surface);
@@ -430,11 +446,12 @@ const items = getCourseItems(Astro.url);
   }
 
   @media (max-width: 980px) {
-    .course-grid { grid-template-columns: repeat(2, 1fr); }
+    .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .program__hours { width: auto; }
   }
 
   @media (max-width: 600px) {
-    .course-grid { grid-template-columns: 1fr; }
+    .course-grid { grid-template-columns: minmax(0, 1fr); }
     .filters {
       flex-wrap: nowrap;
       overflow-x: auto;
@@ -448,6 +465,7 @@ const items = getCourseItems(Astro.url);
     .program__table td { padding: var(--space-3); }
     .program__num { width: 2.5rem; }
     .program__hours { width: auto; font-size: 1.15rem; }
-    .program__table th.program__hours { font-size: 0.75rem; white-space: normal; letter-spacing: 0.04em; overflow-wrap: anywhere; hyphens: auto; }
+    .program__hours-full { display: none; }
+    .program__hours-short { display: inline; }
   }
 </style>

@@ -28,7 +28,7 @@ const inner = kind === "mail" ? await Astro.slots.render("default") : "";
   ) : (
     <a href={href} target={newTab ? "_blank" : undefined} rel={newTab ? "noopener" : undefined} {...attrs}>
       <slot />
-      {newTab && <span class="visually-hidden"> ({site.ui.newTab})</span>}
+      {newTab && <span class="visually-hidden"> ({site.ui.hintWa})</span>}
     </a>
   )
 }

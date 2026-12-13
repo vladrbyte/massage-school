@@ -12,7 +12,7 @@ const { ue, theory, practice, price, labels } = Astro.props;
 
 <p class="course-facts">
   <strong>{ue} {labels.unit}</strong>{" "}
-  <span>{labels.theory} {theory} · {labels.practice} {practice}</span>
+  <span>{labels.theory} {theory}, {labels.practice} {practice}</span>
   {price !== undefined && <>{" "}<strong>{price} €</strong></>}
 </p>
 

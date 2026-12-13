@@ -5,7 +5,7 @@ import SectionHeader from "./SectionHeader.astro";
 const { reviews } = getContent(Astro.url);
 ---
 
-<section class="section section--soft reviews" id="bewertungen" aria-labelledby="bewertungen-title">
+<section class="section reviews" id="bewertungen" aria-labelledby="bewertungen-title">
   <div class="container">
     <SectionHeader id="bewertungen-title" eyebrow={reviews.eyebrow} title={reviews.title} align="center" />
 

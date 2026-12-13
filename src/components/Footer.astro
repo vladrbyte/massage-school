@@ -1,7 +1,5 @@
 ---
 import { getContent, withBase } from "../i18n";
-import { mapsUrl } from "../lib/contact";
-import ContactLink from "./ContactLink.astro";
 import Icon from "./Icon.astro";
 import ExternalLink from "./ExternalLink.astro";
 
@@ -18,29 +16,14 @@ const year = new Date().getFullYear();
     </div>
 
     <nav aria-label={ui.footerNav}>
-      <p class="footer__title">{ui.footerPage}</p>
+      <h2 class="footer__title">{ui.footerPage}</h2>
       <ul class="footer__list footer__list--pages" style={`--rows: ${Math.ceil(nav.length / 2)}`}>
         {nav.map((item) => <li><a href={withBase(item.href)}>{item.label}</a></li>)}
       </ul>
     </nav>
 
     <div>
-      <p class="footer__title">{ui.footerContact}</p>
-      <ul class="footer__list footer__list--contact">
-        <li>
-          <ExternalLink href={mapsUrl(contact)}>
-            <Icon name="pin" size={18} />
-            <span>{contact.street},<br />{contact.zip} {contact.city}<Icon name="external" size={13} class="footer__ext" /></span>
-          </ExternalLink>
-        </li>
-        <li><ContactLink kind="tel"><Icon name="phone" size={18} /><span>{ui.callAction}</span></ContactLink></li>
-        <li><ContactLink kind="mail"><Icon name="mail" size={18} /><span>{ui.mailAction}</span></ContactLink></li>
-        <li class="footer__hours"><Icon name="clock" size={18} /><span>{contact.hours}</span></li>
-      </ul>
-    </div>
-
-    <div>
-      <p class="footer__title">{ui.footerFollow}</p>
+      <h2 class="footer__title">{ui.footerFollow}</h2>
       <ul class="footer__social">
         <li>
           <ExternalLink href={contact.instagram} label="Instagram"><Icon name="instagram" strokeWidth={1.5} /></ExternalLink>
@@ -53,9 +36,9 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="container footer__bottom">
-    <p>© {year} {brand.name} · {brand.tagline}</p>
+    <p>© {year} <span lang="de">{brand.name}</span> · {brand.tagline}</p>
     <ul class="footer__legal">
-      {footer.legal.map((l) => <li><a href={withBase(l.href)}>{l.label}</a></li>)}
+      {footer.legal.map((l) => <li><a href={withBase(l.href)} lang={l.lang} hreflang={l.lang}>{l.label}</a></li>)}
     </ul>
   </div>
 </footer>
@@ -70,7 +53,7 @@ const year = new Date().getFullYear();
 
   .footer__grid {
     display: grid;
-    grid-template-columns: 1.3fr 1.3fr 1.2fr 0.8fr;
+    grid-template-columns: 1.3fr 1.6fr 0.8fr;
     gap: var(--space-6);
   }
 
@@ -86,6 +69,7 @@ const year = new Date().getFullYear();
 
   .footer__title {
     margin-bottom: var(--space-4);
+    line-height: 1.5;
     font-family: var(--font-body);
     font-size: var(--fs-xs);
     font-weight: 700;
@@ -112,45 +96,12 @@ const year = new Date().getFullYear();
     color: var(--color-text);
   }
 
-  .footer__list.footer__list--contact :global(a),
-  .footer__hours {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--target-min);
-    gap: var(--space-2);
-  }
-
-  .footer__list.footer__list--contact :global(a) {
-    color: var(--color-text);
-    text-decoration: underline;
-    text-decoration-color: var(--color-line);
-    text-underline-offset: 0.25em;
-  }
-
   .footer__list--pages {
     grid-auto-flow: column;
     grid-template-rows: repeat(var(--rows), auto);
     grid-auto-columns: max-content;
     column-gap: var(--space-6);
   }
-
-  .footer__list--contact :global(svg) {
-    flex-shrink: 0;
-    margin-top: 0.2em;
-    color: var(--color-sage-text);
-  }
-
-  .footer__list--contact :global(.footer__ext) {
-    display: inline-block;
-    margin: 0 0 0 0.3em;
-    vertical-align: 0.1em;
-  }
-
-  .footer__hours {
-    color: var(--color-text);
-  }
-
-  .footer__list.footer__list--contact :global(a:hover) { color: var(--color-accent); }
 
   .footer__list a:hover,
   .footer__legal a:hover { color: var(--color-accent); text-decoration: underline; }
@@ -205,11 +156,23 @@ const year = new Date().getFullYear();
     .footer__brand { grid-column: 1 / -1; }
   }
 
-  @media (max-width: 720px) {
-    .footer { padding-bottom: 80px; }
-  }
-
   @media (max-width: 520px) {
     .footer__grid { grid-template-columns: 1fr; }
+    .footer__list--pages {
+      grid-auto-flow: row;
+      grid-template-rows: none;
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+      column-gap: var(--space-4);
+    }
+  }
+
+  /* Three columns need about 315 px with the Russian labels («Преподаватель»); narrower phones get two. */
+  @media (max-width: 349px) {
+    .footer__list--pages {
+      grid-template-columns: repeat(2, auto);
+      justify-content: start;
+      column-gap: var(--space-7);
+    }
   }
 </style>

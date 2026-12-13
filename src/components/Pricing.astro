@@ -5,7 +5,7 @@ const { training, site } = getContent(Astro.url);
 const { price, requirements } = training;
 ---
 
-<section class="section section--soft pricing" id="preis" aria-labelledby="preis-title">
+<section class="section pricing" id="preis" aria-labelledby="preis-title">
   <div class="container pricing__grid">
     <article class="price-card" data-reveal>
       <p class="eyebrow price-card__eyebrow">{price.eyebrow}</p>
@@ -25,18 +25,26 @@ const { price, requirements } = training;
     </article>
 
     <article class="req-card" data-reveal style="--reveal-delay: .1s">
-      <h3 class="req-card__title">{requirements.title}</h3>
-      <ul class="req-list">
-        {requirements.items.map((item) => (
-          <li>
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-              <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1" />
-              <path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
+      <div>
+        <h3 class="req-card__title">{requirements.title}</h3>
+        <ul class="req-list">
+          {requirements.items.map((item) => (
+            <li>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1" />
+                <path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="req-card__title">{requirements.path.title}</h3>
+        <ol class="path-list">
+          {requirements.path.items.map((item) => <li>{item}</li>)}
+        </ol>
+      </div>
       <p class="req-card__equipment">{requirements.equipment}</p>
     </article>
   </div>
@@ -72,6 +80,8 @@ const { price, requirements } = training;
     box-shadow: 0 0 0 40px rgb(184 146 90 / 0.06);
     pointer-events: none;
   }
+
+  .price-card :focus-visible { outline-color: #fff; }
 
   .price-card__eyebrow { color: #efdcb8; }
   .price-card__eyebrow::before { background: #e4cfa6; }
@@ -135,6 +145,8 @@ const { price, requirements } = training;
   .req-card {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-6);
     padding: clamp(1.75rem, 1rem + 3vw, 3rem);
     background: var(--color-bg);
     border: 1px solid var(--color-line);
@@ -166,8 +178,38 @@ const { price, requirements } = training;
     color: var(--color-sage-text);
   }
 
+  .path-list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: path;
+  }
+
+  .path-list li {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    counter-increment: path;
+  }
+
+  .path-list li::before {
+    content: counter(path);
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid var(--color-sage-text);
+    border-radius: 50%;
+    color: var(--color-sage-text);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1.4rem;
+    text-align: center;
+    margin-top: 2px;
+  }
+
   .req-card__equipment {
-    margin-top: auto;
     padding-top: var(--space-6);
     font-size: var(--fs-sm);
     color: var(--color-text-muted);
@@ -176,6 +218,5 @@ const { price, requirements } = training;
 
   @media (max-width: 900px) {
     .pricing__grid { grid-template-columns: 1fr; }
-    .req-card__equipment { margin-top: var(--space-6); }
   }
 </style>

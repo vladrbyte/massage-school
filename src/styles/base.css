@@ -57,7 +57,7 @@ p { margin: 0; text-wrap: pretty; }
 a { color: inherit; }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 3px solid var(--color-text);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -73,7 +73,9 @@ a { color: inherit; }
   padding-block: var(--space-section);
 }
 
-.section--soft {
+/* Home page sections alternate plain and soft backgrounds after the hero and the intro, whatever their order. */
+.section--soft,
+main > section.section:nth-of-type(odd):nth-of-type(n + 3) {
   background: var(--color-surface);
 }
 
@@ -156,6 +158,10 @@ a { color: inherit; }
     border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
+@media (max-width: 480px) {
+  .btn { padding-inline: var(--space-4); }
+}
+
 .btn:active { transform: translateY(1px); }
 
 .btn--primary {
@@ -192,7 +198,8 @@ a { color: inherit; }
   white-space: nowrap;
 }
 
-@media print {
+/* Without motion (user setting) and in print, content is shown at once instead of fading in on scroll. */
+@media print, (prefers-reduced-motion: reduce) {
   .js [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
