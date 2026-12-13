@@ -167,8 +167,8 @@ const year = new Date().getFullYear();
     }
   }
 
-  /* Long Russian labels («Преподаватель») do not fit three columns on the narrowest phones. */
-  @media (max-width: 380px) {
+  /* Three columns need about 315 px with the Russian labels («Преподаватель»); narrower phones get two. */
+  @media (max-width: 349px) {
     .footer__list--pages {
       grid-template-columns: repeat(2, auto);
       justify-content: start;
