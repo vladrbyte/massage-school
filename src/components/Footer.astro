@@ -205,11 +205,12 @@ const year = new Date().getFullYear();
     .footer__brand { grid-column: 1 / -1; }
   }
 
-  @media (max-width: 720px) {
-    .footer { padding-bottom: 80px; }
-  }
-
   @media (max-width: 520px) {
     .footer__grid { grid-template-columns: 1fr; }
+    .footer__list--pages {
+      grid-auto-flow: row;
+      grid-template-rows: none;
+      grid-template-columns: repeat(3, max-content);
+    }
   }
 </style>

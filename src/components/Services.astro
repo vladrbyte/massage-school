@@ -91,6 +91,7 @@ const photos = { ksenia: kseniaPhoto, students: studentsPhoto };
   .service__text { color: var(--color-text-muted); }
 
   .service__list {
+    align-self: stretch;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
@@ -117,5 +118,14 @@ const photos = { ksenia: kseniaPhoto, students: studentsPhoto };
 
   @media (max-width: 860px) {
     .services__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .service__body { padding: var(--space-5) 1.25rem; }
+    .service__list li {
+      padding: 0.35rem 0.65rem;
+      font-size: var(--fs-sm);
+    }
+    .service__body :global(.btn) { font-size: var(--fs-sm); }
   }
 </style>

@@ -21,14 +21,14 @@ const { sticky } = site;
 <script>
   const bar = document.querySelector<HTMLElement>("[data-sticky-cta]");
   const hero = document.querySelector(".hero");
-  const contact = document.querySelector("#kontakt");
+  const endZones = document.querySelectorAll("#kontakt, footer");
 
   if (bar && hero && "IntersectionObserver" in window) {
     let pastHero = false;
-    let atContact = false;
+    const inEndZone = new Set<Element>();
 
     const update = () => {
-      const visible = pastHero && !atContact;
+      const visible = pastHero && inEndZone.size === 0;
       bar.classList.toggle("is-visible", visible);
       bar.setAttribute("aria-hidden", String(!visible));
       bar.querySelectorAll("a").forEach((a) => (a.tabIndex = visible ? 0 : -1));
@@ -39,12 +39,11 @@ const { sticky } = site;
       update();
     }).observe(hero);
 
-    if (contact) {
-      new IntersectionObserver(([e]) => {
-        atContact = e.isIntersecting;
-        update();
-      }).observe(contact);
-    }
+    const endObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? inEndZone.add(e.target) : inEndZone.delete(e.target)));
+      update();
+    });
+    endZones.forEach((zone) => endObserver.observe(zone));
   }
 </script>
 

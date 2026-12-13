@@ -156,6 +156,10 @@ a { color: inherit; }
     border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
+@media (max-width: 480px) {
+  .btn { padding-inline: var(--space-4); }
+}
+
 .btn:active { transform: translateY(1px); }
 
 .btn--primary {

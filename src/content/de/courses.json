@@ -53,7 +53,8 @@
         "hours": 21
       }
     ],
-    "caption": "Lehrplan: Praxismodule mit Unterrichtsstunden"
+    "caption": "Lehrplan: Praxismodule mit Unterrichtsstunden",
+    "colHoursShort": "Std."
   },
   "catalog": {
     "title": "Einzelkurse",
