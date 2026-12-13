@@ -294,6 +294,10 @@ const langs = [
 
   .nav-backdrop.is-visible { opacity: 1; }
 
+  @media (max-width: 900px) {
+    .brand__tagline { display: none; }
+  }
+
   @media (max-width: 760px) {
     .header__cta { display: none; }
   }
@@ -302,9 +306,9 @@ const langs = [
     .header__bar { gap: var(--space-3); }
     .brand { gap: var(--space-2); }
     .brand__mark { width: 40px; }
-    .brand__name { font-size: 1rem; white-space: normal; text-wrap: balance; max-width: 11em; }
-    .brand__tagline { display: none; }
+    .brand__name { font-size: 0.95rem; line-height: 1.05; white-space: normal; text-wrap: balance; }
     .lang { gap: 0.2rem; }
+    .lang__sep { display: none; }
   }
 
   :global(html.nav-locked) { overflow: hidden; }

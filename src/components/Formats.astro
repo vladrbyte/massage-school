@@ -1,5 +1,6 @@
 ---
 import { getContent } from "../i18n";
+import SectionHeader from "./SectionHeader.astro";
 
 const { training } = getContent(Astro.url);
 const { formats } = training;
@@ -15,7 +16,7 @@ const icons: Record<string, string> = {
 
 <section class="section section--soft formats-section" id="unterricht" aria-labelledby="unterricht-title">
   <div class="container">
-    <h2 id="unterricht-title" class="formats__title" data-reveal>{formats.title}</h2>
+    <SectionHeader id="unterricht-title" eyebrow={formats.eyebrow} title={formats.title} />
     <div class="formats">
       {formats.items.map((item, i) => (
         <article
@@ -35,11 +36,6 @@ const icons: Record<string, string> = {
 </section>
 
 <style>
-  .formats__title {
-    margin: 0 0 var(--space-6);
-    font-size: var(--fs-h2);
-  }
-
   .formats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -63,11 +59,13 @@ const icons: Record<string, string> = {
     border-color: var(--color-gold-text);
   }
 
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: #f4f1e8;
+  @media (min-width: 901px) {
+    .formats { grid-auto-rows: auto; }
+    .format {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
   }
-
 
   .format__icon {
     display: grid;

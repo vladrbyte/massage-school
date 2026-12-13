@@ -210,7 +210,8 @@ const year = new Date().getFullYear();
     .footer__list--pages {
       grid-auto-flow: row;
       grid-template-rows: none;
-      grid-template-columns: repeat(3, max-content);
+      grid-template-columns: repeat(3, minmax(0, max-content));
+      column-gap: var(--space-4);
     }
   }
 </style>

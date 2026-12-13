@@ -15,12 +15,13 @@
     "alt": "Kursleiterin Ksenia bei einer Nackenmassage im Studio, im Hintergrund eine Anatomietafel der Wirbelsäule"
   },
   "formats": {
+    "eyebrow": "Formate",
     "title": "So findet der Unterricht statt",
     "items": [
       {
         "icon": "studio",
         "name": "Präsenz",
-        "text": "Alles vor Ort in unserem Studio: Theorie, Vorführung der Massagetechniken, praktisches Üben, persönliches Feedback und Abschlussprüfung. Einzelunterricht oder Mini-Gruppe (2–4 Personen)."
+        "text": "Alles vor Ort in unserem Studio: Theorie, Vorführung der Massagetechniken, praktisches Üben, persönliches Feedback und Abschlussprüfung. Einzelunterricht oder Mini-Gruppe (2⁠–⁠4 Personen)."
       },
       {
         "icon": "online",
@@ -65,7 +66,7 @@
       "title": "So läuft der Lehrgang ab",
       "items": [
         "Start jederzeit, mit individuellem Zeitplan",
-        "Einzelunterricht oder Mini-Gruppe (2–4 Personen)",
+        "Einzelunterricht oder Mini-Gruppe (2⁠–⁠4 Personen)",
         "Theorie online – live oder als Aufzeichnung",
         "Praxis und Abschlussprüfung immer vor Ort",
         "Zertifikat des Zentrums"

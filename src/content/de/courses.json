@@ -58,7 +58,7 @@
   },
   "catalog": {
     "title": "Einzelkurse",
-    "lead": "Alle Kurse sind einzeln buchbar – ab 200 €, im Einzelunterricht oder in Mini-Gruppen mit 2–4 Personen. Nach erfolgreichem Abschluss erhalten Sie ein Zertifikat des Zentrums. Mit „Im Lehrgang“ markierte Kurse sind auch Teil des 220-stündigen Lehrgangs; ihr Umfang dort kann abweichen (siehe Tabelle).",
+    "lead": "Alle Kurse sind einzeln buchbar – ab 200 €, im Einzelunterricht oder in Mini-Gruppen mit 2⁠–⁠4 Personen. Nach erfolgreichem Abschluss erhalten Sie ein Zertifikat des Zentrums.",
     "inProgram": "Im Lehrgang",
     "onlyCourse": "Nur als Einzelkurs",
     "unit": "UE",
@@ -69,10 +69,11 @@
     "goalTitle": "Lernziel",
     "audienceTitle": "Zielgruppe",
     "formatTitle": "Format",
-    "format": "Einzelunterricht oder Mini-Gruppe (2–4 Personen)",
+    "format": "Einzelunterricht oder Mini-Gruppe (2⁠–⁠4 Personen)",
     "certTitle": "Abschluss",
     "cert": "Zertifikat des Zentrum für Wellness & Massage",
-    "enroll": "Anmelden"
+    "enroll": "Anmelden",
+    "legend": "auch Teil des 220-stündigen Lehrgangs; der Umfang dort kann abweichen (siehe Tabelle)."
   },
   "groups": [
     {
@@ -287,7 +288,7 @@
       ],
       "goal": "Aufbau von theoretischem Wissen und praktischen Fertigkeiten, um eine umfassende Wellness-Massage für Gesicht, Hals und Dekolleté selbstständig, fachgerecht und sicher durchzuführen, sie an die Besonderheiten der Kund/innen anzupassen und in die professionelle Wellness-Praxis zu integrieren.",
       "audience": "Einsteiger/innen ohne Vorkenntnisse, praktizierende Wellness-Masseur/innen, Kosmetiker/innen und Fachkräfte der Schönheitsbranche, Mitarbeitende von SPA- und Wellness-Zentren, Fachkräfte, die ihr Angebot erweitern möchten, sowie Interessierte an einer neuen Massagetechnik",
-      "format": "Vor Ort, Einzelunterricht oder Mini-Gruppe (2–4 Personen)",
+      "format": "Vor Ort, Einzelunterricht oder Mini-Gruppe (2⁠–⁠4 Personen)",
       "cert": "Praktische Prüfung; nach bestandener Prüfung Zertifikat „Wellness-Gesichtsmassage“"
     },
     {
@@ -307,7 +308,7 @@
       ],
       "goal": "Erlernen einer eigenständigen, fachgerechten und sicheren Honig-Gesichtsmassage für die professionelle Wellness-Praxis.",
       "audience": "Einsteiger/innen, praktizierende Wellness-Masseur/innen, Kosmetiker/innen, Mitarbeitende von SPA- und Wellness-Zentren, Fachkräfte, die ihr Angebot erweitern möchten, sowie Personen ohne Massageerfahrung",
-      "format": "Vor Ort, Einzelunterricht oder Mini-Gruppe (2–4 Personen)",
+      "format": "Vor Ort, Einzelunterricht oder Mini-Gruppe (2⁠–⁠4 Personen)",
       "cert": "Praktische Prüfung; nach bestandener Prüfung Zertifikat „Honig-Gesichtsmassage“"
     }
   ]

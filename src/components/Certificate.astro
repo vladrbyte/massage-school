@@ -91,10 +91,11 @@ const { certificate } = training;
 
   .doc__badge {
     margin-top: var(--space-3);
-    padding: 0.25rem 0.7rem;
+    padding: 0.25rem 0.55rem;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-pill);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-align: center;
@@ -156,6 +157,11 @@ const { certificate } = training;
   }
 
   @media (max-width: 800px) {
+    .certificate__grid { grid-template-columns: 220px 1fr; align-items: start; }
+    .doc-wrap { padding: 0; }
+  }
+
+  @media (max-width: 600px) {
     .certificate__grid { grid-template-columns: 1fr; }
     .doc { width: min(220px, 70%); }
   }
