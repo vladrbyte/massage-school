@@ -196,7 +196,8 @@ a { color: inherit; }
   white-space: nowrap;
 }
 
-@media print {
+/* Without motion (user setting) and in print, content is shown at once instead of fading in on scroll. */
+@media print, (prefers-reduced-motion: reduce) {
   .js [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
