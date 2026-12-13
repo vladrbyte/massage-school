@@ -11,6 +11,7 @@ const { contactSection: cs, contact, ui } = site;
 const f = cs.form;
 const routeUrl = mapsUrl(contact);
 
+// Stopgap while empty: the form falls back to mailto. `npm run test:launch` fails until the Apps Script address is set.
 const FORM_ENDPOINT = "";
 ---
 
@@ -81,9 +82,14 @@ const FORM_ENDPOINT = "";
       </div>
 
       <div class="field">
-        <label for="f-contact">{f.contact}</label>
-        <input id="f-contact" name="contact" type="text" autocomplete="email" inputmode="email" required />
-        <p class="field__error" id="err-contact" data-error hidden>{f.errorField}</p>
+        <label for="f-email">{f.email}</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+        <p class="field__error" id="err-email" data-error hidden>{f.errorEmail}</p>
+      </div>
+
+      <div class="field">
+        <label for="f-phone">{f.phone}</label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
       </div>
 
       <div class="field">
@@ -116,6 +122,7 @@ const FORM_ENDPOINT = "";
       <template data-msg-success>{f.success}</template>
       <template data-msg-error>{f.error}</template>
       <template data-msg-sent>{ui.formSent}</template>
+      <template data-msg-sent-no-copy>{ui.formSentNoCopy}</template>
       <template data-msg-failed>{ui.formFailed}</template>
       <template data-msg-subject>{ui.mailSubject}</template>
       <template data-msg-name>{ui.mailName}</template>
@@ -147,7 +154,7 @@ const FORM_ENDPOINT = "";
 
       let valid = true;
       form.querySelectorAll<HTMLInputElement>("[required]").forEach((field) => {
-        const ok = field.type === "checkbox" ? field.checked : field.value.trim() !== "";
+        const ok = field.type === "checkbox" ? field.checked : field.value.trim() !== "" && field.checkValidity();
         const wrap = field.closest(".field, .consent");
         wrap?.classList.toggle("is-invalid", !ok);
         const error = (wrap?.querySelector("[data-error]") ?? wrap?.nextElementSibling) as HTMLElement | null;
@@ -170,32 +177,41 @@ const FORM_ENDPOINT = "";
 
       const payload = {
         name: String(data.get("name")).trim(),
-        contact: String(data.get("contact")).trim(),
+        email: String(data.get("email")).trim(),
+        phone: String(data.get("phone") ?? "").trim(),
         interest: String(data.get("interest")),
         message: String(data.get("message") ?? "").trim(),
+        lang: form.dataset.lang,
+        website: String(data.get("website") ?? ""),
       };
 
       const endpoint = form.dataset.endpoint;
 
       if (endpoint) {
+        const submit = form.querySelector<HTMLButtonElement>("[type=submit]")!;
+        submit.disabled = true;
         try {
+          // text/plain keeps the request "simple" so the browser sends no CORS preflight to Apps Script
           const res = await fetch(endpoint, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(payload),
           });
-          if (!res.ok) throw new Error(String(res.status));
-          show(msg("sent"), "ok");
+          const result = await res.json();
+          if (!res.ok || !result.ok) throw new Error("rejected");
+          show(result.copy ? msg("sent").replace("{email}", payload.email) : msg("sent-no-copy"), "ok");
           form.reset();
         } catch {
           show(msg("failed"), "error");
+        } finally {
+          submit.disabled = false;
         }
         return;
       }
 
       const subject = `${msg("subject")}: ${payload.interest}`;
       const body =
-        `${msg("name")}: ${payload.name}\n${msg("contact")}: ${payload.contact}\n${msg("interest")}: ${payload.interest}\n\n${payload.message}`;
+        `${msg("name")}: ${payload.name}\n${msg("contact")}: ${payload.email}${payload.phone ? `, ${payload.phone}` : ""}\n${msg("interest")}: ${payload.interest}\n\n${payload.message}`;
       window.location.href =
         `mailto:${[...(form.dataset.emailReversed ?? "")].reverse().join("")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       show(msg("success"), "ok");

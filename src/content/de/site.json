@@ -146,7 +146,6 @@
     "lead": "Schreiben Sie uns – wir melden uns so schnell wie möglich und beantworten alle Fragen zum Lehrgang.",
     "form": {
       "name": "Ihr Name",
-      "contact": "Telefon oder E-Mail",
       "interest": "Ich interessiere mich für",
       "interestOptions": [
         "Den kompletten Lehrgang (220 Stunden)",
@@ -163,7 +162,10 @@
       "errorField": "Bitte füllen Sie dieses Feld aus.",
       "errorConsent": "Bitte stimmen Sie der Datenschutzerklärung zu.",
       "fallback": "Öffnet sich kein E-Mail-Programm? Schreiben Sie uns einfach per",
-      "fallbackLink": "WhatsApp"
+      "fallbackLink": "WhatsApp",
+      "email": "E-Mail",
+      "phone": "Telefon (optional)",
+      "errorEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein."
     },
     "routeLabel": "Route planen"
   },
@@ -206,7 +208,7 @@
     "backHome": "← Zur Startseite",
     "close": "Schließen",
     "waCourse": "Hallo! Ich interessiere mich für den Kurs „{name}“.",
-    "formSent": "Danke! Wir melden uns bald bei Ihnen.",
+    "formSent": "Danke, Ihre Anfrage ist angekommen. Eine Kopie haben wir an {email} gesendet.",
     "formFailed": "Leider ist etwas schiefgelaufen. Bitte rufen Sie uns an oder schreiben Sie per WhatsApp.",
     "mailSubject": "Anfrage",
     "mailName": "Name",
@@ -215,6 +217,7 @@
     "certNote": "Privatrechtliches Zertifikat",
     "newTab": "öffnet in neuem Tab",
     "hintWa": "öffnet WhatsApp in neuem Tab",
-    "menuClose": "Menü schließen"
+    "menuClose": "Menü schließen",
+    "formSentNoCopy": "Danke, Ihre Anfrage ist angekommen. Wir melden uns bei Ihnen."
   }
 }
