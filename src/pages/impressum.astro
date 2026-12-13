@@ -10,7 +10,8 @@ const { contact } = site;
 <Legal title="Impressum">
   <h2>Angaben gemäß § 5 DDG</h2>
   <address>
-    {contact.owner}<br />{" "}
+    {site.brand.name}<br />{" "}
+    Inhaberin: {contact.owner}<br />{" "}
     {contact.street}, 1. OG<br />{" "}
     {contact.zip} {contact.city}<br />{" "}
     Deutschland
@@ -21,19 +22,6 @@ const { contact } = site;
     Telefon: <a href={contact.phoneHref}>{contact.phone}</a><br />{" "}
     E-Mail: <ContactLink kind="mail"><Fragment set:html={obfuscate(contact.email)} /></ContactLink>
   </p>
-
-  <h2>Angaben zum Gewerbe</h2>
-  <p>
-    Das Gewerbe ist bei der Stadt Nürnberg angemeldet.<br />{" "}
-    Tätigkeit: Maniküre, Fußpflege, Wellnessmassagen, Massageschule (auch mobil nach Vereinbarung).
-  </p>
-
-  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-  <address>
-    {contact.owner}<br />{" "}
-    {contact.street}, 1. OG<br />{" "}
-    {contact.zip} {contact.city}
-  </address>
 
   <h2>Hinweis zum Angebot</h2>
   <p>
