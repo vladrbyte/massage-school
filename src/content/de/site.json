@@ -179,10 +179,6 @@
       }
     ]
   },
-  "sticky": {
-    "call": "Anrufen",
-    "whatsapp": "WhatsApp"
-  },
   "ui": {
     "home": "/",
     "skip": "Zum Inhalt springen",
@@ -200,7 +196,6 @@
     "hours": "Öffnungszeiten",
     "footerNav": "Footer-Navigation",
     "footerPage": "Seite",
-    "footerContact": "Kontakt",
     "footerFollow": "Folgen Sie uns",
     "backHome": "Zur Startseite",
     "close": "Schließen",

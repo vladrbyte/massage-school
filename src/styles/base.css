@@ -62,11 +62,6 @@ a { color: inherit; }
   border-radius: 4px;
 }
 
-/* The mobile sticky bar must not hide the focused element. */
-@media (max-width: 720px) {
-  html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
-}
-
 .container {
   width: 100%;
   max-width: var(--container);

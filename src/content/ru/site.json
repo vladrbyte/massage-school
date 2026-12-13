@@ -179,10 +179,6 @@
       }
     ]
   },
-  "sticky": {
-    "call": "Позвонить",
-    "whatsapp": "WhatsApp"
-  },
   "ui": {
     "home": "/ru/",
     "skip": "Перейти к содержанию",
@@ -200,7 +196,6 @@
     "hours": "Часы работы",
     "footerNav": "Навигация в подвале",
     "footerPage": "Разделы",
-    "footerContact": "Контакты",
     "footerFollow": "Мы в соцсетях",
     "backHome": "На главную",
     "close": "Закрыть",

@@ -1,6 +1,6 @@
 ---
 import { getContent } from "../i18n";
-import { mapsUrl, obfuscate } from "../lib/contact";
+import { mapsUrl } from "../lib/contact";
 import ContactLink from "./ContactLink.astro";
 import Icon from "./Icon.astro";
 import ExternalLink from "./ExternalLink.astro";
@@ -23,7 +23,7 @@ const routeUrl = mapsUrl(contact);
             <span class="channel__icon" aria-hidden="true">
               <Icon name="phone" />
             </span>
-            <span><span class="channel__label">{ui.phone}</span>{" "}{contact.phone}</span>
+            <span><span class="channel__label">{ui.phone}</span>{" "}{ui.callAction}</span>
           </ContactLink>
         </li>
         <li>
@@ -39,7 +39,7 @@ const routeUrl = mapsUrl(contact);
             <span class="channel__icon" aria-hidden="true">
               <Icon name="mail" />
             </span>
-            <span><span class="channel__label">{ui.email}</span>{" "}<span set:html={obfuscate(contact.email)} /></span>
+            <span><span class="channel__label">{ui.email}</span>{" "}{ui.mailAction}</span>
           </ContactLink>
         </li>
       </ul>
