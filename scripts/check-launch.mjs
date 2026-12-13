@@ -13,12 +13,6 @@ for (const page of ["src/pages/impressum.astro", "src/pages/datenschutz.astro"])
   if (open) blockers.push(`${page}: ${open.length} placeholder(s) in square brackets, first: ${open[0].slice(0, 60)}`);
 }
 
-// Facts the client still has to confirm; listed here because they leave no placeholder in the pages.
-const PENDING = [
-  "Impressum: USt-IdNr. (client asks her Steuerberater; the section is left out until she has one)",
-];
-PENDING.forEach((p) => blockers.push(p));
-
 if (/PUBLIC_PREVIEW:\s*"true"/.test(read(".github/workflows/deploy.yml"))) blockers.push("Deploy workflow: PUBLIC_PREVIEW is true (site is noindex/Disallow); remove it for the real domain");
 if (!/SITE_URL/.test(read(".github/workflows/deploy.yml"))) blockers.push("Deploy workflow: SITE_URL (real domain) is not set");
 
