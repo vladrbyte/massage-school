@@ -161,8 +161,18 @@ const year = new Date().getFullYear();
     .footer__list--pages {
       grid-auto-flow: row;
       grid-template-rows: none;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
       column-gap: var(--space-4);
+    }
+  }
+
+  /* Long Russian labels («Преподаватель») do not fit three columns on the narrowest phones. */
+  @media (max-width: 380px) {
+    .footer__list--pages {
+      grid-template-columns: repeat(2, auto);
+      justify-content: start;
+      column-gap: var(--space-7);
     }
   }
 </style>

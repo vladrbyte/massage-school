@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { extname, join, normalize } from "node:path";
 
 const DIST = new URL("../dist/", import.meta.url).pathname;
-const WIDTHS = [320, 375, 768, 1280];
+const WIDTHS = [320, 360, 375, 768, 1280];
 const PAGES = ["/", "/ru/", "/impressum/", "/datenschutz/"];
 const CHROMES = [process.env.CHROME, "google-chrome", "chromium", "chromium-browser", "/snap/bin/chromium"].filter(Boolean);
 
@@ -123,6 +123,36 @@ function inspect() {
     if (over > TOLERANCE && ![...reported].some((p) => p.contains(el))) {
       out.push(`${label(el)} sticks out of ${label(box)} by ${Math.round(over)}px`);
       reported.add(el);
+    }
+  }
+  // Text that runs into other text (e.g. a long word overflowing its grid cell into the next one).
+  const hiddenInClosedDetails = (el) => {
+    const d = el.closest("details");
+    return d && !d.open && !el.closest("summary");
+  };
+  const texts = [...document.body.querySelectorAll("*")].filter((el) => {
+    if (skip(el) || hiddenInClosedDetails(el)) return false;
+    const r = el.getBoundingClientRect();
+    return r.width && r.height && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+  });
+  // only the element's own text nodes, so visually hidden helper text inside it does not count
+  const boxes = texts.map((el) => {
+    const rects = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).flatMap((n) => {
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      return [...range.getClientRects()];
+    });
+    return rects;
+  });
+  for (let i = 0; i < texts.length; i++) {
+    for (let j = i + 1; j < texts.length; j++) {
+      if (texts[i].contains(texts[j]) || texts[j].contains(texts[i])) continue;
+      const hit = boxes[i].some((a) => boxes[j].some((b) => {
+        const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        return w > 2 && h > Math.min(a.height, b.height) / 2;
+      }));
+      if (hit) out.push(`${label(texts[i])} overlaps ${label(texts[j])}`);
     }
   }
   return out;
