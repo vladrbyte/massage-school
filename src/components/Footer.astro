@@ -38,7 +38,7 @@ const year = new Date().getFullYear();
   <div class="container footer__bottom">
     <p>© {year} <span lang="de">{brand.name}</span> · {brand.tagline}</p>
     <ul class="footer__legal">
-      {footer.legal.map((l) => <li><a href={withBase(l.href)}>{l.label}</a></li>)}
+      {footer.legal.map((l) => <li><a href={withBase(l.href)} lang={l.lang} hreflang={l.lang}>{l.label}</a></li>)}
     </ul>
   </div>
 </footer>

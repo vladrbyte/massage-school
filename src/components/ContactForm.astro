@@ -58,7 +58,7 @@ const FORM_ENDPOINT = "";
 
   <label class="consent">
     <input type="checkbox" name="consent" required />
-    <span>{f.consent} <a href={withBase(lang === "ru" ? "/ru/datenschutz" : "/datenschutz")}>{f.consentLink}</a>.</span>
+    <span>{f.consent} <a href={withBase("/datenschutz")}>{f.consentLink}</a>.</span>
   </label>
   <p class="field__error" id="err-consent" data-error hidden>{f.errorConsent}</p>
 

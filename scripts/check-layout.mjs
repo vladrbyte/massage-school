@@ -9,7 +9,7 @@ import { extname, join, normalize } from "node:path";
 
 const DIST = new URL("../dist/", import.meta.url).pathname;
 const WIDTHS = [320, 375, 768, 1280];
-const PAGES = ["/", "/ru/", "/impressum/", "/datenschutz/", "/ru/impressum/", "/ru/datenschutz/"];
+const PAGES = ["/", "/ru/", "/impressum/", "/datenschutz/"];
 const CHROMES = [process.env.CHROME, "google-chrome", "chromium", "chromium-browser", "/snap/bin/chromium"].filter(Boolean);
 
 if (!existsSync(join(DIST, "index.html"))) {

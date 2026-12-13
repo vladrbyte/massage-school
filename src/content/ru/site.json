@@ -171,11 +171,13 @@
     "legal": [
       {
         "label": "Impressum",
-        "href": "/ru/impressum"
+        "href": "/impressum",
+        "lang": "de"
       },
       {
         "label": "Datenschutz",
-        "href": "/ru/datenschutz"
+        "href": "/datenschutz",
+        "lang": "de"
       }
     ]
   },
