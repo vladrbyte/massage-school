@@ -439,7 +439,19 @@ const courseName = (id: string) => items.find((item) => item.id === id)?.name ??
     cursor: pointer;
   }
 
-  .course-dialog :global(.course-dialog__enroll) { margin-top: var(--space-5); }
+  /* Same button shape as on the course cards: full width under the text. */
+  .course-dialog :global(.course-dialog__enroll) {
+    display: flex;
+    width: 100%;
+    margin-top: var(--space-5);
+  }
+
+  @media (max-width: 480px) {
+    .course-dialog {
+      width: calc(100% - 1.5rem);
+      padding: var(--space-5);
+    }
+  }
 
   .course__details {
     display: grid;
