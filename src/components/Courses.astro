@@ -75,29 +75,33 @@ const items = getCourseItems(Astro.url);
             <ContactLink kind="wa" waText={site.ui.waCourse.replace("{name}", item.name)} class="btn btn--primary btn--sm">{catalog.enroll}<span class="visually-hidden">: {item.name}</span></ContactLink>
           </div>
 
-          <dialog class="course-dialog" id={`course-${item.id}`} aria-labelledby={`course-${item.id}-title`}>
-            <button class="course-dialog__close" type="button" data-close aria-label={site.ui.close}>×</button>
-            <h4 id={`course-${item.id}-title`} class="course-dialog__title">{item.name}</h4>
-            <CourseFacts ue={item.ue} theory={item.theory} practice={item.practice} price={item.price} labels={catalog} />
-            <div class="course__details">
-              <h5>{catalog.learnTitle}</h5>
-              <ul class="leaf-list">
-                {item.learn.map((point) => <li>{point}</li>)}
-              </ul>
-              <h5>{catalog.goalTitle}</h5>
-              <p>{item.goal}</p>
-              <h5>{catalog.audienceTitle}</h5>
-              <p>{item.audience}</p>
-              <h5>{catalog.formatTitle}</h5>
-              <p>{item.format ?? catalog.format}</p>
-              <h5>{catalog.certTitle}</h5>
-              <p>{item.cert ?? catalog.cert}</p>
-            </div>
-            <ContactLink kind="wa" waText={site.ui.waCourse.replace("{name}", item.name)} class="btn btn--primary course-dialog__enroll">{catalog.enroll}<span class="visually-hidden">: {item.name}</span></ContactLink>
-          </dialog>
         </li>
       ))}
     </ul>
+
+    {/* Dialogs live outside the filtered list, so a hidden card never hides its dialog. */}
+    {items.map((item) => (
+      <dialog class="course-dialog" id={`course-${item.id}`} aria-labelledby={`course-${item.id}-title`}>
+        <button class="course-dialog__close" type="button" data-close aria-label={site.ui.close}>×</button>
+        <h4 id={`course-${item.id}-title`} class="course-dialog__title">{item.name}</h4>
+        <CourseFacts ue={item.ue} theory={item.theory} practice={item.practice} price={item.price} labels={catalog} />
+        <div class="course__details">
+          <h5>{catalog.learnTitle}</h5>
+          <ul class="leaf-list">
+            {item.learn.map((point) => <li>{point}</li>)}
+          </ul>
+          <h5>{catalog.goalTitle}</h5>
+          <p>{item.goal}</p>
+          <h5>{catalog.audienceTitle}</h5>
+          <p>{item.audience}</p>
+          <h5>{catalog.formatTitle}</h5>
+          <p>{item.format ?? catalog.format}</p>
+          <h5>{catalog.certTitle}</h5>
+          <p>{item.cert ?? catalog.cert}</p>
+        </div>
+        <ContactLink kind="wa" waText={site.ui.waCourse.replace("{name}", item.name)} class="btn btn--primary course-dialog__enroll">{catalog.enroll}<span class="visually-hidden">: {item.name}</span></ContactLink>
+      </dialog>
+    ))}
   </div>
 </section>
 
@@ -120,7 +124,7 @@ const items = getCourseItems(Astro.url);
     }
     // a click anywhere on the card opens it, except on its own links and buttons
     const card = target.closest<HTMLElement>(".course");
-    if (card && !target.closest("a, button, dialog")) card.querySelector("dialog")?.showModal();
+    if (card && !target.closest("a, button, dialog")) card.querySelector<HTMLElement>("[data-dialog]")?.click();
   });
 
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
