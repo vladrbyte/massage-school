@@ -3,10 +3,12 @@ import { getContent, getCourseItems } from "../i18n";
 import SectionHeader from "./SectionHeader.astro";
 import ContactLink from "./ContactLink.astro";
 import CourseFacts from "./CourseFacts.astro";
+import Icon from "./Icon.astro";
 
 const { courses, site } = getContent(Astro.url);
 const { program, catalog } = courses;
 const items = getCourseItems(Astro.url);
+const courseName = (id: string) => items.find((item) => item.id === id)?.name ?? id;
 ---
 
 <section class="section courses" id="kurse" aria-labelledby="kurse-title">
@@ -25,9 +27,21 @@ const items = getCourseItems(Astro.url);
         </thead>
         <tbody>
           {program.items.map((m, i) => (
-            <tr>
+            <tr data-row-opens={m.parts?.length === 1 ? `course-${m.parts[0].course}` : undefined}>
               <td class="program__num">{m.exam ? "–" : String(i + 1).padStart(2, "0")}</td>
-              <td class="program__name">{m.name}</td>
+              <td class="program__name">
+                {m.parts
+                  ? m.parts.map((part) =>
+                      typeof part === "string" ? part : (
+                        <a class="program__link" href={`#course-${part.course}`} data-dialog={`course-${part.course}`} aria-haspopup="dialog">
+                          {part.label ?? courseName(part.course)}
+                          <span class="visually-hidden">: {program.openHint}</span>
+                          <Icon name="info" size={16} class="program__info" />
+                        </a>
+                      )
+                    )
+                  : m.name}
+              </td>
               <td class="program__hours">{m.hours}</td>
             </tr>
           ))}
@@ -110,6 +124,7 @@ const items = getCourseItems(Astro.url);
     const target = e.target as HTMLElement;
     const opener = target.closest<HTMLElement>("[data-dialog]");
     if (opener) {
+      e.preventDefault();
       document.getElementById(opener.dataset.dialog!)?.showModal();
       return;
     }
@@ -120,6 +135,12 @@ const items = getCourseItems(Astro.url);
     // click on the dimmed backdrop (the dialog element itself) closes it
     if (target instanceof HTMLDialogElement) {
       target.close();
+      return;
+    }
+    // a click anywhere on a module row with one course opens that course
+    const row = target.closest<HTMLElement>("[data-row-opens]");
+    if (row) {
+      document.getElementById(row.dataset.rowOpens!)?.showModal();
       return;
     }
     // a click anywhere on the card opens it, except on its own links and buttons
@@ -209,6 +230,29 @@ const items = getCourseItems(Astro.url);
   .program__hours-short { display: none; text-decoration: none; }
 
   .program__name { line-height: 1.45; hyphens: manual; overflow-wrap: break-word; }
+
+  tr[data-row-opens] { cursor: pointer; }
+
+  /* An inline link, not a button: buttons cannot wrap inside a running sentence. */
+  .program__link {
+    padding: 0.6em 0;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+
+  .program__link:hover,
+  tr[data-row-opens]:hover .program__link { text-decoration-color: currentColor; }
+
+  .program__link :global(.program__info) {
+    display: inline-block;
+    margin-left: 0.3em;
+    vertical-align: -0.15em;
+    color: var(--color-sage-text);
+  }
 
   .program__hours {
     width: 9rem;
