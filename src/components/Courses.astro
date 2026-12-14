@@ -407,6 +407,7 @@ const courseName = (id: string) => items.find((item) => item.id === id)?.name ??
   .course-dialog {
     width: min(640px, calc(100% - 2rem));
     max-height: min(90vh, 880px);
+    max-height: min(90dvh, 880px); /* dvh follows the mobile address bar; vh above is the fallback */
     padding: var(--space-6);
     border: 0;
     border-radius: var(--radius-lg);
