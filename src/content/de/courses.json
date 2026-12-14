@@ -9,43 +9,88 @@
     "colHours": "Stunden",
     "items": [
       {
-        "name": "Reflex-Wellnessmassage der Hände und Füße",
+        "parts": [
+          {
+            "course": "reflex"
+          }
+        ],
         "hours": 10
       },
       {
-        "name": "Breuss-Wellnessmassage",
+        "parts": [
+          {
+            "course": "breuss"
+          }
+        ],
         "hours": 10
       },
       {
-        "name": "Aroma-Wellnessmassage",
+        "parts": [
+          {
+            "course": "aroma"
+          }
+        ],
         "hours": 10
       },
       {
-        "name": "Wellness-Ganzkörpermassage",
+        "parts": [
+          {
+            "course": "ganzkoerper"
+          }
+        ],
         "hours": 25
       },
       {
-        "name": "Hot-Stone-Wellnessmassage",
+        "parts": [
+          {
+            "course": "hotstone"
+          }
+        ],
         "hours": 10
       },
       {
-        "name": "Kräuterstempel- und Kirschkern-Wellnessmassage",
+        "parts": [
+          {
+            "course": "kraeuter"
+          }
+        ],
         "hours": 10
       },
       {
-        "name": "Schröpfkopf- und apparative Vakuum-Wellnessmassage",
+        "parts": [
+          {
+            "course": "schroepf"
+          }
+        ],
         "hours": 14
       },
       {
-        "name": "Schwedische Wellnessmassage",
+        "parts": [
+          {
+            "course": "schwedisch"
+          }
+        ],
         "hours": 20
       },
       {
-        "name": "Sportliche Wellnessmassage mit Elementen lymphatischer Massagetechniken und Dehnungselementen",
+        "parts": [
+          {
+            "course": "sport"
+          }
+        ],
         "hours": 24
       },
       {
-        "name": "Entspannende Wellness-Ölmassage mit Elementen der Lomi-Lomi-Massage oder Wellness-Gesichtsmassage mit Hals und Dekolleté – nach Wahl",
+        "parts": [
+          {
+            "course": "lomi"
+          },
+          " oder ",
+          {
+            "course": "gesicht"
+          },
+          " mit Hals und Dekolleté – nach Wahl"
+        ],
         "hours": 16
       },
       {
@@ -55,7 +100,8 @@
       }
     ],
     "caption": "Lehrplan: Praxismodule mit Stunden",
-    "colHoursShort": "Std."
+    "colHoursShort": "Std.",
+    "openHint": "Beschreibung öffnen"
   },
   "catalog": {
     "title": "Einzelkurse",
